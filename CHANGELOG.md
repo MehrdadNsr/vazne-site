@@ -2,6 +2,11 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-01 — 30-day account deletion grace (privacy + delete-account, en + fa)
+- What: deleting an account now takes 30 days (every device signed out, data unused; signing in again restores it; email support for sooner deletion); retention lines for account data and the cloud backup say «and for 30 days after that»; privacy adds «we do not use your data to train AI models». From branch `delete-grace` (7d9929c), re-applied on today's pages.
+- Why: the server's 30-day grace went live on 2026-12-01 (app repo, Worker migration 0006, app 2.0).
+- Checked: `bash tools/check.sh`.
+
 ## 2026-11-26 — direct APK 1.7.0
 - What: `download/vazne-1.7.0.apk` replaces 1.6.0 (EAS `website-apk` build `38e4d620`, app commit `d646828`, 69 MB); links in `assets/links.js`, `/test/`, `/fa/test/`.
 - Why: new Android build 1.7.0 (build 33 line); the site APK follows every Android build.
