@@ -82,3 +82,35 @@ html[data-lang=fa] .doc[lang=en], html[data-lang=en] .doc[lang=fa] { display: no
   .table-wrap table { font-size: 13px; }
   .table-wrap th, .table-wrap td { padding: 8px 7px; }
 }
+
+/* SEO pass 2 (2026-12-03): related list, updated date, app screenshots, steps, guides list, printable sheet */
+.related ul { margin: 0; padding: 0; list-style: none; }
+.related li a { display: table; margin: 6px 0; }
+.updated { margin: -20px 0 28px; font-size: 13px; color: var(--muted); }
+.shots { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 20px 0 6px; }
+.shots figure { margin: 0; width: min(240px, 100%); text-align: center; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid #e3e6ec; border-radius: 22px; background: #fff; }
+.shots figcaption { margin-top: 8px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.guide-body ol.steps { margin: 12px 0 0; padding-inline-start: 24px; color: #3a4250; }
+.guide-body ol.steps li { margin-bottom: 10px; padding-inline-start: 4px; }
+.guide-body ol.steps li::marker { font-weight: 600; color: var(--red); }
+.guide-body .downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.guide-body .downloads a, .guide-body .downloads button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid #d9dde4; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.guide-body .downloads a:hover, .guide-body .downloads button:hover { border-color: var(--red); color: var(--red); }
+.blank-sheet td { height: 2.2em; }
+.guide-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.guide-list a { display: block; padding: 18px 22px; border: 1px solid #e3e6ec; border-radius: 18px; background: #fff; color: inherit; }
+.page .guide-list a { border-bottom: 1px solid #e3e6ec; }
+.guide-list a:hover { border-color: var(--red); }
+.guide-list h2 { margin: 0; font-size: 19px; line-height: 1.6; font-weight: 600; }
+.guide-list a:hover h2 { color: var(--red); }
+.guide-list p { margin: 4px 0 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+@media print {
+  .print-sheet body > *:not(main), .print-sheet main > *:not(.guide-body), .print-sheet .guide-body > section:not(#blank-sheet),
+  .print-sheet #blank-sheet > :not(.table-wrap) { display: none !important; }
+  .print-sheet .guide-body { padding: 0; border: 0; box-shadow: none; background: none; }
+  .print-sheet .table-wrap { overflow: visible; border-color: #999; }
+  .print-sheet .table-wrap th { position: static; }
+  .print-sheet .table-wrap td, .print-sheet .table-wrap th { border: 1px solid #999; }
+}
+.table-wrap .wrap-first td:first-child { white-space: normal; }

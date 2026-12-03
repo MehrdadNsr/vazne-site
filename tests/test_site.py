@@ -81,8 +81,10 @@ for url in urls:
         check(other.exists() and any(a.get('href') == url for a in pages[other].find('link', rel='alternate')), f'{url}: hreflang {lang} not reciprocal')
     for graph in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
         for node in json.loads(graph)['@graph']:
-            check(node['@type'] in ['WebSite', 'SoftwareApplication', 'WebPage', 'BreadcrumbList', 'Article', 'FAQPage'], f'{url}: unexpected JSON-LD {node["@type"]}')
-            check(not any(k in node for k in ['aggregateRating', 'review', 'offers']), f'{url}: no invented ratings/prices')
+            check(node['@type'] in ['WebSite', 'SoftwareApplication', 'WebPage', 'BreadcrumbList', 'Article', 'FAQPage', 'Organization', 'CollectionPage', 'ItemList'], f'{url}: unexpected JSON-LD {node["@type"]}')
+            check(not any(k in node for k in ['aggregateRating', 'review']), f'{url}: no invented ratings')
+            # the only price allowed is "free" (owner, 2026-12-03)
+            check('offers' not in node or (node['offers'].get('price') == '0' and node['@type'] == 'SoftwareApplication'), f'{url}: offers must be price 0')
 for home_lang, home in HOMES.items():
     page = pages[local(home)]
     langs = {a['hreflang'] for a in page.find('link', rel='alternate') if 'hreflang' in a}
@@ -115,6 +117,27 @@ for g in FA_ONLY:
     check(text.count('<h1') == 1, f'{g}: exactly one h1')
     check(f'href="/fa/guides/{g}/"' in texts[ROOT / 'fa/index.html'], f'{g}: not linked from /fa/')
     check(not re.search(r'[0-9]', re.sub(r'<[^>]+>|https?://\S+|&[#\w]+;', '', text.split('<main', 1)[1].split('</main>')[0])), f'{g}: Latin digit in the body')
+# The Persian guide cluster (SEO pass 2, 2026-12-03): every guide is on /fa/guides/ and /fa/, links to 2+ guides in its
+# text and 3 in «راهنماهای مرتبط», has a 3-step breadcrumb through /fa/guides/ and an Article by TRAFACTOR with dates
+ALL_FA = sorted(p.name for p in (ROOT / 'fa/guides').iterdir() if p.is_dir())
+check(f'{SITE}/fa/guides/' in urls, '/fa/guides/ missing from the sitemap')
+for g in ALL_FA:
+    text = texts[ROOT / f'fa/guides/{g}/index.html']
+    check(f'href="/fa/guides/{g}/"' in texts[ROOT / 'fa/guides/index.html'], f'{g}: not on /fa/guides/')
+    body = text.split('<article', 1)[1].split('</article>')[0]
+    check(len(set(re.findall(r'href="/fa/guides/([^"/]+)/"', body)) - {g}) >= 2, f'{g}: fewer than 2 links to other guides in the text')
+    related_block = re.search(r'<!-- related -->(.*?)<!-- /related -->', text, re.S)
+    check(bool(related_block) and len(re.findall(r'<a href="/fa/guides/', related_block.group(1))) == 3, f'{g}: «راهنماهای مرتبط» needs 3 guides')
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S).group(1))['@graph']
+    article = next((n for n in graph if n['@type'] == 'Article'), {})
+    check(article.get('author', {}).get('name') == 'TRAFACTOR' and article.get('datePublished') and article.get('dateModified'), f'{g}: Article needs author TRAFACTOR and both dates')
+    crumbs = next((n for n in graph if n['@type'] == 'BreadcrumbList'), {}).get('itemListElement', [])
+    check([c['item'] for c in crumbs][:2] == [f'{SITE}/fa/', f'{SITE}/fa/guides/'], f'{g}: breadcrumb must go through /fa/guides/')
+    check('class="updated"' in text, f'{g}: «آخرین به‌روزرسانی» line missing')
+    for img in re.findall(r'<img [^>]*>', body):
+        check(all(k in img for k in ('width=', 'height=', 'alt="', 'loading="lazy"')), f'{g}: image without size, alt or lazy loading')
+titles = [re.search(r'<title>(.*?)</title>', t, re.S).group(1) for path, t in texts.items() if '<title>' in t]
+check(len(titles) == len(set(titles)), 'two pages share a title')
 for path in ['test/index.html', 'fa/test/index.html', '404.html']:
     check(any('noindex' in a.get('content', '') for a in pages[ROOT / path].find('meta', name='robots')), f'{path} needs noindex')
 

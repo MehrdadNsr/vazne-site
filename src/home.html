@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://vazne.app/social-card.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 {{auto_language}}
-<link rel="stylesheet" href="/assets/base.css?v={{v}}">
+{{font_preload}}<link rel="stylesheet" href="/assets/base.css?v={{v}}">
 <link rel="stylesheet" href="/assets/experience.css?v={{v}}">
 <script type="application/ld+json">{{json_ld}}</script>
 </head>
@@ -64,6 +64,7 @@
 
 <div class="ribbon"><span><b>{{n01}}</b>&nbsp; {{ribbon.one}}</span><span><b>{{n02}}</b>&nbsp; {{ribbon.two}}</span><span><b>{{n03}}</b>&nbsp; {{ribbon.three}}</span></div>
 
+{{guides_section}}
 <div class="shell" id="experience">
 <section class="intro reveal">
 <div class="section-id"><span>{{n01}} / {{n03}}</span> {{intro.label}}</div>
@@ -130,7 +131,7 @@
 </section>
 </div>
 
-{{guides_section}}<section class="faq" id="faq">
+<section class="faq" id="faq">
 <h2>{{faq.title}}</h2>
 {{faq_items}}
 </section>

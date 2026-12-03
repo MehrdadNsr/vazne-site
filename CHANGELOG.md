@@ -2,6 +2,55 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-03 (later) — October app screenshots taken out of the guides
+
+Why (owner, 2026-12-03): the app looks different now (new look, themes); no old screenshots on the site. The 6 WebP shots
+of SEO pass 2 are removed from import-workout-plan, workout-log-sheet, workout-tracker and track-workout-progress; new
+ones from the Mac test session (vazne-mac, mailbox #141) go in a follow-up. `.shots` CSS stays for them.
+Checked: `bash tools/check.sh --browser`.
+
+## 2026-12-03 (later) — privacy: the real Health permission path
+
+Why: the Health paragraph said the permission sheet also opens «once after the first finished workout»; the app asks only
+from Settings › Training › Apple Health / Health Connect («Connect», `src/app/health.tsx` → `requestHealthConnect`;
+vazne-desk, mailbox #143). The §4 AI paragraph and the dates are desk's commit 0f3b553 (merged here). Meaning unchanged
+otherwise. Two `<h1>` per legal page (fa + en halves) stay. Sitemap lastmod for /, /ar/, /es/, /privacy/, /delete-account/.
+Checked: `bash tools/check.sh --browser`.
+
+## 2026-12-03 (later) — price «free» in the app schema, shorter home titles / descriptions
+
+Why (owner, 2026-12-03): the app is free; Search Console cuts titles over ~60 and descriptions over ~155 characters.
+
+- App node (home pages' JSON-LD): `offers` = price 0 (USD, free). The test now allows `offers` only with price 0, still no ratings.
+- en description 161 → 151, ar 165 → 149, es title 71 → 54 and description 186 → 157 (same meaning, shorter). fa unchanged.
+- Checked: `python3 tools/build.py`, `bash tools/check.sh` (all pass).
+
+## 2026-12-03 — SEO pass 2: the Persian guide cluster, two winners, speed
+
+Why (owner, Search Console 28 days): the Persian guides are indexed but bring little traffic; best signals are
+import-workout-plan (~4) and workout-log-sheet (~6). English untouched this round.
+
+- **import-workout-plan:** title «وارد کردن برنامه تمرینی به گوشی از عکس، PDF یا متن | وزنه», matching H1 and description;
+  step-by-step section (6 steps), example table (coach's text → exercise names exactly as in the app's bank), 5 more FAQ
+  (10), two app screenshots (WebP, Persian alt), the old «iOS و Android در مرحلهٔ آزمایش» line now says iPhone is on the App Store.
+- **workout-log-sheet:** title «جدول ثبت تمرین باشگاه: نمونهٔ آماده و فایل چاپی | وزنه», new H1/description; steps, a blank
+  table with a print button (prints only the table) and an xlsx download (`assets/guides/vazne-workout-log.xlsx`, RTL),
+  a two-session comparison table, 4 more FAQ (10), two screenshots.
+- **Cluster:** new `/fa/guides/` (CollectionPage + ItemList, in the sitemap and the Persian footer); «راهنماهای تمرین» on
+  `/fa/` moved right after the hero with a line per guide and a link to the list; every Persian guide: breadcrumb through
+  `/fa/guides/`, «آخرین به‌روزرسانی» line, 2+ links to other guides in the text, generated «راهنماهای مرتبط» (3 guides),
+  CTA to `/fa/#get` (App Store / Android) instead of the tester page. workout-tracker and track-workout-progress got an
+  Article node, a short new section with links and a screenshot.
+- **Structured data:** Article author/publisher = TRAFACTOR (Organization) with datePublished/dateModified on every Persian
+  guide; FAQPage rebuilt from the visible questions; the app node got the App Store link (downloadUrl / installUrl /
+  sameAs), applicationSubCategory «Health & Fitness», author/publisher. No offers or ratings (nothing invented). schema.org
+  validator: 0 errors on all 15 changed pages.
+- **Speed:** three.js is fetched on the first touch / scroll / key / mouse move instead of during load (the drawn barbell
+  shows until then); Estedad is preloaded on the Persian/Arabic pages and the guides. Lighthouse mobile, same local server,
+  median of 3: /fa/ performance 73 → 98 (TBT 1247 → 1 ms, CLS 0.008 → 0); workout-log-sheet 98 → 99 (CLS 0.035 → 0).
+- sitemap lastmod 2026-12-03 for the changed pages; tests: the cluster rules above, unique titles; AGENTS.md rule 12
+  exception now names `/fa/guides/`.
+- Checked: `tools/check.sh --browser`, mobile screenshots at 390 px (RTL, no horizontal scroll, no console errors).
 ## 2026-12-03 — privacy section 4 matches app 2.0; delete-account date (en + fa)
 - What: `/privacy/` section 4 gains one list item in both halves: the AI coach, program builder, long-term path and program changes also receive the compact table of logged lifts and a short summary of past programs, the starting weights, the standing instructions saved for the coach, the answers about other sports and gym preference, the ratings of recent workouts and the check-in answers; date 3 December 2026. `/delete-account/`: only the date line, 14 November → 1 December 2026 (its 30-day text changed that day).
 - Why: app 2.0 with the server features `history_first`, `coach_memory`, `starting_weights`, `person_profile_v2`, `checkin_v2` live sends these to the AI features; the list was last written for the November app (checked in the app repo: `src/ai/build.ts`, `coach.ts`, `optimize.ts`, `path.ts`, `person.ts`, `src/lib/coachMemory.ts`). Owner's word, 2026-12-03. Health data still stays on the phone (`health_summaries` off), no push, no purchases: unchanged.
