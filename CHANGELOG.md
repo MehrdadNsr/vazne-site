@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-03 (later) — October app screenshots taken out of the guides
+
+Why (owner, 2026-12-03): the app looks different now (new look, themes); no old screenshots on the site. The 6 WebP shots
+of SEO pass 2 are removed from import-workout-plan, workout-log-sheet, workout-tracker and track-workout-progress; new
+ones from the Mac test session (vazne-mac, mailbox #141) go in a follow-up. `.shots` CSS stays for them.
+Checked: `bash tools/check.sh --browser`.
+
 ## 2026-12-03 (later) — privacy: the real Health permission path
 
 Why: the Health paragraph said the permission sheet also opens «once after the first finished workout»; the app asks only
