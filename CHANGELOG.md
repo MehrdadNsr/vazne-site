@@ -2,19 +2,13 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
-## 2026-12-03 (later) — privacy: what the AI features also receive; Health permission path; delete-account date
+## 2026-12-03 (later) — privacy: the real Health permission path
 
-Why: vazne-desk checked the legal pages against the app's 2.0 line and the live `/v1/status` (mailbox #143; owner asked
-for that check and delegated the result, 2026-12-03). Calls checked in the app (`src/ai/build.ts`, `coach.ts`,
-`optimize.ts`, `path.ts`: `history_first`, `starting_weights`, `coach_memory`, `person_profile_v2`, `checkin_v2`).
-
-- /privacy/ §4 (fa + en): one added paragraph — the coach, builder, path and program changes may also receive the compact
-  lift table, starting weights, saved coach instructions, other sports / gym preference and check-in answers.
-- /privacy/ §7: the Health permission is asked only from Settings › Training › Apple Health / Health Connect («Connect»),
-  no longer «once after the first workout» (it is not in the app). Date 3 December 2026.
-- /delete-account/: date line only → 1 December 2026 (the 30-day text changed that day). Terms: unchanged (correct).
-- Two `<h1>` per legal page (fa + en halves) stay. Sitemap lastmod for /, /ar/, /es/, /privacy/, /delete-account/.
-- Checked: `bash tools/check.sh --browser` (all pass).
+Why: the Health paragraph said the permission sheet also opens «once after the first finished workout»; the app asks only
+from Settings › Training › Apple Health / Health Connect («Connect», `src/app/health.tsx` → `requestHealthConnect`;
+vazne-desk, mailbox #143). The §4 AI paragraph and the dates are desk's commit 0f3b553 (merged here). Meaning unchanged
+otherwise. Two `<h1>` per legal page (fa + en halves) stay. Sitemap lastmod for /, /ar/, /es/, /privacy/, /delete-account/.
+Checked: `bash tools/check.sh --browser`.
 
 ## 2026-12-03 (later) — price «free» in the app schema, shorter home titles / descriptions
 
@@ -50,6 +44,10 @@ import-workout-plan (~4) and workout-log-sheet (~6). English untouched this roun
 - sitemap lastmod 2026-12-03 for the changed pages; tests: the cluster rules above, unique titles; AGENTS.md rule 12
   exception now names `/fa/guides/`.
 - Checked: `tools/check.sh --browser`, mobile screenshots at 390 px (RTL, no horizontal scroll, no console errors).
+## 2026-12-03 — privacy section 4 matches app 2.0; delete-account date (en + fa)
+- What: `/privacy/` section 4 gains one list item in both halves: the AI coach, program builder, long-term path and program changes also receive the compact table of logged lifts and a short summary of past programs, the starting weights, the standing instructions saved for the coach, the answers about other sports and gym preference, the ratings of recent workouts and the check-in answers; date 3 December 2026. `/delete-account/`: only the date line, 14 November → 1 December 2026 (its 30-day text changed that day).
+- Why: app 2.0 with the server features `history_first`, `coach_memory`, `starting_weights`, `person_profile_v2`, `checkin_v2` live sends these to the AI features; the list was last written for the November app (checked in the app repo: `src/ai/build.ts`, `coach.ts`, `optimize.ts`, `path.ts`, `person.ts`, `src/lib/coachMemory.ts`). Owner's word, 2026-12-03. Health data still stays on the phone (`health_summaries` off), no push, no purchases: unchanged.
+- Checked: `bash tools/check.sh`; both halves read side by side.
 
 ## 2026-12-02 — direct APK 2.0.0
 - What: `download/vazne-2.0.0.apk` replaces 1.7.0 (EAS `website-apk` build `92cc3698`, app commit `5a52a753` — the same commit as the iOS 2.0.0 build 34 and the Play build; 69 MB); links in `assets/links.js`, `/test/`, `/fa/test/`.
