@@ -2,6 +2,11 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-03 — privacy section 4 matches app 2.0; delete-account date (en + fa)
+- What: `/privacy/` section 4 gains one list item in both halves: the AI coach, program builder, long-term path and program changes also receive the compact table of logged lifts and a short summary of past programs, the starting weights, the standing instructions saved for the coach, the answers about other sports and gym preference, the ratings of recent workouts and the check-in answers; date 3 December 2026. `/delete-account/`: only the date line, 14 November → 1 December 2026 (its 30-day text changed that day).
+- Why: app 2.0 with the server features `history_first`, `coach_memory`, `starting_weights`, `person_profile_v2`, `checkin_v2` live sends these to the AI features; the list was last written for the November app (checked in the app repo: `src/ai/build.ts`, `coach.ts`, `optimize.ts`, `path.ts`, `person.ts`, `src/lib/coachMemory.ts`). Owner's word, 2026-12-03. Health data still stays on the phone (`health_summaries` off), no push, no purchases: unchanged.
+- Checked: `bash tools/check.sh`; both halves read side by side.
+
 ## 2026-12-02 — direct APK 2.0.0
 - What: `download/vazne-2.0.0.apk` replaces 1.7.0 (EAS `website-apk` build `92cc3698`, app commit `5a52a753` — the same commit as the iOS 2.0.0 build 34 and the Play build; 69 MB); links in `assets/links.js`, `/test/`, `/fa/test/`.
 - Why: Vazne 2.0 (public release); the site APK follows every Android build.
