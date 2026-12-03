@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://vazne.app/fa/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/"/>
@@ -44,6 +44,7 @@
   </url>
   <url>
     <loc>https://vazne.app/fa/guides/workout-tracker/</loc>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/workout-tracker/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/workout-tracker/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/workout-tracker/"/>
@@ -56,7 +57,7 @@
   </url>
   <url>
     <loc>https://vazne.app/fa/guides/import-workout-plan/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/import-workout-plan/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/import-workout-plan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/import-workout-plan/"/>
@@ -69,9 +70,14 @@
   </url>
   <url>
     <loc>https://vazne.app/fa/guides/track-workout-progress/</loc>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/track-workout-progress/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/track-workout-progress/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/track-workout-progress/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vazne.app/fa/guides/beginner-3-day-program/</loc>
@@ -87,19 +93,19 @@
   </url>
   <url>
     <loc>https://vazne.app/fa/guides/home-workout-no-equipment/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vazne.app/fa/guides/workout-log-sheet/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vazne.app/fa/guides/progressive-overload/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vazne.app/fa/guides/warm-up-before-workout/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vazne.app/privacy/</loc>

@@ -288,9 +288,16 @@ h2 em { font-style: normal; color: #727b89; }
   .chartline { stroke-dashoffset: 0; }
 }
 
-/* «راهنماها» list (Persian home page only, 2026-11-12) */
-.guides { max-width: 950px; margin: 0 auto; padding: 70px 7vw 0; }
-.guides h2 { font-size: 36px; margin-bottom: 24px; }
-.guides ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.guides a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px; background: #ffffffb8; font-size: 15px; transition: border-color .2s; }
-.guides a:hover { border-color: var(--red); color: var(--red); }
+/* «راهنماهای تمرین» (Persian home page only, right after the hero; 2026-12-03) */
+.guides { max-width: 1100px; margin: 0 auto; padding: 64px 7vw 8px; }
+.guides h2 { font-size: 36px; margin-bottom: 6px; }
+.guides > p { margin: 0 0 22px; color: var(--muted); }
+.guides ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.guides li a { display: block; height: 100%; padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px; background: #ffffffb8; transition: border-color .2s; }
+.guides li a b { display: block; font-size: 15px; font-weight: 600; line-height: 1.6; }
+.guides li a small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.guides li a:hover { border-color: var(--red); }
+.guides li a:hover b { color: var(--red); }
+.guides .all-guides { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: var(--red); }
+.guides .all-guides svg { width: 18px; height: 18px; }
+@media (max-width: 620px) { .guides { padding-top: 48px; } .guides h2 { font-size: 28px; } }

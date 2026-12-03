@@ -17,12 +17,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://vazne.app'
-VERSION = '20261112'  # bump to make browsers fetch changed CSS/JS
+VERSION = '20261203'  # bump to make browsers fetch changed CSS/JS
 
 LANGS = ['en', 'fa', 'ar', 'es']  # order of the language menu
 RTL = {'fa', 'ar'}
 HOME = {'en': '/', 'fa': '/fa/', 'ar': '/ar/', 'es': '/es/'}
 TESTER = {'en': '/test/?lang=en', 'fa': '/fa/test/'}
+APP_STORE = 'https://apps.apple.com/app/id6815885757'  # the same link as iosAppStore in assets/links.js
+# The studio behind Vazne: author / publisher in the structured data (Article on every Persian guide, the app on the home pages)
+ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'TRAFACTOR',
+       'alternateName': ['TrAfactor AI Studio', 'استودیو هوش مصنوعی ترافکتور'], 'url': SITE + '/'}
 
 # Pages other than the home pages. path -> languages it exists in (language -> URL path).
 # 'bilingual' pages hold English and Persian in one HTML (legal.js shows one); their chrome carries both.
@@ -41,6 +45,8 @@ PAGES = {
     'fa/guides/workout-log-sheet/index.html': {'lang': 'fa', 'alt': {'fa': '/fa/guides/workout-log-sheet/'}},
     'fa/guides/progressive-overload/index.html': {'lang': 'fa', 'alt': {'fa': '/fa/guides/progressive-overload/'}},
     'fa/guides/warm-up-before-workout/index.html': {'lang': 'fa', 'alt': {'fa': '/fa/guides/warm-up-before-workout/'}},
+    # The list of the Persian guides (owner, 2026-12-03; Persian-only like the guides it lists)
+    'fa/guides/index.html': {'lang': 'fa', 'alt': {'fa': '/fa/guides/'}},
     'privacy/index.html': {'lang': 'bilingual', 'alt': {'en': '/privacy/?lang=en', 'fa': '/privacy/?lang=fa'}},
     'terms/index.html': {'lang': 'bilingual', 'alt': {'en': '/terms/?lang=en', 'fa': '/terms/?lang=fa'}},
     'delete-account/index.html': {'lang': 'bilingual', 'alt': {'en': '/delete-account/?lang=en', 'fa': '/delete-account/?lang=fa'}},
@@ -55,6 +61,7 @@ SITEMAP = [
     {'en': '/guides/workout-tracker/', 'fa': '/fa/guides/workout-tracker/'},
     {'en': '/guides/import-workout-plan/', 'fa': '/fa/guides/import-workout-plan/'},
     {'en': '/guides/track-workout-progress/', 'fa': '/fa/guides/track-workout-progress/'},
+    {'fa': '/fa/guides/'},
     {'fa': '/fa/guides/beginner-3-day-program/'},
     {'fa': '/fa/guides/4-day-hypertrophy-program/'},
     {'fa': '/fa/guides/push-pull-legs/'},
@@ -68,20 +75,49 @@ SITEMAP = [
 LASTMOD = {path: '2026-11-12' for path in list(HOME.values()) + ['/fa/guides/import-workout-plan/'] + [f'/fa/guides/{g}/' for g in (
     'beginner-3-day-program', '4-day-hypertrophy-program', 'push-pull-legs', 'home-workout-no-equipment',
     'workout-log-sheet', 'progressive-overload', 'warm-up-before-workout')]}
+# SEO pass 2 (2026-12-03): the Persian home, the new guides list and the guides whose text changed
+LASTMOD.update({path: '2026-12-03' for path in ['/fa/', '/fa/guides/'] + [f'/fa/guides/{g}/' for g in (
+    'import-workout-plan', 'workout-log-sheet', 'workout-tracker', 'track-workout-progress', 'progressive-overload',
+    'home-workout-no-equipment', 'warm-up-before-workout')]})
 
-# «راهنماها» on the Persian home page only (the guides are written for Persian search). (url, title)
+# The Persian guides, in the order shown on /fa/ («راهنماها») and on /fa/guides/: (url, title, one-line description).
+# The guides are written for Persian search; the other home pages have no such list.
 FA_GUIDES = [
-    ('/fa/guides/beginner-3-day-program/', 'برنامه بدنسازی ۳ روزه برای مبتدی‌ها'),
-    ('/fa/guides/4-day-hypertrophy-program/', 'برنامه حجمی ۴ روزه'),
-    ('/fa/guides/push-pull-legs/', 'برنامه پوش پول لگ'),
-    ('/fa/guides/home-workout-no-equipment/', 'برنامه تمرینی خانگی بدون دستگاه'),
-    ('/fa/guides/warm-up-before-workout/', 'گرم کردن قبل از تمرین'),
-    ('/fa/guides/progressive-overload/', 'اضافه‌بار تدریجی به زبان ساده'),
-    ('/fa/guides/workout-log-sheet/', 'جدول ثبت تمرین باشگاه'),
-    ('/fa/guides/import-workout-plan/', 'وارد کردن برنامه تمرینی از عکس'),
-    ('/fa/guides/workout-tracker/', 'ثبت دقیق تمرین بدنسازی'),
-    ('/fa/guides/track-workout-progress/', 'خواندن پیشرفت تمرین'),
+    ('/fa/guides/import-workout-plan/', 'وارد کردن برنامه تمرینی از عکس، PDF یا متن',
+     'برنامهٔ کاغذی یا پیامی مربی را بدون تایپ دوباره به گوشی بیاور و قبل از ذخیره چکش کن.'),
+    ('/fa/guides/workout-log-sheet/', 'جدول ثبت تمرین باشگاه با نمونهٔ آماده',
+     'ستون‌های لازم، یک روز پرشده، فایل خالی برای چاپ و راه خواندن دفتر قبل از جلسهٔ بعد.'),
+    ('/fa/guides/workout-tracker/', 'ثبت دقیق تمرین بدنسازی، ست به ست',
+     'برای هر حرکت چه بنویسی و چرا ست انجام‌شده را جدا از ست برنامه نگه داری.'),
+    ('/fa/guides/track-workout-progress/', 'خواندن پیشرفت تمرین با توجه به شرایط',
+     'تاریخچه، گزارش هفتگی و اندازه‌های بدن را درست کنار هم بگذار و زود نتیجه نگیر.'),
+    ('/fa/guides/progressive-overload/', 'اضافه‌بار تدریجی به زبان ساده',
+     'کی وزنه را بیشتر کنی، کی تکرار را، و کی تمرین را سبک کنی؛ با قانون دو مرحله‌ای.'),
+    ('/fa/guides/beginner-3-day-program/', 'برنامه بدنسازی ۳ روزه برای مبتدی‌ها',
+     'جدول کامل سه روز کل بدن، انتخاب وزنهٔ اول و راه پیشرفت هفته به هفته.'),
+    ('/fa/guides/4-day-hypertrophy-program/', 'برنامه حجمی ۴ روزه بالاتنه و پایین‌تنه',
+     'چهار روز تمرین برای عضله‌سازی، با شدت مناسب هر ست و روش پیشرفت.'),
+    ('/fa/guides/push-pull-legs/', 'برنامه پوش پول لگ، سه یا شش روزه',
+     'روزهای فشاری، کششی و پا با جدول کامل، فاصلهٔ بین روزها و اشتباه‌های رایج.'),
+    ('/fa/guides/home-workout-no-equipment/', 'برنامه تمرینی خانگی بدون دستگاه',
+     'سه روز تمرین با وزن بدن، از نسخهٔ آسان تا سخت هر حرکت، بدون هیچ وسیله‌ای.'),
+    ('/fa/guides/warm-up-before-workout/', 'گرم کردن قبل از تمرین بدنسازی',
+     'روتین ۸ تا ۱۲ دقیقه‌ای: حرکت‌های عمومی، تحرک مفصل‌ها و ست‌های سبک قبل از وزنهٔ اصلی.'),
 ]
+FA_GUIDE_TITLE = {url: title for url, title, _ in FA_GUIDES}
+# «راهنماهای مرتبط» at the end of each Persian guide (generated between <!-- related --> markers): three guides each.
+RELATED = {
+    'import-workout-plan': ['workout-log-sheet', 'workout-tracker', 'beginner-3-day-program'],
+    'workout-log-sheet': ['progressive-overload', 'workout-tracker', 'import-workout-plan'],
+    'workout-tracker': ['workout-log-sheet', 'track-workout-progress', 'import-workout-plan'],
+    'track-workout-progress': ['progressive-overload', 'workout-log-sheet', 'workout-tracker'],
+    'progressive-overload': ['beginner-3-day-program', 'workout-log-sheet', 'track-workout-progress'],
+    'beginner-3-day-program': ['progressive-overload', 'warm-up-before-workout', 'workout-log-sheet'],
+    '4-day-hypertrophy-program': ['push-pull-legs', 'progressive-overload', 'beginner-3-day-program'],
+    'push-pull-legs': ['4-day-hypertrophy-program', 'progressive-overload', 'warm-up-before-workout'],
+    'home-workout-no-equipment': ['beginner-3-day-program', 'warm-up-before-workout', 'progressive-overload'],
+    'warm-up-before-workout': ['beginner-3-day-program', 'progressive-overload', 'home-workout-no-equipment'],
+}
 
 ICON = {
     'logo': '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 14v12m7-17v22m18-22v22m7-17v12M11 20h18"/></svg>',
@@ -174,7 +210,7 @@ def nav(lang, alternates, home_page=False, tester_page=False):
 
 def footer(lang, home_page=False):
     base = 'en' if lang == 'bilingual' else lang
-    guide = '/fa/#guides' if lang == 'fa' else '/guides/workout-tracker/'
+    guide = '/fa/guides/' if lang == 'fa' else '/guides/workout-tracker/'
     guide_attr = ' hreflang="en"' if lang in ('ar', 'es') else ''
     motion = (f'<button class="plain" id="motion" type="button" aria-pressed="true" data-on="{esc(get(lang, "chrome.motion_on"))}" '
               f'data-off="{esc(get(lang, "chrome.motion_off"))}">{get(lang, "chrome.motion_on")}</button>') if home_page else ''
@@ -206,8 +242,14 @@ def json_ld(lang):
     url = SITE + HOME[lang]
     graph = [
         {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Vazne', 'alternateName': ['وزنه', 'Vazne App'], 'inLanguage': LANGS},
+        ORG,
         {'@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'Vazne', 'alternateName': 'وزنه', 'url': SITE + '/',
-         'applicationCategory': 'HealthApplication', 'operatingSystem': 'iOS, Android', 'inLanguage': ['en', 'fa'],
+         # HealthApplication is schema.org's value; "Health & Fitness" is the App Store's own category name
+         'applicationCategory': 'HealthApplication', 'applicationSubCategory': 'Health & Fitness',
+         'operatingSystem': 'iOS, Android', 'inLanguage': ['en', 'fa'],
+         'downloadUrl': APP_STORE, 'installUrl': APP_STORE, 'sameAs': [APP_STORE],
+         # no 'offers' / ratings until the owner confirms them (tests/test_site.py: nothing invented)
+         'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'},
          'description': get('en', 'meta.description'), 'image': SITE + '/social-card.png',
          'featureList': ['Workout plan import from photo or text', 'Weight and repetition logging', 'Rest timer', 'Workout history and progress tracking']},
         {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': re.sub('&amp;', '&', get(lang, 'meta.title')),
@@ -222,10 +264,25 @@ AUTO_LANGUAGE = '<script src="/assets/lang.js?v={v}" data-auto-language></script
 
 
 def guides_section(lang):
+    """«راهنماها» on /fa/ only, right after the hero: every Persian guide with a line on what it answers."""
     if lang != 'fa':
         return ''
-    links = ''.join(f'<li><a href="{url}">{title} {ICON["arrow"]}</a></li>' for url, title in FA_GUIDES)
-    return f'<section class="guides" id="guides">\n<h2>{get(lang, "chrome.guides")}</h2>\n<ul>{links}</ul>\n</section>\n'
+    links = ''.join(f'<li><a href="{url}"><b>{title}</b><small>{desc}</small></a></li>' for url, title, desc in FA_GUIDES)
+    return (f'<section class="guides" id="guides" aria-labelledby="guides-title">\n<h2 id="guides-title">راهنماهای تمرین</h2>\n'
+            f'<p>برنامهٔ آماده، ثبت تمرین و پیشرفت؛ به زبان ساده و با مثال.</p>\n<ul>{links}</ul>\n'
+            f'<a class="all-guides" href="/fa/guides/">همهٔ راهنماهای وزنه {ICON["arrow"]}</a>\n</section>\n')
+
+
+def guides_index():
+    """The list on /fa/guides/ (between <!-- guides-list --> markers)."""
+    return '<ul class="guide-list">' + ''.join(
+        f'<li><a href="{url}"><h2>{title}</h2><p>{desc}</p></a></li>' for url, title, desc in FA_GUIDES) + '</ul>'
+
+
+def related(slug):
+    """«راهنماهای مرتبط» at the end of a Persian guide (between <!-- related --> markers)."""
+    links = ''.join(f'<li><a href="/fa/guides/{g}/">{FA_GUIDE_TITLE[f"/fa/guides/{g}/"]}</a></li>' for g in RELATED[slug])
+    return f'<nav class="related" aria-labelledby="related-title"><h2 id="related-title">راهنماهای مرتبط</h2><ul>{links}</ul></nav>'
 
 
 def render_home(lang):
@@ -240,6 +297,8 @@ def render_home(lang):
         'arrow': ICON['arrow'], 'arrow_icon': ICON['arrow'], 'check_icon': ICON['check'],
         'android_icon': ICON['android'], 'phone_icon': ICON['phone'], 'tester_url': tester_url(lang),
         'guides_section': guides_section(lang),
+        # Persian / Arabic text is drawn in Estedad: fetch it with the CSS, not after it (no late font swap)
+        'font_preload': '<link rel="preload" href="/assets/Estedad.woff2" as="font" type="font/woff2" crossorigin>\n' if lang in RTL else '',
         'hero.plates_4': get(lang, 'hero.plates').replace('{n}', digits(lang, 4)),
     }
     for n in ['01', '02', '03', '8', '10', '20', '50', '60', '100']:
@@ -272,6 +331,10 @@ def render_page(path, spec):
         'nav': nav(lang, spec['alt'], tester_page=spec.get('tester_page', False)),
         'footer': footer(lang),
     }
+    if '<!-- guides-list -->' in html:
+        regions['guides-list'] = guides_index()
+    if '<!-- related -->' in html:
+        regions['related'] = related(path.split('/')[2])
     if '<!-- barbell -->' in html:  # optional: the small turning barbell (tester page)
         poster = (SRC / 'partials' / 'poster.svg').read_text(encoding='utf-8').strip()
         label = get('fa' if lang in ('fa', 'bilingual') else lang, 'hero.poster_label')

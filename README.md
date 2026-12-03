@@ -11,7 +11,8 @@ Pages from the `main` branch, repository root**: a push to `main` is live within
 | `/`, `/fa/`, `/ar/`, `/es/` | Home page (3D barbell, demo, FAQ, download buttons) | English, Persian, Arabic, Spanish |
 | `/test/`, `/fa/test/` | Tester page: small 3D barbell, Android closed testing (3 steps), iPhone TestFlight, QR code on computers. Both have the direct APK download under the Android steps; the Persian page alone adds the help for Iran: VPN note, error 403 at step 2. `/test/` sends Iran's time zone (or a saved Persian choice) to `/fa/test/` (`assets/lang.js`, `data-persian-page`; AGENTS.md rule 12) | English, Persian — `noindex` |
 | `/guides/…`, `/fa/guides/…` | Three guides in both languages: workout log, plan import, reading progress | English + Persian |
-| `/fa/guides/…` (7 more) | Persian-only guides written for Persian search (owner, 2026-11-12): 3-day beginner program, 4-day upper/lower, push-pull-legs, home bodyweight, workout log sheet, progressive overload, warm-up. Each has a program table, an FAQ (FAQPage + Article schema) and a CTA to `/fa/test/`; listed in «راهنماها» on `/fa/` (`FA_GUIDES` in `tools/build.py`) | Persian |
+| `/fa/guides/…` (7 more) | Persian-only guides written for Persian search (owner, 2026-11-12): 3-day beginner program, 4-day upper/lower, push-pull-legs, home bodyweight, workout log sheet, progressive overload, warm-up. Each has a program table, an FAQ (FAQPage + Article schema) and a CTA to `/fa/#get`; listed in «راهنماهای تمرین» on `/fa/` (`FA_GUIDES` in `tools/build.py`) | Persian |
+| `/fa/guides/` | List of all ten Persian guides with a line each (owner, 2026-12-03); the list and every guide's «راهنماهای مرتبط» are generated from `FA_GUIDES` / `RELATED` in `tools/build.py` (`<!-- guides-list -->`, `<!-- related -->` markers). Every Persian guide: breadcrumb through `/fa/guides/`, «آخرین به‌روزرسانی» line, Article by TRAFACTOR, 2+ links to other guides in the text (checked by `tests/test_site.py`) | Persian |
 | `/privacy/`, `/terms/`, `/delete-account/` | Legal pages; both languages in one file, English is binding. Linked from the app and the stores: never move them | English + Persian (`?lang=fa`) |
 | `404.html` | Page not found | English + links to every language |
 
@@ -45,6 +46,7 @@ assets/base.css                     colours, fonts, top bar, language menu, foot
 assets/experience.css, experience.js   home page
 assets/barbell.js                   the 3D barbell (home + the small one on /test/); three.js loads only if the visitor is not saving data
 assets/page.css                     guides, legal pages, 404
+assets/guides/                      app screenshots for the guides (WebP, 540 × 1170, from the app repo's docs/store/screenshots/raw) and the blank workout-log sheet (xlsx)
 assets/test.css, testers.js         tester page and the download buttons
 assets/links.js                     EVERY download / tester link (see below)
 download/vazne-<version>.apk         direct Android download on /test/ (only the newest file; see below)

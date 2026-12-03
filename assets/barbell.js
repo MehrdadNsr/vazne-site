@@ -1,7 +1,7 @@
 /*
  * The 3D barbell (three.js), shared by the home page and the tester page.
  *
- * VazneBarbell.load(callback)  loads three.js once, then calls back. Never loads it for visitors in data-saver mode or
+ * VazneBarbell.load(callback)  loads three.js once (after the first interaction), then calls back. Never loads it for visitors in data-saver mode or
  *                              on 2G (mobile data is expensive in Iran): the drawn barbell (.poster) stays instead.
  * VazneBarbell.create(host, { fit }) → controller, or null without WebGL. The canvas goes into `host`, which gets the
  *                              class "rendered" once drawn (CSS then hides the poster). Dragging sideways turns the bar.
@@ -13,16 +13,32 @@
   'use strict';
   var waiting = null;
 
+  // three.js (650 KB) is fetched on the visitor's first touch, scroll, key or mouse move, not while the page loads:
+  // the drawn barbell (.poster) shows until then, and the first paint and taps stay fast on slow phones (2026-12-03).
+  var INTERACTION = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'scroll', 'keydown'];
+  function afterInteraction(fn) {
+    var done = false;
+    function go() {
+      if (done) return;
+      done = true;
+      INTERACTION.forEach(function (type) { removeEventListener(type, go, true); });
+      fn();
+    }
+    INTERACTION.forEach(function (type) { addEventListener(type, go, { capture: true, passive: true }); });
+  }
+
   function load(callback) {
     var connection = navigator.connection || {};
     if (connection.saveData || /2g$/.test(connection.effectiveType || '')) return;
     if (window.THREE) return callback();
     if (!waiting) {
       waiting = [];
-      var script = document.createElement('script');
-      script.src = '/assets/three-0.160.1.min.js';
-      script.onload = function () { waiting.forEach(function (fn) { fn(); }); };
-      document.head.appendChild(script);
+      afterInteraction(function () {
+        var script = document.createElement('script');
+        script.src = '/assets/three-0.160.1.min.js';
+        script.onload = function () { waiting.forEach(function (fn) { fn(); }); };
+        document.head.appendChild(script);
+      });
     }
     waiting.push(callback);
   }

@@ -2,6 +2,33 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-03 — SEO pass 2: the Persian guide cluster, two winners, speed
+
+Why (owner, Search Console 28 days): the Persian guides are indexed but bring little traffic; best signals are
+import-workout-plan (~4) and workout-log-sheet (~6). English untouched this round.
+
+- **import-workout-plan:** title «وارد کردن برنامه تمرینی به گوشی از عکس، PDF یا متن | وزنه», matching H1 and description;
+  step-by-step section (6 steps), example table (coach's text → exercise names exactly as in the app's bank), 5 more FAQ
+  (10), two app screenshots (WebP, Persian alt), the old «iOS و Android در مرحلهٔ آزمایش» line now says iPhone is on the App Store.
+- **workout-log-sheet:** title «جدول ثبت تمرین باشگاه: نمونهٔ آماده و فایل چاپی | وزنه», new H1/description; steps, a blank
+  table with a print button (prints only the table) and an xlsx download (`assets/guides/vazne-workout-log.xlsx`, RTL),
+  a two-session comparison table, 4 more FAQ (10), two screenshots.
+- **Cluster:** new `/fa/guides/` (CollectionPage + ItemList, in the sitemap and the Persian footer); «راهنماهای تمرین» on
+  `/fa/` moved right after the hero with a line per guide and a link to the list; every Persian guide: breadcrumb through
+  `/fa/guides/`, «آخرین به‌روزرسانی» line, 2+ links to other guides in the text, generated «راهنماهای مرتبط» (3 guides),
+  CTA to `/fa/#get` (App Store / Android) instead of the tester page. workout-tracker and track-workout-progress got an
+  Article node, a short new section with links and a screenshot.
+- **Structured data:** Article author/publisher = TRAFACTOR (Organization) with datePublished/dateModified on every Persian
+  guide; FAQPage rebuilt from the visible questions; the app node got the App Store link (downloadUrl / installUrl /
+  sameAs), applicationSubCategory «Health & Fitness», author/publisher. No offers or ratings (nothing invented). schema.org
+  validator: 0 errors on all 15 changed pages.
+- **Speed:** three.js is fetched on the first touch / scroll / key / mouse move instead of during load (the drawn barbell
+  shows until then); Estedad is preloaded on the Persian/Arabic pages and the guides. Lighthouse mobile, same local server,
+  median of 3: /fa/ performance 73 → 98 (TBT 1247 → 1 ms, CLS 0.008 → 0); workout-log-sheet 98 → 99 (CLS 0.035 → 0).
+- sitemap lastmod 2026-12-03 for the changed pages; tests: the cluster rules above, unique titles; AGENTS.md rule 12
+  exception now names `/fa/guides/`.
+- Checked: `tools/check.sh --browser`, mobile screenshots at 390 px (RTL, no horizontal scroll, no console errors).
+
 ## 2026-12-02 — direct APK 2.0.0
 - What: `download/vazne-2.0.0.apk` replaces 1.7.0 (EAS `website-apk` build `92cc3698`, app commit `5a52a753` — the same commit as the iOS 2.0.0 build 34 and the Play build; 69 MB); links in `assets/links.js`, `/test/`, `/fa/test/`.
 - Why: Vazne 2.0 (public release); the site APK follows every Android build.
