@@ -2,8 +2,8 @@
   "name": "Español",
   "short": "ES",
   "meta": {
-    "title": "Vazne: registro de entrenamiento para el gimnasio | Tu compañero de gym",
-    "description": "Vazne, tu compañero de gym para iOS y Android. Importa tu plan de entrenamiento, registra pesos y repeticiones, controla tus descansos y sigue tu progreso. La app está en inglés y persa.",
+    "title": "Vazne: registro de entrenamiento | Tu compañero de gym",
+    "description": "Vazne, tu compañero de gym para iOS y Android. Importa tu plan, registra pesos y repeticiones, controla tus descansos y sigue tu progreso. En inglés y persa.",
     "og_locale": "es_ES",
     "og_image_alt": "Vazne, tu compañero de gym: planes de entrenamiento, registro de series y seguimiento del progreso."
   },

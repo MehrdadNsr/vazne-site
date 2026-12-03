@@ -2,6 +2,14 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-03 (later) — price «free» in the app schema, shorter home titles / descriptions
+
+Why (owner, 2026-12-03): the app is free; Search Console cuts titles over ~60 and descriptions over ~155 characters.
+
+- App node (home pages' JSON-LD): `offers` = price 0 (USD, free). The test now allows `offers` only with price 0, still no ratings.
+- en description 161 → 151, ar 165 → 149, es title 71 → 54 and description 186 → 157 (same meaning, shorter). fa unchanged.
+- Checked: `python3 tools/build.py`, `bash tools/check.sh` (all pass).
+
 ## 2026-12-03 — SEO pass 2: the Persian guide cluster, two winners, speed
 
 Why (owner, Search Console 28 days): the Persian guides are indexed but bring little traffic; best signals are

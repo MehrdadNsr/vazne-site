@@ -82,7 +82,9 @@ for url in urls:
     for graph in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
         for node in json.loads(graph)['@graph']:
             check(node['@type'] in ['WebSite', 'SoftwareApplication', 'WebPage', 'BreadcrumbList', 'Article', 'FAQPage', 'Organization', 'CollectionPage', 'ItemList'], f'{url}: unexpected JSON-LD {node["@type"]}')
-            check(not any(k in node for k in ['aggregateRating', 'review', 'offers']), f'{url}: no invented ratings/prices')
+            check(not any(k in node for k in ['aggregateRating', 'review']), f'{url}: no invented ratings')
+            # the only price allowed is "free" (owner, 2026-12-03)
+            check('offers' not in node or (node['offers'].get('price') == '0' and node['@type'] == 'SoftwareApplication'), f'{url}: offers must be price 0')
 for home_lang, home in HOMES.items():
     page = pages[local(home)]
     langs = {a['hreflang'] for a in page.find('link', rel='alternate') if 'hreflang' in a}

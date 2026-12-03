@@ -248,7 +248,8 @@ def json_ld(lang):
          'applicationCategory': 'HealthApplication', 'applicationSubCategory': 'Health & Fitness',
          'operatingSystem': 'iOS, Android', 'inLanguage': ['en', 'fa'],
          'downloadUrl': APP_STORE, 'installUrl': APP_STORE, 'sameAs': [APP_STORE],
-         # no 'offers' / ratings until the owner confirms them (tests/test_site.py: nothing invented)
+         # free on both stores (owner, 2026-12-03); still no ratings (tests/test_site.py: nothing invented)
+         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'category': 'free'},
          'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'},
          'description': get('en', 'meta.description'), 'image': SITE + '/social-card.png',
          'featureList': ['Workout plan import from photo or text', 'Weight and repetition logging', 'Rest timer', 'Workout history and progress tracking']},
