@@ -79,6 +79,9 @@ LASTMOD = {path: '2026-11-12' for path in list(HOME.values()) + ['/fa/guides/imp
 LASTMOD.update({path: '2026-12-03' for path in ['/fa/', '/fa/guides/'] + [f'/fa/guides/{g}/' for g in (
     'import-workout-plan', 'workout-log-sheet', 'workout-tracker', 'track-workout-progress', 'progressive-overload',
     'home-workout-no-equipment', 'warm-up-before-workout')]})
+# 2026-12-03 (later): en/ar/es home titles / descriptions, the privacy AI paragraph; delete-account date line (text of 1 Dec)
+LASTMOD.update({path: '2026-12-03' for path in ['/', '/ar/', '/es/', '/privacy/']})
+LASTMOD['/delete-account/'] = '2026-12-01'
 
 # The Persian guides, in the order shown on /fa/ («راهنماها») and on /fa/guides/: (url, title, one-line description).
 # The guides are written for Persian search; the other home pages have no such list.

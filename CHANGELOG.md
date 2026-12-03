@@ -2,6 +2,20 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-03 (later) — privacy: what the AI features also receive; Health permission path; delete-account date
+
+Why: vazne-desk checked the legal pages against the app's 2.0 line and the live `/v1/status` (mailbox #143; owner asked
+for that check and delegated the result, 2026-12-03). Calls checked in the app (`src/ai/build.ts`, `coach.ts`,
+`optimize.ts`, `path.ts`: `history_first`, `starting_weights`, `coach_memory`, `person_profile_v2`, `checkin_v2`).
+
+- /privacy/ §4 (fa + en): one added paragraph — the coach, builder, path and program changes may also receive the compact
+  lift table, starting weights, saved coach instructions, other sports / gym preference and check-in answers.
+- /privacy/ §7: the Health permission is asked only from Settings › Training › Apple Health / Health Connect («Connect»),
+  no longer «once after the first workout» (it is not in the app). Date 3 December 2026.
+- /delete-account/: date line only → 1 December 2026 (the 30-day text changed that day). Terms: unchanged (correct).
+- Two `<h1>` per legal page (fa + en halves) stay. Sitemap lastmod for /, /ar/, /es/, /privacy/, /delete-account/.
+- Checked: `bash tools/check.sh --browser` (all pass).
+
 ## 2026-12-03 (later) — price «free» in the app schema, shorter home titles / descriptions
 
 Why (owner, 2026-12-03): the app is free; Search Console cuts titles over ~60 and descriptions over ~155 characters.

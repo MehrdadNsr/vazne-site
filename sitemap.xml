@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://vazne.app/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/"/>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://vazne.app/ar/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/"/>
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://vazne.app/es/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/"/>
@@ -109,11 +109,13 @@
   </url>
   <url>
     <loc>https://vazne.app/privacy/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vazne.app/terms/</loc>
   </url>
   <url>
     <loc>https://vazne.app/delete-account/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>
