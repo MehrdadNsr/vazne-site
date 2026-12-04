@@ -2,6 +2,11 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-04 — privacy: Health summaries for the AI coach, body fat and distance removed
+- What: privacy §1 and §7 (fa + en) — with the user's separate in-app opt-in, weekly Health summaries (average sleep, average steps, weight trend, average resting heart rate; never raw records) go with program builder / optimizer requests to our server and Anthropic to personalize the program; not sold, not for ads; can be turned off any time. Body-fat percentage and walking/running distance removed from the list of Health reads.
+- Why: owner, 2026-12-04 — Google Play rejected the 2.0.0 Android update (Health Connect policy, 2026-12-03); app 2.1.0 drops those two reads, and the coach's Health summaries go on after Apple approves 2.0.0.
+- Checked: `bash tools/check.sh`.
+
 ## 2026-12-03 (later) — October app screenshots taken out of the guides
 
 Why (owner, 2026-12-03): the app looks different now (new look, themes); no old screenshots on the site. The 6 WebP shots
