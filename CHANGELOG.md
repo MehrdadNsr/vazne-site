@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-11 (meal plan, review) — privacy: the meal-plan bullet completed
+
+- What: `/privacy/` §4 meal-plan bullet (fa + en) now also lists meal names, day and meal targets and what a one-meal
+  swap sends (that meal, the other dishes of the day, the optional wish); the health line is scoped to «not sent to the
+  AI for the meal plan»; the plan and its form stay on the phone and are not in backups (vazne `DEVICE_KEYS`, PR #123).
+  Persian «آشپزی» → «سبک غذایی».
+- Why: Fable review of the first entry (owner's rule, 2026-12-11: review before merge).
+- Checked: `bash tools/check.sh`.
+
 ## 2026-12-11 (meal plan) — privacy: what the meal plan sends to the AI
 
 - What: `/privacy/` §4 (Persian and English) lists the new «Meal plan» AI feature and what it sends (country, cuisine,
