@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-11 (meal plan) — privacy: what the meal plan sends to the AI
+
+- What: `/privacy/` §4 (Persian and English) lists the new «Meal plan» AI feature and what it sends (country, cuisine,
+  foods avoided / allergies, diet style, cooking time, usual foods, goal, training days, the app-computed targets);
+  health answers and the medical box are never sent. «Last updated» → 11 December 2026.
+- Why: owner, 2026-12-11 — the app's meal plan (vazne PR #123, #117) sends new data to the model; the Worker flag
+  `MEAL_PLAN_ENABLED` is turned on only after this page says so.
+- Checked: `bash tools/check.sh`.
+
 ## 2026-12-11 (later) — Android is public on Google Play; /cdn-cgi/ out of search
 
 - What: hero status, FAQ «iPhone and Android?», closing Android button and line in all four languages now say Vazne is
