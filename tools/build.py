@@ -165,6 +165,15 @@ def legal(lang, path):
     return path if lang in ('en', 'bilingual') else f'{path}?lang={"fa" if lang == "fa" else "en"}'
 
 
+ANDROID_STORE = 'https://play.google.com/store/apps/details?id=com.vazne.app'
+
+
+def android_url(lang):
+    """Android button: Google Play (public since 2026-12). Persian pages keep the tester page, which also has the
+    direct APK for visitors in Iran, where Google Play doesn't open."""
+    return tester_url(lang) if lang == 'fa' else ANDROID_STORE
+
+
 def tester_url(lang):
     """Persian pages link straight to the Persian tester page; the rest to /test/ (English, or Persian for Iran)."""
     return '/fa/test/' if lang == 'fa' else '/test/'
@@ -299,7 +308,7 @@ def render_home(lang):
         'auto_language': AUTO_LANGUAGE.format(v=VERSION) if lang == 'en' else f'<script src="/assets/lang.js?v={VERSION}"></script>',
         'nav': nav(lang, HOME, home_page=True), 'footer': footer(lang, home_page=True),
         'arrow': ICON['arrow'], 'arrow_icon': ICON['arrow'], 'check_icon': ICON['check'],
-        'android_icon': ICON['android'], 'phone_icon': ICON['phone'], 'tester_url': tester_url(lang),
+        'android_icon': ICON['android'], 'phone_icon': ICON['phone'], 'tester_url': tester_url(lang), 'android_url': android_url(lang),
         'guides_section': guides_section(lang),
         # Persian / Arabic text is drawn in Estedad: fetch it with the CSS, not after it (no late font swap)
         'font_preload': '<link rel="preload" href="/assets/Estedad.woff2" as="font" type="font/woff2" crossorigin>\n' if lang in RTL else '',

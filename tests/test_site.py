@@ -192,8 +192,9 @@ for path, text in texts.items():
         check(links['iosTestFlight'].endswith('/' + code), f'{path.relative_to(ROOT)}: TestFlight code {code} is not the one in links.js')
 for home_lang, home in HOMES.items():
     text = texts[local(home)]
-    tester = '/fa/test/' if home_lang == 'fa' else '/test/'
-    check(f'class="store" href="{tester}"' in text, f'{home}: Android button must go to {tester}')
+    # Android: Google Play (public since 2026-12); Persian pages keep the tester page, which has the direct APK for Iran
+    android = '/fa/test/' if home_lang == 'fa' else links['androidStore']
+    check(f'class="store" href="{android}"' in text, f'{home}: Android button must go to {android}')
     check('class="store" data-link="ios"' in text, f'{home}: iPhone button must use the ios link')
 
 # 6. Translations complete (same keys in every language)

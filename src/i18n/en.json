@@ -41,7 +41,7 @@
     "note_start": "YOUR NEXT PERSONAL BEST<br>STARTS WITH ONE MORE REP",
     "note_end": "DRAG TO EXPLORE<br>ADJUST YOUR LOAD",
     "cta": "Explore the experience",
-    "status": "iPhone on the App Store · Android in testing",
+    "status": "On the App Store and Google Play",
     "load_label": "MAKE IT HEAVIER",
     "range_label": "Barbell weight in kilograms",
     "plates": "{n} × 5 KG / SIDE",
@@ -116,7 +116,7 @@
       ],
       [
         "Can I download it now?",
-        "Yes on iPhone: Vazne is on the <a href=\"https://apps.apple.com/app/id6815885757\">App Store</a>. On Android it is still in a closed test on Google Play; the steps are on <a href=\"/test/\">vazne.app/test</a>."
+        "Yes: Vazne is on the <a href=\"https://apps.apple.com/app/id6815885757\">App Store</a> and on <a href=\"https://play.google.com/store/apps/details?id=com.vazne.app\">Google Play</a>. If Google Play does not open for you, the direct Android download is on <a href=\"/test/\">vazne.app/test</a>."
       ],
       [
         "Does this website save my workout?",
@@ -136,10 +136,10 @@
     "eyebrow": "YOUR NEXT CHAPTER STARTS WITH A SET",
     "title": "Show up.<br><span>Level up.</span>",
     "android": "Android",
-    "android_sub": "Closed testing on Google Play",
+    "android_sub": "Get it on Google Play",
     "iphone": "iPhone",
     "tester": "Become a Vazne tester",
-    "text": "Built for your training. In English and Persian.<br>iPhone on the App Store · Android in testing.",
+    "text": "Built for your training. In English and Persian.<br>On the App Store and Google Play.",
     "qr": "Show the QR code",
     "qr_sub": "Scan it with your iPhone camera to open Vazne on the App Store."
   }

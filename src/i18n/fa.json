@@ -40,7 +40,7 @@
     "note_start": "رکورد بعدی‌ات<br>با یه تکرار بیشتر شروع می‌شه",
     "note_end": "بکش و بچرخون<br>وزنه رو تنظیم کن",
     "cta": "وزنه رو تجربه کن",
-    "status": "آیفون در App Store · اندروید در مرحلهٔ آزمایشی",
+    "status": "روی App Store و Google Play",
     "load_label": "وزنه رو بیشتر کن",
     "range_label": "وزن هالتر به کیلوگرم",
     "plates": "{n} × ۵ کیلو در هر طرف",
@@ -115,7 +115,7 @@
       ],
       [
         "الان می‌توانم اپ را دانلود کنم؟",
-        "روی آیفون بله: وزنه در <a href=\"https://apps.apple.com/app/id6815885757\">App Store</a> است. روی اندروید هنوز در تست بستهٔ Google Play است؛ مراحلش در <a href=\"/fa/test/\">vazne.app/test</a> آمده است."
+        "بله: وزنه در <a href=\"https://apps.apple.com/app/id6815885757\">App Store</a> و <a href=\"https://play.google.com/store/apps/details?id=com.vazne.app\">Google Play</a> است. اگر Google Play برایتان باز نمی‌شود، فایل مستقیم اندروید در <a href=\"/fa/test/\">vazne.app/test</a> است."
       ],
       [
         "این سایت تمرین من را ذخیره می‌کند؟",
@@ -135,10 +135,10 @@
     "eyebrow": "فصل بعدی‌ات با یه ست شروع می‌شه",
     "title": "شروع کن.<br><span>قوی‌تر شو.</span>",
     "android": "اندروید",
-    "android_sub": "تست بسته در Google Play",
+    "android_sub": "Google Play یا دانلود مستقیم",
     "iphone": "آیفون",
     "tester": "تستر وزنه شو",
-    "text": "برای تمرین تو. به فارسی و انگلیسی.<br>آیفون در App Store · اندروید در مرحلهٔ آزمایشی.",
+    "text": "برای تمرین تو. به فارسی و انگلیسی.<br>روی App Store و Google Play.",
     "qr": "نمایش QR کد",
     "qr_sub": "با دوربین آیفونت اسکنش کن تا وزنه توی App Store باز بشه."
   }

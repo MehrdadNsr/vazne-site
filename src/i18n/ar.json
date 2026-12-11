@@ -40,7 +40,7 @@
     "note_start": "رقمك القياسي القادم<br>يبدأ بتكرار إضافي",
     "note_end": "اسحب لتستكشف<br>واضبط الوزن",
     "cta": "اكتشف التجربة",
-    "status": "iPhone على App Store · Android في مرحلة الاختبار",
+    "status": "على App Store وGoogle Play",
     "load_label": "زِد الوزن",
     "range_label": "وزن البار بالكيلوغرام",
     "plates": "{n} × 5 كغ لكل جانب",
@@ -115,7 +115,7 @@
       ],
       [
         "هل يمكنني تنزيل التطبيق الآن؟",
-        "نعم على iPhone: Vazne متاح على <a href=\"https://apps.apple.com/app/id6815885757\">App Store</a>. أما على Android فما زال في اختبار مغلق على Google Play؛ الخطوات في <a href=\"/test/\">vazne.app/test</a>."
+        "نعم: Vazne متاح على <a href=\"https://apps.apple.com/app/id6815885757\">App Store</a> وعلى <a href=\"https://play.google.com/store/apps/details?id=com.vazne.app\">Google Play</a>. إذا لم يفتح Google Play لديك، فالتنزيل المباشر لـ Android موجود في <a href=\"/test/\">vazne.app/test</a>."
       ],
       [
         "هل يحفظ هذا الموقع تمريني؟",
@@ -135,10 +135,10 @@
     "eyebrow": "فصلك القادم يبدأ بمجموعة",
     "title": "ابدأ.<br><span>وكن أقوى.</span>",
     "android": "أندرويد",
-    "android_sub": "اختبار مغلق على Google Play",
+    "android_sub": "متاح على Google Play",
     "iphone": "آيفون",
     "tester": "كن مختبِراً لـ Vazne",
-    "text": "صُمّم لتمرينك. التطبيق بالإنجليزية والفارسية حالياً.<br>iPhone على App Store · Android في مرحلة الاختبار.",
+    "text": "صُمّم لتمرينك. التطبيق بالإنجليزية والفارسية حالياً.<br>على App Store وGoogle Play.",
     "qr": "عرض رمز QR",
     "qr_sub": "امسحه بكاميرا iPhone لفتح Vazne على App Store."
   }

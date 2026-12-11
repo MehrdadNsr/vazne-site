@@ -36,3 +36,11 @@ Google Search Console sent three page-indexing notices for vazne.app, without UR
 - In Search Console, open the **Not found (404)** report and press **Validate fix**.
 - If old APK addresses are listed there, they can be left to drop out on their own, or removed with the Removals tool.
 - Look at the URLs in the **Page with redirect** report: if any is not an `http://` or `www.` address, send it over.
+
+## Later the same night (2026-12-11)
+
+- Search Console showed the real URLs: the only 404 was `https://vazne.app/cdn-cgi/l/email-protection` (Cloudflare's
+  email obfuscation), now `Disallow: /cdn-cgi/` in robots.txt; "Page with redirect"/"Alternate page" are `?lang=` and
+  `http://` variants that canonical to the clean page, which is by design. Cloudflare «Always Use HTTPS» is now on.
+- Android is public on Google Play: the site no longer says «in testing» in any language; the Android button goes to
+  Google Play (fa keeps the tester page with the direct APK).

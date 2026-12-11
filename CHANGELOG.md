@@ -2,6 +2,17 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-11 (later) — Android is public on Google Play; /cdn-cgi/ out of search
+
+- What: hero status, FAQ «iPhone and Android?», closing Android button and line in all four languages now say Vazne is
+  on the App Store and Google Play (no more «in testing»); the FAQ keeps the direct Android download on /test/ for
+  anyone Google Play doesn't open for. The closing Android button goes to Google Play on en / ar / es; on fa it stays on
+  /fa/test/ (Google Play + direct APK, since Google Play doesn't open in Iran). `robots.txt`: `Disallow: /cdn-cgi/`.
+- Why: owner, 2026-12-11 — production on Google Play is open and 2.2 is out (public listing checked). Search Console's
+  only 404 was `/cdn-cgi/l/email-protection`, a link Cloudflare's email obfuscation writes into pages since the DNS
+  moved to Cloudflare. Also: Cloudflare «Always Use HTTPS» turned on for the zone (http://vazne.app/ was answering 200).
+- Checked: `python3 tools/build.py`, `bash tools/check.sh` (the Android-button test now expects Google Play outside fa).
+
 ## 2026-12-11 — SEO: robots for /download/, checks for 404 and redirect sources (Duet)
 - What: `robots.txt` gets `Disallow: /download/` (tester pages stay allowed, rule 8). `tests/test_site.py` now also checks
   absolute `https://vazne.app/…` links, fails on a link to a page folder without the trailing `/`, and requires the robots
