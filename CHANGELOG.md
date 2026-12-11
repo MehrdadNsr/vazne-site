@@ -9,7 +9,8 @@ Newest first. Each entry: what changed, why, how it was checked.
   so-so / poor, date, the workout's feel, no hours) are also sent, even without Health connected; used only to explain a
   weak workout; they stay on the phone and are not in backups (vazne PRs #119, #125).
 - Why: owner, 2026-12-11 — the Worker flag `HEALTH_SUMMARIES_ENABLED` goes on only after this page says so.
-- Checked: `bash tools/check.sh`.
+- Checked: `bash tools/check.sh`; Fable review against the app code (wording: «we instruct the AI», up to 8 answers, no ask
+  without Health, saved only on the phone) applied.
 
 ## 2026-12-11 (meal plan, review) — privacy: the meal-plan bullet completed
 
