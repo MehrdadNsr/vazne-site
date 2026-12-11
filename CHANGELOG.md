@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-10 — download: APK 2.2.0 replaces 2.0.0
+- What: `download/vazne-2.2.0.apk` (app 2.2.0, versionCode 26, EAS `cf9bf484`, same commit `b1d67a7f` as the store builds)
+  replaces 2.0.0; `androidApk` in `assets/links.js` and the fallback links on /test/ and /fa/test/ point to it (still ~69 MB).
+- Why: rule «with every new Android build, replace the site APK»; 2.2.0 has the Health Connect fix (no body fat / distance)
+  and bugs #132–#158. 2.1.0 never went on the site.
+- Checked: bundle scanned for API keys (none); `bash tools/check.sh`.
+
 ## 2026-12-04 — privacy: Health summaries for the AI coach, body fat and distance removed
 - What: privacy §1 and §7 (fa + en) — with the user's separate in-app opt-in, weekly Health summaries (average sleep, average steps, weight trend, average resting heart rate; never raw records) go with program builder / optimizer requests to our server and Anthropic to personalize the program; not sold, not for ads; can be turned off any time. Body-fat percentage and walking/running distance removed from the list of Health reads.
 - Why: owner, 2026-12-04 — Google Play rejected the 2.0.0 Android update (Health Connect policy, 2026-12-03); app 2.1.0 drops those two reads, and the coach's Health summaries go on after Apple approves 2.0.0.
