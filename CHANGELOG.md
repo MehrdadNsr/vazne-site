@@ -2,6 +2,18 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-11 — SEO: robots for /download/, checks for 404 and redirect sources (Duet)
+- What: `robots.txt` gets `Disallow: /download/` (tester pages stay allowed, rule 8). `tests/test_site.py` now also checks
+  absolute `https://vazne.app/…` links, fails on a link to a page folder without the trailing `/`, and requires the robots
+  rule and no `/download/` in the sitemap. README «Search» line updated. Work log in `DUET.md`.
+- Why: Search Console mails — «Not found (404)» (2026-12-09), «Excluded by 'noindex' tag» (2026-11-09), «Page with redirect»
+  (2026-10-15). Full history scan (`git log --diff-filter=DR`): no HTML page was ever deleted or renamed; the gone public
+  paths are the replaced APKs (1.1.9, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 2.0.0), the six October guide screenshots and the
+  pre-2026-10-30 root CSS/JS files. No current link, sitemap URL, canonical or hreflang points to a missing or redirecting
+  path. The noindex report is /test/, /fa/test/ and 404.html, as intended.
+- Checked: `python3 tools/build.py`, `bash tools/check.sh` (all pass; `--browser` not run, no browser here); the new folder
+  check was tried with a broken link on purpose and failed as it should.
+
 ## 2026-12-10 — download: APK 2.2.0 replaces 2.0.0
 - What: `download/vazne-2.2.0.apk` (app 2.2.0, versionCode 26, EAS `cf9bf484`, same commit `b1d67a7f` as the store builds)
   replaces 2.0.0; `androidApk` in `assets/links.js` and the fallback links on /test/ and /fa/test/ point to it (still ~69 MB).

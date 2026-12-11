@@ -96,7 +96,7 @@ Work on a branch or a separate folder, never directly on `main`. When everything
 minute and open the changed pages on https://vazne.app. Website changes never touch the app repository, the app server
 or DNS records other than the website's own (the `api` record belongs to the app server).
 
-Search: the sitemap is at https://vazne.app/sitemap.xml (submit it in Google Search Console after big changes). Do not invent prices, ratings,
+Search: the sitemap is at https://vazne.app/sitemap.xml (submit it in Google Search Console after big changes). `robots.txt` has `Disallow: /download/` (the APKs are replaced with every build; old ones would show as 404s) and must never Disallow the `noindex` pages (AGENTS.md rule 8). Internal links to a page folder always end in `/`: without it GitHub Pages answers with a 301 ("Page with redirect"); `tests/test_site.py` checks both. Do not invent prices, ratings,
 reviews, store links or download counts in the structured data; the app is in testing.
 
 ## Publishing

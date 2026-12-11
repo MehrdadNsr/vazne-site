@@ -96,6 +96,9 @@ for home_lang, home in HOMES.items():
 robots = (ROOT / 'robots.txt').read_text()
 check('Sitemap: ' + SITE + '/sitemap.xml' in robots, 'robots.txt must point to the sitemap')
 check('Disallow: /test' not in robots and 'Disallow: /fa/test' not in robots, 'do not Disallow the tester pages (crawlers must see their noindex)')
+# APKs (69 MB, replaced with every build) are not for search: old ones would show as 404 in Search Console (2026-12-11)
+check(re.search(r'^Disallow: /download/$', robots, re.M) is not None, 'robots.txt must Disallow /download/')
+check(not any('/download/' in u for u in urls), 'the APK folder must stay out of the sitemap')
 # Tester pages (owner, 2026-10-30): the Iran-only help (VPN, error 403, direct APK) is on the Persian page only
 check(not re.search(r'VPN|class="fix"|class="notice"', texts[ROOT / 'test/index.html']), 'test/: the English page must not carry the Iran-only help')
 check('class="apk"' in texts[ROOT / 'test/index.html'], 'test/: the direct APK download is missing (owner, 2026-11-13: on both pages)')
@@ -152,11 +155,15 @@ for path, page in pages.items():
         for attr in ('href', 'src'):
             target = attrs.get(attr, '')
             u = urlsplit(target)
+            if u.netloc == 'vazne.app' and u.scheme == 'https':
+                u = u._replace(scheme='', netloc='')  # our own absolute links are checked like local ones
             if not target or u.scheme or u.netloc:
                 continue
             if u.path:
                 dest = local(u.path) if u.path.startswith('/') else local(str(path.parent.relative_to(ROOT) / u.path))
                 check(dest.exists(), f'{rel}: broken link {target}')
+                # a folder without the trailing slash is a 301 on GitHub Pages ("Page with redirect" in Search Console)
+                check(not (dest.is_dir() and (dest / 'index.html').exists()), f'{rel}: link to a folder without the trailing slash: {target}')
                 if u.fragment and dest.exists() and dest.suffix == '.html':
                     check(f'id="{u.fragment}"' in texts.get(dest, ''), f'{rel}: missing #{u.fragment} in {u.path}')
             elif u.fragment:

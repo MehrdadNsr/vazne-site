@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# APK files are for the tester page, not for search; old builds are removed with each new one
+Disallow: /download/
 
 Sitemap: https://vazne.app/sitemap.xml
