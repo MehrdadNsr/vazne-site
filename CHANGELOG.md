@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-11 (sleep) — privacy: self-reported sleep answers in the coach summary
+
+- What: `/privacy/` §1 summary bullet and §7 Apple Health / Health Connect bullet (fa + en): under the same «weekly Health
+  summary for the AI coach» permission, the person's own answers to «دیشب چطور خوابیدی؟» from the last 28 days (good /
+  so-so / poor, date, the workout's feel, no hours) are also sent, even without Health connected; used only to explain a
+  weak workout; they stay on the phone and are not in backups (vazne PRs #119, #125).
+- Why: owner, 2026-12-11 — the Worker flag `HEALTH_SUMMARIES_ENABLED` goes on only after this page says so.
+- Checked: `bash tools/check.sh`.
+
 ## 2026-12-11 (meal plan, review) — privacy: the meal-plan bullet completed
 
 - What: `/privacy/` §4 meal-plan bullet (fa + en) now also lists meal names, day and meal targets and what a one-meal
