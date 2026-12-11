@@ -44,3 +44,10 @@ Google Search Console sent three page-indexing notices for vazne.app, without UR
   `http://` variants that canonical to the clean page, which is by design. Cloudflare «Always Use HTTPS» is now on.
 - Android is public on Google Play: the site no longer says «in testing» in any language; the Android button goes to
   Google Play (fa keeps the tester page with the direct APK).
+
+## 2026-12-11: Bing, Yandex and IndexNow
+
+- Bing Webmaster Tools: site imported from Google Search Console; sitemap https://vazne.app/sitemap.xml submitted.
+- Yandex Webmaster: site added. Verification: file /yandex_2d22e7ccc5886b47.html. The Verify button in Yandex is Mehrdad's to press (it accepts Yandex's user agreement).
+- IndexNow: key file `/47cf6a436b549232062caab0739e6308.txt` (same key on all of Mehrdad's sites; IndexNow keys are public by design). Ping changed URLs with
+  `https://api.indexnow.org/indexnow?url=<URL>&key=47cf6a436b549232062caab0739e6308` (Bing, Yandex, Seznam, Naver all share IndexNow).
