@@ -9,7 +9,7 @@ Pages from the `main` branch, repository root**: a push to `main` is live within
 | URL | What | Language |
 |---|---|---|
 | `/`, `/fa/`, `/ar/`, `/es/` | Home page (3D barbell, demo, FAQ, download buttons) | English, Persian, Arabic, Spanish |
-| `/test/`, `/fa/test/` | Tester page: small 3D barbell, Android closed testing (3 steps), iPhone TestFlight, QR code on computers. Both have the direct APK download under the Android steps; the Persian page alone adds the help for Iran: VPN note, error 403 at step 2. `/test/` sends Iran's time zone (or a saved Persian choice) to `/fa/test/` (`assets/lang.js`, `data-persian-page`; AGENTS.md rule 12) | English, Persian — `noindex` |
+| `/test/`, `/fa/test/` | Download page (the tester page until 2026-12-16; the address stays for old links and QR codes): small 3D barbell, Android = Google Play button + direct APK, iPhone = App Store, QR code on computers. The Persian page alone adds the Iran note (Google Play needs a VPN, or take the APK). `/test/` sends Iran's time zone (or a saved Persian choice) to `/fa/test/` (`assets/lang.js`, `data-persian-page`; AGENTS.md rule 12) | English, Persian — `noindex` |
 | `/guides/…`, `/fa/guides/…` | Three guides in both languages: workout log, plan import, reading progress | English + Persian |
 | `/fa/guides/…` (7 more) | Persian-only guides written for Persian search (owner, 2026-11-12): 3-day beginner program, 4-day upper/lower, push-pull-legs, home bodyweight, workout log sheet, progressive overload, warm-up. Each has a program table, an FAQ (FAQPage + Article schema) and a CTA to `/fa/#get`; listed in «راهنماهای تمرین» on `/fa/` (`FA_GUIDES` in `tools/build.py`) | Persian |
 | `/fa/guides/` | List of all ten Persian guides with a line each (owner, 2026-12-03); the list and every guide's «راهنماهای مرتبط» are generated from `FA_GUIDES` / `RELATED` in `tools/build.py` (`<!-- guides-list -->`, `<!-- related -->` markers). Every Persian guide: breadcrumb through `/fa/guides/`, «آخرین به‌روزرسانی» line, Article by TRAFACTOR, 2+ links to other guides in the text (checked by `tests/test_site.py`) | Persian |
@@ -47,8 +47,8 @@ assets/experience.css, experience.js   home page
 assets/barbell.js                   the 3D barbell (home + the small one on /test/); three.js loads only if the visitor is not saving data
 assets/page.css                     guides, legal pages, 404
 assets/guides/                      app screenshots for the guides (WebP, 540 × 1170, from the app repo's docs/store/screenshots/raw) and the blank workout-log sheet (xlsx)
-assets/test.css, testers.js         tester page and the download buttons
-assets/links.js                     EVERY download / tester link (see below)
+assets/test.css, testers.js         download page and the download buttons
+assets/links.js                     EVERY download link (see below)
 download/vazne-<version>.apk         direct Android download on /test/ (only the newest file; see below)
 assets/lang.js                      language menu, saved choice, first-visit language
 assets/legal.js                     picks English or Persian on the legal pages
@@ -62,8 +62,7 @@ tests/                              test_site.py (links, SEO, translations), scr
 
 ## Common changes
 
-- **A download or tester link** (e.g. the App Store link at launch): edit `assets/links.js`. Fill `iosAppStore` and every
-  iPhone button switches to the App Store, with TestFlight as a secondary link. Also update the same link in the HTML
+- **A download link**: edit `assets/links.js` (Google Play, APK, App Store; Myket / Cafe Bazaar to be added later). Also update the same link in the HTML
   (it is the fallback without JavaScript; `tests/test_site.py` fails until they match). If the tester page's address
   changes, regenerate its QR code: `python3 tools/make_qr.py`.
 - **New Android build → new APK on /test/:** in the app repo build the `website-apk` profile too

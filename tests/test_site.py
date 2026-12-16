@@ -99,10 +99,13 @@ check('Disallow: /test' not in robots and 'Disallow: /fa/test' not in robots, 'd
 # APKs (69 MB, replaced with every build) are not for search: old ones would show as 404 in Search Console (2026-12-11)
 check(re.search(r'^Disallow: /download/$', robots, re.M) is not None, 'robots.txt must Disallow /download/')
 check(not any('/download/' in u for u in urls), 'the APK folder must stay out of the sitemap')
-# Tester pages (owner, 2026-10-30): the Iran-only help (VPN, error 403, direct APK) is on the Persian page only
+# Download pages (/test/, owner 2026-12-16): Google Play + direct APK on both, the Iran-only VPN note on the Persian page only, no beta steps
 check(not re.search(r'VPN|class="fix"|class="notice"', texts[ROOT / 'test/index.html']), 'test/: the English page must not carry the Iran-only help')
 check('class="apk"' in texts[ROOT / 'test/index.html'], 'test/: the direct APK download is missing (owner, 2026-11-13: on both pages)')
-check(all(k in texts[ROOT / 'fa/test/index.html'] for k in ('VPN', 'class="apk"', 'class="fix"')), 'fa/test/: VPN, 403 and APK help missing')
+check(all(k in texts[ROOT / 'fa/test/index.html'] for k in ('VPN', 'class="apk"')), 'fa/test/: VPN note or APK missing')
+for p in ('test/index.html', 'fa/test/index.html'):
+    check('data-link="androidStore"' in texts[ROOT / p], f'{p}: Google Play button missing')
+    check(not re.search(r'testflight|apps/testing|groups\.google|data-step', texts[ROOT / p], re.I), f'{p}: beta / closed-testing leftovers')
 # Every English page with a Persian twin sends Iran there (AGENTS.md rule 12)
 for spec_path, twin in [('test/index.html', '/fa/test/')] + [(f'guides/{g}/index.html', f'/fa/guides/{g}/') for g in ('workout-tracker', 'import-workout-plan', 'track-workout-progress')]:
     check(f'data-persian-page="{twin}"' in texts[ROOT / spec_path], f'{spec_path}: lang.js must carry data-persian-page="{twin}"')
@@ -183,17 +186,12 @@ for path, page in pages.items():
         key = attrs.get('data-link')
         if not key or key == 'iosAppStore':
             continue
-        expected = links['iosAppStore'] or links['iosTestFlight'] if key == 'ios' else links.get(key)
+        expected = links['iosAppStore'] if key == 'ios' else links.get(key)
         check(attrs.get('href') == expected, f'{path.relative_to(ROOT)}: data-link={key} href {attrs.get("href")} != links.js {expected}')
-for path, text in texts.items():
-    for code in re.findall(r'data-tf-code[^>]*>(\w+)<', text):
-        check(links['iosTestFlight'].endswith('/' + code), f'{path.relative_to(ROOT)}: shown TestFlight code {code} is not the one in links.js')
-    for code in re.findall(r'testflight\.apple\.com/join/(\w+)', text):
-        check(links['iosTestFlight'].endswith('/' + code), f'{path.relative_to(ROOT)}: TestFlight code {code} is not the one in links.js')
 for home_lang, home in HOMES.items():
     text = texts[local(home)]
-    # Android: Google Play (public since 2026-12); Persian pages keep the tester page, which has the direct APK for Iran
-    android = '/fa/test/' if home_lang == 'fa' else links['androidStore']
+    # Android: Google Play on every home page (production since 2026-12-16)
+    android = links['androidStore']
     check(f'class="store" href="{android}"' in text, f'{home}: Android button must go to {android}')
     check('class="store" data-link="ios"' in text, f'{home}: iPhone button must use the ios link')
 

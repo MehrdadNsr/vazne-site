@@ -2,6 +2,20 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-16 — Google Play is live: Android links go to Play, beta sections removed
+
+- What: every Android button (all four home pages, Persian included) now opens the Google Play listing. `/test/` and
+  `/fa/test/` became plain download pages: Google Play button + direct APK (`/download/vazne-2.2.0.apk`) for Android,
+  App Store for iPhone. Removed: the 3 closed-testing steps (Google group, opt-in, 403 help), TestFlight box and code,
+  and their links in `assets/links.js` (`androidGroup`, `androidOptIn`, `iosTestFlight`, `testFlightApp`). Nav / footer
+  «Become a tester / Testers» → «Download Vazne / Download» in all four languages; the closing section's tester link →
+  «Android file (APK) and all download links». «In testing» lines in the import-plan guide (en + fa) updated.
+  The Persian page keeps a short Iran note (Google Play needs a VPN, or take the APK). Same addresses, so old links
+  and QR codes still work.
+- Why: owner, 2026-12-16 — Vazne is in production on Google Play; give Android users Play and the direct file only.
+  Myket and Cafe Bazaar listings come later.
+- Checked: `bash tools/check.sh --browser` (tests updated: Play button + no beta leftovers on both download pages).
+
 ## 2026-12-11 (sleep) — privacy: self-reported sleep answers in the coach summary
 
 - What: `/privacy/` §1 summary bullet and §7 Apple Health / Health Connect bullet (fa + en): under the same «weekly Health
