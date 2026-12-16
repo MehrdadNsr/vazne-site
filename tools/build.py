@@ -51,8 +51,8 @@ PAGES = {
     'terms/index.html': {'lang': 'bilingual', 'alt': {'en': '/terms/?lang=en', 'fa': '/terms/?lang=fa'}},
     'delete-account/index.html': {'lang': 'bilingual', 'alt': {'en': '/delete-account/?lang=en', 'fa': '/delete-account/?lang=fa'}},
     '404.html': {'lang': 'en', 'alt': HOME},
-    # Tester page: English at /test/; lang.js sends Iran's time zone (or a saved Persian choice) to /fa/test/,
-    # which alone has the VPN, error-403 and direct-APK help (owner, 2026-10-30).
+    # Download page (was the tester page until 2026-12-16): English at /test/; lang.js sends Iran's time zone (or a
+    # saved Persian choice) to /fa/test/, which alone has the Iran (VPN) note. Both have the direct APK.
     'test/index.html': {'lang': 'en', 'alt': TESTER, 'tester_page': True},
     'fa/test/index.html': {'lang': 'fa', 'alt': TESTER, 'tester_page': True},
 }
@@ -169,13 +169,14 @@ ANDROID_STORE = 'https://play.google.com/store/apps/details?id=com.vazne.app'
 
 
 def android_url(lang):
-    """Android button: Google Play (public since 2026-12). Persian pages keep the tester page, which also has the
-    direct APK for visitors in Iran, where Google Play doesn't open."""
-    return tester_url(lang) if lang == 'fa' else ANDROID_STORE
+    """Android button: Google Play on every page (production since 2026-12-16, owner). The direct APK for visitors in
+    Iran, where Google Play doesn't open, is on the download page (/test/, /fa/test/), linked under the buttons."""
+    return ANDROID_STORE
 
 
 def tester_url(lang):
-    """Persian pages link straight to the Persian tester page; the rest to /test/ (English, or Persian for Iran)."""
+    """Download page (Google Play, direct APK, App Store; formerly the tester page). Persian pages link straight to the
+    Persian one; the rest to /test/ (English, or Persian for Iran)."""
     return '/fa/test/' if lang == 'fa' else '/test/'
 
 

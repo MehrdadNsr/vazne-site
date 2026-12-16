@@ -126,7 +126,7 @@ test('blocked storage does not break anything', () => {
 function runTesters({ ua, touch = 0, appStore = '' }) {
   const attrs = {};
   const classes = new Set();
-  const anchors = ['ios', 'androidGroup', 'iosTestFlight'].map((key) => ({ key, href: null, getAttribute: () => key, setAttribute(_, v) { this.href = v; } }));
+  const anchors = ['ios', 'androidStore', 'androidApk'].map((key) => ({ key, href: null, getAttribute: () => key, setAttribute(_, v) { this.href = v; } }));
   const ctx = {
     window: {},
     navigator: { userAgent: ua, maxTouchPoints: touch },
@@ -152,13 +152,10 @@ test('testers.js detects the platform', () => {
   assert.strictEqual(runTesters({ ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }).device, 'desktop');
 });
 
-test('iPhone buttons use TestFlight until the App Store link is set', () => {
-  const before = runTesters({ ua: 'x' });
-  assert.strictEqual(before.hrefs.ios, 'https://testflight.apple.com/join/9g8auNhk');
-  assert.strictEqual(before.appstore, false);
-  const after = runTesters({ ua: 'x', appStore: 'https://apps.apple.com/app/id1' });
-  assert.strictEqual(after.hrefs.ios, 'https://apps.apple.com/app/id1');
-  assert.strictEqual(after.hrefs.iosTestFlight, 'https://testflight.apple.com/join/9g8auNhk');
-  assert.strictEqual(after.appstore, true);
-  assert.strictEqual(after.hrefs.androidGroup, 'https://groups.google.com/g/vazne-pre-release-testing');
+test('download buttons get their links from links.js', () => {
+  const r = runTesters({ ua: 'x', appStore: 'https://apps.apple.com/app/id1' });
+  assert.strictEqual(r.hrefs.ios, 'https://apps.apple.com/app/id1');
+  assert.strictEqual(r.appstore, true);
+  assert.strictEqual(r.hrefs.androidStore, 'https://play.google.com/store/apps/details?id=com.vazne.app');
+  assert.match(r.hrefs.androidApk, /^\/download\/vazne-[\d.]+\.apk$/);
 });
