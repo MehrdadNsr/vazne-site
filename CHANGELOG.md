@@ -5,7 +5,7 @@ Newest first. Each entry: what changed, why, how it was checked.
 ## 2026-12-21 — Privacy: what the meal plan v2 sends to the AI
 
 - What: `/privacy/` meal-plan bullet (English and Persian) now also names the foods liked / never eaten, favourite
-  dishes, budget level, messages to the meal-plan coach with the current plan, and the shopping list's meals and number
+  dishes, budget level, the foods already at home, messages to the meal-plan coach with the current plan, and the shopping list's meals and number
   of people.
 - Why: the app's meal plan v2 (app repo PR 143) sends these when the person uses those parts.
 - Checked: `bash tools/check.sh`.
