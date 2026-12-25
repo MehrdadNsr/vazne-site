@@ -1,11 +1,11 @@
 <!-- STATUS:START — written by the project-status routine (about every 2 days). It replaces everything between START and END; write your own notes outside this block. -->
 # Status — vazne.app website
-- **Where it stands:** live on GitHub Pages from `main`. Google Play and App Store links plus the direct APK are on the download pages. Privacy page (fa + en) covers meal plan v2, foods at home, and sleep AI data.
-- **Newest commit:** `cb3fd52` 2026-12-21, PR #10: the privacy page names the foods already at home that the meal plan sends; before it PR #9 (`ad3221f`), what meal plan v2 sends to the AI.
+- **Where it stands:** live on GitHub Pages from `main`. Google Play and App Store links plus the direct APK are on the download pages. The privacy page (en + fa) now matches app 3.7: microphone for sleep tracking, Camera Coach, habits and widgets, Apple Watch, music browser, recipe search.
+- **Newest commit:** `d2d97b1` 2026-12-25, PR #12: a short demo video for a Google Play form, not linked from any page. Before it PR #11 (`ee9a86a`), the privacy text for app 3.7.
 - **Open PRs:** none.
-- **Left:** before the next store release of the app, check the privacy text against the features added in app 3.x (camera coach, music section, widgets, watch app, groups and league); unmerged branches `shots-incoming`, `legal-update`, `tra-terms`, `seo-fa-guides` and older `claude/*`, check before reuse.
-- **Next concrete step:** keep store links and the APK in step with each Android build.
+- **Left:** the direct APK has to follow the 3.7.0 Android release; unmerged branches `shots-incoming`, `legal-update`, `tra-terms`, `seo-fa-guides` and older `claude/*`, check before reuse.
+- **Next concrete step:** when app 3.7.0 is out, replace the APK and its version in the links and test pages (steps in the README).
 - **Waits on Mehrdad:** nothing.
 
-_Snapshot: 2026-12-23 (UTC), from this repo's commits, branches and open PRs._
+_Snapshot: 2026-12-25 (UTC), from this repo's commits, branches and open PRs._
 <!-- STATUS:END -->
