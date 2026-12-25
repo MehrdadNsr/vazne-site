@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-25 — Video for Google Play: why the app records at night
+
+- What: `download/sleep-microphone.mp4` (48 s, 3 MB): starting sleep tracking, the microphone sheet and permission, the running
+  notification, the report. Not linked from any page.
+- Why: Google Play's foreground service form asks for a public video link (app 3.7.0).
+- Checked: frames across the whole video, no personal data; `bash tools/check.sh`.
+
 ## 2026-12-25 — Privacy: sleep, Camera Coach, habits, widgets, watch, music browser, recipe search
 
 - What: `/privacy/` (English and Persian): the microphone line («the app does not use your microphone») is replaced by when and
