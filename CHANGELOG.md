@@ -2,6 +2,14 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-25 — Privacy: sleep, Camera Coach, habits, widgets, watch, music browser, recipe search
+
+- What: `/privacy/` (English and Persian): the microphone line («the app does not use your microphone») is replaced by when and
+  why it is used; new short parts for sleep tracking, Camera Coach, habits and widgets, the music section's browser; the Apple Watch
+  readings, iOS alarms, Apple Music and motion under permissions; recipe search and Brave Search. New date.
+- Why: owner, 2026-12-25 — app version 3.7 goes to both stores with these parts, and the page must say what the app does.
+- Checked: against the app's code (backup tables, device-only keys, permission texts); `bash tools/check.sh`.
+
 ## 2026-12-21 — Privacy: what the meal plan v2 sends to the AI
 
 - What: `/privacy/` meal-plan bullet (English and Persian) now also names the foods liked / never eaten, favourite
