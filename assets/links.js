@@ -12,7 +12,7 @@ window.VAZNE_LINKS = {
   androidStore: 'https://play.google.com/store/apps/details?id=com.vazne.app',
   // Direct download for anyone who can't reach Google Play (Iran). The file lives in this repo under /download/;
   // replace it (and the name here and in test/index.html) with each new Android build. Keep only the newest file.
-  androidApk: '/download/vazne-2.2.0.apk',
+  androidApk: '/download/vazne-3.7.0.apk',
 
   // iPhone
   iosAppStore: 'https://apps.apple.com/app/id6815885757',

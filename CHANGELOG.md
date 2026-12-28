@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-28 — download: APK 3.7.0 replaces 2.2.0
+
+- What: `download/vazne-3.7.0.apk` (app 3.7.0, versionCode 30, EAS `1f225678`, same commit `1dd5dd9b` as the store build, 84 MB);
+  2.2.0 removed; link and size updated on `/test/`, `/fa/test/` and in `assets/links.js`.
+- Why: 3.7.0 is live on Google Play since 2026-12-28; every new Android build replaces the site's file. The language lines keep
+  «English and Persian» until the iPhone version with Arabic is live too.
+- Checked: package, version and signer (same as 2.2.0, so it installs as an update), SHA-256 `71c6b30e…6e5d`, no keys
+  inside; `bash tools/check.sh`.
+
 ## 2026-12-25 — Video for Google Play: why the app records at night
 
 - What: `download/sleep-microphone.mp4` (48 s, 3 MB): starting sleep tracking, the microphone sheet and permission, the running
