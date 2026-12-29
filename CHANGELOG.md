@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-29 — The app is in Arabic too
+
+- What: the language lines on the home pages (all four languages), the page descriptions and the app's structured data now say
+  English, Persian and Arabic. Spanish stays a website language only.
+- Why: 3.7.0 has Arabic and is live on Google Play, on this site and now on the App Store.
+- Checked: `python3 tools/build.py`, `bash tools/check.sh`.
+
 ## 2026-12-28 — download: APK 3.7.0 replaces 2.2.0
 
 - What: `download/vazne-3.7.0.apk` (app 3.7.0, versionCode 30, EAS `1f225678`, same commit `1dd5dd9b` as the store build, 84 MB);

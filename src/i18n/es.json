@@ -3,7 +3,7 @@
   "short": "ES",
   "meta": {
     "title": "Vazne: registro de entrenamiento | Tu compañero de gym",
-    "description": "Vazne, tu compañero de gym para iOS y Android. Importa tu plan, registra pesos y repeticiones, controla tus descansos y sigue tu progreso. En inglés y persa.",
+    "description": "Vazne, tu compañero de gym para iOS y Android. Importa tu plan, registra pesos y repeticiones, controla tus descansos y sigue tu progreso. En inglés, persa y árabe.",
     "og_locale": "es_ES",
     "og_image_alt": "Vazne, tu compañero de gym: planes de entrenamiento, registro de series y seguimiento del progreso."
   },
@@ -107,7 +107,7 @@
     "items": [
       [
         "¿Qué es Vazne?",
-        "Vazne (وزنه, que a veces se busca como Vaznib) es un compañero de entrenamiento de fuerza para iOS y Android. Reúne tus planes, el registro de pesos y repeticiones, el temporizador de descanso y tu progreso, en inglés y persa."
+        "Vazne (وزنه, que a veces se busca como Vaznib) es un compañero de entrenamiento de fuerza para iOS y Android. Reúne tus planes, el registro de pesos y repeticiones, el temporizador de descanso y tu progreso, en inglés, persa y árabe."
       ],
       [
         "¿Puedo importar el plan de mi entrenador?",
@@ -123,7 +123,7 @@
       ],
       [
         "¿En qué idiomas está Vazne?",
-        "La app está en inglés y persa. Esta web también está en árabe y español: elige el idioma en el menú de arriba."
+        "La app está en inglés, persa y árabe. Esta web también está en español: elige el idioma en el menú de arriba."
       ],
       [
         "¿Cómo pido ayuda o elimino mi cuenta?",
@@ -138,7 +138,7 @@
     "android_sub": "Disponible en Google Play",
     "iphone": "iPhone",
     "tester": "Archivo de Android (APK) y todos los enlaces",
-    "text": "Hecho para tu entrenamiento. La app está en inglés y persa.<br>En la App Store y Google Play.",
+    "text": "Hecho para tu entrenamiento. La app está en inglés, persa y árabe.<br>En la App Store y Google Play.",
     "qr": "Ver el código QR",
     "qr_sub": "Escanéalo con la cámara del iPhone para abrir Vazne en la App Store."
   }

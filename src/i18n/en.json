@@ -4,7 +4,7 @@
   "short": "EN",
   "meta": {
     "title": "Vazne: Workout Tracker &amp; Gym Log | Your gym buddy",
-    "description": "Meet Vazne, your gym buddy for iOS and Android. Import a workout plan, log weights and reps, time your rest and track progress. In English and Persian.",
+    "description": "Meet Vazne, your gym buddy for iOS and Android. Import a workout plan, log weights and reps, time your rest and track progress. In English, Persian and Arabic.",
     "og_locale": "en_US",
     "og_image_alt": "Vazne — your gym buddy. Workout plans, set logging and progress tracking."
   },
@@ -108,7 +108,7 @@
     "items": [
       [
         "What is Vazne?",
-        "Vazne (وزنه, sometimes searched as Vaznib) is a strength-training companion for iOS and Android. It brings workout plans, weight and rep logging, rest timing and progress records together, in English and Persian."
+        "Vazne (وزنه, sometimes searched as Vaznib) is a strength-training companion for iOS and Android. It brings workout plans, weight and rep logging, rest timing and progress records together, in English, Persian and Arabic."
       ],
       [
         "Can I import my coach’s plan?",
@@ -124,7 +124,7 @@
       ],
       [
         "Which languages does Vazne speak?",
-        "The app is in English and Persian. This website is also in Arabic and Spanish: pick a language from the menu at the top."
+        "The app is in English, Persian and Arabic. This website is also in Spanish: pick a language from the menu at the top."
       ],
       [
         "How do I get help or delete my account?",
@@ -139,7 +139,7 @@
     "android_sub": "Get it on Google Play",
     "iphone": "iPhone",
     "tester": "Android file (APK) and all download links",
-    "text": "Built for your training. In English and Persian.<br>On the App Store and Google Play.",
+    "text": "Built for your training. In English, Persian and Arabic.<br>On the App Store and Google Play.",
     "qr": "Show the QR code",
     "qr_sub": "Scan it with your iPhone camera to open Vazne on the App Store."
   }

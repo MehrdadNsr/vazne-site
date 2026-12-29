@@ -31,7 +31,7 @@ Crawlers, visitors coming from another page of the site and people who already c
 indexes every language at its own URL (hreflang). **To test:** open `https://vazne.app/?tz=Asia/Riyadh` (pretend time
 zone; also `Asia/Tehran`, `Europe/Madrid`, `America/Toronto`), or a private window from the real place.
 
-The app itself is in English and Persian; the Arabic and Spanish pages say so.
+The app itself is in English, Persian and Arabic (since 3.7.0); the Spanish page says so.
 
 ## Files
 

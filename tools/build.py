@@ -259,7 +259,7 @@ def json_ld(lang):
         {'@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'Vazne', 'alternateName': 'وزنه', 'url': SITE + '/',
          # HealthApplication is schema.org's value; "Health & Fitness" is the App Store's own category name
          'applicationCategory': 'HealthApplication', 'applicationSubCategory': 'Health & Fitness',
-         'operatingSystem': 'iOS, Android', 'inLanguage': ['en', 'fa'],
+         'operatingSystem': 'iOS, Android', 'inLanguage': ['en', 'fa', 'ar'],
          'downloadUrl': APP_STORE, 'installUrl': APP_STORE, 'sameAs': [APP_STORE],
          # free on both stores (owner, 2026-12-03); still no ratings (tests/test_site.py: nothing invented)
          'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'category': 'free'},
