@@ -14,7 +14,7 @@ language in step.
 4. **Every language, every time.** A text change in one language is made in all four (`src/i18n/*.json` keep the same
    keys). English is the source. Persian: the site's warm spoken tone on the home page, standard written Persian in
    the FAQ, guides and legal pages; Persian digits. Arabic: Modern Standard Arabic, Western digits. Spanish: neutral,
-   «tú». Do not claim the app speaks Arabic or Spanish until it does.
+   «tú». The app speaks Arabic since 3.7.0; do not claim it speaks Spanish until it does.
 5. **Right to left.** Persian and Arabic pages are `dir="rtl"`. Use logical CSS (`inset-inline-*`, `margin-inline-*`,
    `text-align: start/end`). Never put `letter-spacing` or a monospace font on Persian/Arabic text (it breaks the
    joined letters). Arrows flip with `.arrow`. Charts and the weight slider stay left-to-right.
