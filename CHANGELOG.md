@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-29 — privacy and terms for app version 4 (publish when version 4 is sent to the stores)
+
+- What: `/privacy/` (fa + en): period, medicine and mood logs stay on the phone; what is never in a backup; food diary and typed
+  cardio in the cloud copy; working with a coach (what they see, ending it, 180 days); food totals to the AI coach; barcode and food search
+  through our server to Open Food Facts; voice logging, speech recognition, Bluetooth strap, Face ID; the new Apple Health / Health Connect
+  data. `/terms/` §9: coaches are independent. New dates.
+- Why: owner, 2026-12-29 — version 4 goes straight to both stores with everything added.
+- Checked: against the app's code (backup classes, coach routes, cleanup job, permission texts); `bash tools/check.sh`.
+
 ## 2026-12-28 — download: APK 3.7.0 replaces 2.2.0
 
 - What: `download/vazne-3.7.0.apk` (app 3.7.0, versionCode 30, EAS `1f225678`, same commit `1dd5dd9b` as the store build, 84 MB);
