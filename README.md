@@ -14,6 +14,7 @@ Pages from the `main` branch, repository root**: a push to `main` is live within
 | `/fa/guides/…` (7 more) | Persian-only guides written for Persian search (owner, 2026-11-12): 3-day beginner program, 4-day upper/lower, push-pull-legs, home bodyweight, workout log sheet, progressive overload, warm-up. Each has a program table, an FAQ (FAQPage + Article schema) and a CTA to `/fa/#get`; listed in «راهنماهای تمرین» on `/fa/` (`FA_GUIDES` in `tools/build.py`) | Persian |
 | `/fa/guides/` | List of all ten Persian guides with a line each (owner, 2026-12-03); the list and every guide's «راهنماهای مرتبط» are generated from `FA_GUIDES` / `RELATED` in `tools/build.py` (`<!-- guides-list -->`, `<!-- related -->` markers). Every Persian guide: breadcrumb through `/fa/guides/`, «آخرین به‌روزرسانی» line, Article by TRAFACTOR, 2+ links to other guides in the text (checked by `tests/test_site.py`) | Persian |
 | `/privacy/`, `/terms/`, `/delete-account/` | Legal pages; both languages in one file, English is binding. Linked from the app and the stores: never move them | English + Persian (`?lang=fa`) |
+| `/3d/?x=…` | The 3D exercise figure inside the app's exercise page: no text, no language, no top bar; built from `tools/figure3d/` (never edit `3d/` by hand, except its title: `off` switches the figure off) | none — `noindex` |
 | `404.html` | Page not found | English + links to every language |
 
 ## Languages and the first visit

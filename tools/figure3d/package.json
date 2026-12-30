@@ -1,0 +1,19 @@
+{
+  "name": "vazne-figure3d",
+  "private": true,
+  "description": "The 3D exercise figure at vazne.app/3d/ (player from TalktoFit 3D exercises, MIT).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": { "three": "^0.188.0" },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

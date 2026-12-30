@@ -42,7 +42,7 @@ def local(path):
     return p / 'index.html' if path.endswith('/') or path == '' else p
 
 
-html_files = sorted(p for p in ROOT.rglob('*.html') if not any(part in ('src', 'node_modules', '.git') for part in p.relative_to(ROOT).parts))
+html_files = sorted(p for p in ROOT.rglob('*.html') if not any(part in ('src', 'tools', 'node_modules', '.git') for part in p.relative_to(ROOT).parts))
 texts = {p: p.read_text(encoding='utf-8') for p in html_files}
 pages = {p: Page(t) for p, t in texts.items()}
 

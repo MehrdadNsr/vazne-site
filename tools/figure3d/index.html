@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<!-- The app reads this title: "ready" shows the figure, "off" (put it here by hand to switch the figure off for everyone) keeps the picture. -->
+<title>loading</title>
+<link rel="stylesheet" href="./src/page.css">
+</head>
+<body>
+<canvas id="figure" role="img" aria-label="3D figure"></canvas>
+<div id="tools">
+<button id="play" aria-label="Pause / play"></button>
+<button id="slow" aria-label="Half speed">½×</button>
+<button id="home" aria-label="Front view"></button>
+</div>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
