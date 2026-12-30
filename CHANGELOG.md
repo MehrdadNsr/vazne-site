@@ -2,6 +2,19 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-30 — /3d/: the exercise figure the app shows on top of an exercise
+
+- What: `/3d/?x=<exercise>` plays one of 297 exercises as a 3D figure: from the front, never turning by itself, a finger turns it, two
+  zoom and move it, pause / half speed / back to the front. In-between frames are computed, so it moves at the screen's own rate (60 a
+  second) from 30-a-second clips. Data in `3d/data` (82 MB, gzipped; a visitor loads about 2 MB the first time, then 0.1–0.2 MB an exercise and
+  sometimes 1 MB more). Source, export and stills: `tools/figure3d/` (its README). Not linked from any page, `noindex`, not in the sitemap.
+- Why: the owner wants the figure as the main picture of each exercise in the app (2026-12-30); a web page needs no new build of the app.
+- Off for everyone: put `off` in the `<title>` of `3d/index.html`; the app then keeps its still picture.
+- Licence: movements and figure MIT, © 2026 Mustafa Cihat Aykaş (talktofit-3d-exercises, commit 8fc05f3); equipment MIT, © 2026 devteamdrew
+  (gym3d). Texts in `3d/LICENSES.txt`.
+- Checked: the in-between frames of all 297 (both bodies), every start picture by eye, the page at phone size in Chromium;
+  `bash tools/check.sh`. Not yet on a real phone.
+
 ## 2026-12-29 — The app is in Arabic too
 
 - What: the language lines on the home pages (all four languages), the page descriptions and the app's structured data now say
