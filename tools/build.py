@@ -286,11 +286,12 @@ def app_node():
         'downloadUrl': SITE + '/test/', 'installUrl': [APP_STORE, PLAY_STORE], 'sameAs': [APP_STORE, PLAY_STORE],
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'category': 'free'},
         **MADE_BY,
-        'description': 'Free workout tracker for iPhone and Android. It turns a workout plan from a photo, PDF, text or ChatGPT into a program you can log set by set.',
+        'description': 'Free gym coach and training log for iPhone, Android and Apple Watch. An AI coach plans your training, the app suggests the next weight and logs every set, and it also covers sleep and meals.',
         'image': SITE + '/social-card.png',
-        'featureList': ['Workout plan import from photo, PDF, text, CSV or ChatGPT', 'Weight and repetition logging, offline', 'Rest timer',
-                        'Workout history and progress tracking', 'AI coach that builds a program', 'Apple Watch app',
-                        'History import from Hevy and Strong (CSV)', 'Kilograms and pounds', 'Weekly meal plan', 'Sleep tracking'],
+        'featureList': ['AI coach that builds programs and a long-term path', 'Weight and repetition logging, offline', 'Next weight suggested from your last workouts',
+                        'Rest timer', 'Weekly report with sets per muscle', 'Records, charts and workout history', 'Sleep tracking', 'Weekly meal plan',
+                        'Apple Watch app', 'Camera Coach (beta)', 'Exercise library and articles', 'Kilograms and pounds',
+                        'Workout plan and history import'],
     }
 
 
@@ -608,9 +609,9 @@ def render_source(slug, lang):
 EN_GROUPS = [  # /guides/: heading → slugs, in this order
     ('Start the gym', ['first-week-at-the-gym', 'first-month-at-the-gym', 'how-many-days-a-week', 'beginner-machine-workout', 'beginner-workout-for-women',
                        'gym-bag-and-etiquette', 'gym-membership-cost-canada', 'why-people-quit-the-gym', 'ramadan-workout']),
-    ('Bring your plan', ['import-workout-plan', 'chatgpt-workout-plan', 'switch-from-hevy-or-strong']),
     ('Log and progress', ['workout-tracker', 'track-workout-progress', 'supersets-and-warm-up-sets', 'gym-log-kg-and-lb', 'apple-watch-gym-log']),
     ('Choose an app', ['workout-app-comparison', 'free-workout-app', 'hevy-alternative', 'strong-app-alternative', 'is-fitbod-free']),
+    ('Bring your plan', ['import-workout-plan', 'chatgpt-workout-plan', 'switch-from-hevy-or-strong']),
 ]
 
 
@@ -621,7 +622,7 @@ def render_guides_en():
     if sorted(listed) != sorted(exist):
         raise SystemExit(f'EN_GROUPS and src/pages differ: {sorted(set(listed) ^ set(exist))}')
     url, title = SITE + '/guides/', 'Gym guides: start, plan, log and choose an app | Vazne'
-    desc = 'Plain guides from Vazne: your first week at the gym, bringing a plan from a PDF or ChatGPT, logging sets, gym prices in Canada and app comparisons.'
+    desc = 'Plain guides from Vazne: your first week at the gym, how many days to train, logging sets, reading your progress, gym prices in Canada and app comparisons.'
     items = [{'@type': 'ListItem', 'position': i, 'name': SOURCES[s]['en']['list_title'], 'url': SITE + page_url(s, 'en')} for i, s in enumerate(listed, 1)]
     graph = [{'@type': 'CollectionPage', '@id': url + '#page', 'url': url, 'name': title, 'description': desc, 'inLanguage': 'en',
               'isPartOf': {'@id': SITE + '/#website'}}, {'@type': 'ItemList', 'itemListElement': items},

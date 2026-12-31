@@ -2,8 +2,8 @@
   "name": "Español",
   "short": "ES",
   "meta": {
-    "title": "Vazne: app gratis para registrar tus entrenos de gym",
-    "description": "App gratis para registrar entrenamientos en iPhone y Android. Trae tu plan desde foto, PDF o ChatGPT y registra sin conexión. Sin anuncios ni suscripción.",
+    "title": "Vazne: entrenador de gym y registro de entrenos gratis",
+    "description": "Entrenador de gym y registro de entrenos gratis para iPhone y Android. Un entrenador de IA planifica, tú registras cada serie; también sueño y comidas.",
     "og_locale": "es_ES",
     "og_image_alt": "Vazne, tu compañero de gym: planes de entrenamiento, registro de series y seguimiento del progreso."
   },
@@ -49,7 +49,7 @@
     "scroll": "DESLIZA PARA SEGUIR"
   },
   "ribbon": {
-    "one": "TRAE TU PLAN",
+    "one": "CONSIGUE TU PLAN",
     "two": "ENCUENTRA TU RITMO",
     "three": "MIRA TU PROGRESO"
   },
@@ -67,13 +67,13 @@
     "ex2_sets": "3 × 12",
     "ex3": "Press de hombros",
     "ex3_sets": "3 × 10",
-    "pill": "FOTO / PLAN ESTRUCTURADO",
+    "pill": "ENTRENADOR / TU PLAN",
     "float": "Revisa. Ajusta. Hazlo tuyo.",
     "number": "EL PLAN",
-    "title": "De una captura de pantalla<br>a tu próxima sesión.",
-    "text": "Trae una foto, un PDF, un plan de ChatGPT o el texto, o créalo tú mismo. Revisa los ejercicios y las series antes de empezar. Tu rutina, con menos papeleo.",
-    "link": "Cómo funciona la importación (en inglés)",
-    "link_href": "/guides/import-workout-plan/",
+    "title": "Un entrenador en tu bolsillo.<br>Un plan a tu medida.",
+    "text": "El entrenador de IA planifica según tu objetivo, tus días, tu equipo y lo que ya has levantado, desde tu próxima sesión hasta los próximos 12 meses. Pregúntale por un ejercicio o trae un plan que ya tengas.",
+    "link": "Qué hace el entrenador (en inglés)",
+    "link_href": "/features/#coach",
     "link_attrs": " hreflang=\"en\""
   },
   "rhythm": {
@@ -109,7 +109,11 @@
     "items": [
       [
         "¿Qué es Vazne?",
-        "Vazne (وزنه, que a veces se busca como Vaznib) es una app gratuita para registrar entrenamientos de fuerza en iPhone, Apple Watch y Android. Convierte tu plan en un programa que registras serie a serie, mide tus descansos y muestra tu progreso, en inglés, persa y árabe. <a href=\"/what-is-vazne/\" hreflang=\"en\">La descripción completa (en inglés)</a>."
+        "Vazne (وزنه, que a veces se busca como Vaznib) es un entrenador de gym y registro de entrenamientos gratuito para iPhone, Apple Watch y Android. Su entrenador de IA planifica tu entrenamiento, la app sugiere el próximo peso y guarda cada serie, y también cuida tu sueño y tus comidas, en inglés, persa y árabe. <a href=\"/what-is-vazne/\" hreflang=\"en\">La descripción completa (en inglés)</a>."
+      ],
+      [
+        "¿Qué hace el entrenador de IA?",
+        "Crea tu programa según tu objetivo, experiencia, días, equipo y lesiones, planifica el camino a largo plazo en fases de hasta 12 meses y responde preguntas sobre tu entrenamiento. Es un modelo de IA y puede equivocarse; toma sus consejos como sugerencias."
       ],
       [
         "¿Vazne es gratis?",
