@@ -49,7 +49,7 @@
     "scroll": "DESLIZA PARA SEGUIR"
   },
   "ribbon": {
-    "one": "TRAE TU PLAN",
+    "one": "CONSIGUE TU PLAN",
     "two": "ENCUENTRA TU RITMO",
     "three": "MIRA TU PROGRESO"
   },
@@ -71,7 +71,7 @@
     "float": "Revisa. Ajusta. Hazlo tuyo.",
     "number": "EL PLAN",
     "title": "Un entrenador en tu bolsillo.<br>Un plan a tu medida.",
-    "text": "El entrenador de IA planifica según tu objetivo, tus días, tu material y lo que ya has levantado, desde tu próxima sesión hasta los próximos 12 meses. Pregúntale por un ejercicio o trae un plan que ya tengas.",
+    "text": "El entrenador de IA planifica según tu objetivo, tus días, tu equipo y lo que ya has levantado, desde tu próxima sesión hasta los próximos 12 meses. Pregúntale por un ejercicio o trae un plan que ya tengas.",
     "link": "Qué hace el entrenador (en inglés)",
     "link_href": "/features/#coach",
     "link_attrs": " hreflang=\"en\""
@@ -113,7 +113,7 @@
       ],
       [
         "¿Qué hace el entrenador de IA?",
-        "Crea tu programa según tu objetivo, experiencia, días, material y lesiones, planifica el camino a largo plazo en fases de hasta 12 meses y responde preguntas sobre tu entrenamiento. Es un modelo de IA y puede equivocarse; toma sus consejos como sugerencias."
+        "Crea tu programa según tu objetivo, experiencia, días, equipo y lesiones, planifica el camino a largo plazo en fases de hasta 12 meses y responde preguntas sobre tu entrenamiento. Es un modelo de IA y puede equivocarse; toma sus consejos como sugerencias."
       ],
       [
         "¿Vazne es gratis?",
