@@ -6,7 +6,7 @@
 What it writes:
 - The home page in every language (/, /fa/, /ar/, /es/) from src/home.html + src/i18n/<lang>.json.
 - The shared top bar and footer of every other page, between the markers <!-- nav --> … <!-- /nav -->
-  and <!-- footer --> … <!-- /footer -->. Everything outside the markers is hand-written: edit it in place.
+  and <!-- footer --> … <!-- /footer --> (and the writer's line of the hand-written guides, <!-- byline -->). Everything outside the markers is hand-written: edit it in place.
 - Every page that has a source in src/pages/<slug>.<lang>.html (guides, What is Vazne, FAQ, Features): the whole page is
   generated from the JSON in its first comment + the HTML below it (format: README «A guide or information page»).
 - /guides/ (the English list) and sitemap.xml (with hreflang alternates).
@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://vazne.app'
-VERSION = '20261231'  # bump to make browsers fetch changed CSS/JS
+VERSION = '2026123101'  # bump to make browsers fetch changed CSS/JS
 
 LANGS = ['en', 'fa', 'ar', 'es']  # order of the language menu
 RTL = {'fa', 'ar'}
@@ -28,9 +28,13 @@ HOME = {'en': '/', 'fa': '/fa/', 'ar': '/ar/', 'es': '/es/'}
 TESTER = {'en': '/test/?lang=en', 'fa': '/fa/test/'}
 PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.vazne.app'
 APP_STORE = 'https://apps.apple.com/app/id6815885757'  # the same link as iosAppStore in assets/links.js
-# The studio behind Vazne: author / publisher in the structured data (Article on every Persian guide, the app on the home pages)
-ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'TRAFACTOR',
-       'alternateName': ['TrAfactor AI Studio', 'استودیو هوش مصنوعی ترافکتور'], 'url': SITE + '/'}
+# Who made it (owner, 2026-12-30), in the short form shared by all of Mehrdad's sites: author / publisher of the guides, creator /
+# publisher of the app and the site. The @id values are the same everywhere; the full versions are only on those two sites.
+PERSON = {'@type': 'Person', '@id': 'https://mehrdadkhani.com/#person', 'name': 'Mehrdad Khani', 'url': 'https://mehrdadkhani.com/'}
+ORG = {'@type': 'Organization', '@id': 'https://trafactor.com/#organization', 'name': 'Trafactor', 'url': 'https://trafactor.com/'}
+MADE_BY = {'creator': {'@id': PERSON['@id']}, 'publisher': {'@id': ORG['@id']}}
+# These two pages keep the footer line they had until PR #14 (privacy and terms for app version 4) is merged; then empty this set and build.
+OLD_FOOTER_LINE = {'privacy/index.html', 'terms/index.html'}
 
 # Pages other than the home pages. path -> languages it exists in (language -> URL path).
 # 'bilingual' pages hold English and Persian in one HTML (legal.js shows one); their chrome carries both.
@@ -222,7 +226,21 @@ def nav(lang, alternates, home_page=False, tester_page=False):
             f'<div class="navright">{lang_menu(lang, alternates)}{tester}</div></nav>')
 
 
-def footer(lang, home_page=False):
+def credit(lang):
+    """The footer line «Built by Trafactor · Founded by Mehrdad Khani», each name linked to its own site."""
+    if lang == 'bilingual':
+        return ''.join(f'<span data-only="{c}">{credit(c)}</span>' for c in ('en', 'fa'))
+    return (get(lang, 'chrome.credit')
+            .replace('{trafactor}', f'<a href="{ORG["url"]}">{get(lang, "chrome.trafactor")}</a>')
+            .replace('{mehrdad}', f'<a href="{PERSON["url"]}" rel="author">{get(lang, "chrome.mehrdad")}</a>'))
+
+
+def byline(lang):
+    """The small line at the end of a guide. Who he is, never a trainer or medical title (owner, 2026-12-30)."""
+    return f'<p class="byline">{CHROME[lang]["byline"].replace("{mehrdad}", f"""<a href="{PERSON["url"]}" rel="author">{get(lang, "chrome.mehrdad")}</a>""")}</p>'
+
+
+def footer(lang, home_page=False, old_line=False):
     base = 'en' if lang == 'bilingual' else lang
     guide = '/fa/guides/' if lang == 'fa' else '/guides/'
     info = lang if lang in ('fa', 'ar') else 'en'
@@ -230,6 +248,8 @@ def footer(lang, home_page=False):
     guide_attr = ' hreflang="en"' if lang in ('ar', 'es') else ''
     motion = (f'<button class="plain" id="motion" type="button" aria-pressed="true" data-on="{esc(get(lang, "chrome.motion_on"))}" '
               f'data-off="{esc(get(lang, "chrome.motion_off"))}">{get(lang, "chrome.motion_on")}</button>') if home_page else ''
+    old_credit = ('<a href="https://mehrdadkhani.com/" rel="author"><span data-only="en">Made by Mehrdad Khani</span>'
+                  '<span data-only="fa">ساختهٔ مهرداد خانی</span></a>')
     languages = ''.join(f'<a href="{"/?lang=en" if c == "en" else HOME[c]}" hreflang="{c}" lang="{c}" data-set-lang="{c}">{STRINGS[c]["name"]}</a>' for c in LANGS)
     return (f'<footer class="site-footer"><span lang="en">VAZNE © 2026 &nbsp;/&nbsp; YOUR GYM BUDDY</span>'
             f'<div class="footer-links" aria-label="{esc(get(base, "chrome.footer_label"))}">{motion}'
@@ -241,7 +261,7 @@ def footer(lang, home_page=False):
             f'<a href="{guide}"{guide_attr}>{t(lang, "chrome.guides")}</a>'
             f'<a href="{tester_url(lang)}">{t(lang, "chrome.testers")}</a>'
             f'<a href="mailto:support@vazne.app">support@vazne.app</a>'
-            f'<a href="https://mehrdadkhani.com/" rel="author">{t(lang, "chrome.made_by")}</a></div>'
+            f'{old_credit if old_line else f"<span>{credit(lang)}</span>"}</div>'
             f'<div class="footer-langs">{languages}</div></footer>')
 
 
@@ -265,7 +285,7 @@ def app_node():
         'operatingSystem': 'iOS, watchOS, Android', 'inLanguage': ['en', 'fa', 'ar'],
         'downloadUrl': SITE + '/test/', 'installUrl': [APP_STORE, PLAY_STORE], 'sameAs': [APP_STORE, PLAY_STORE],
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'category': 'free'},
-        'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'},
+        **MADE_BY,
         'description': 'Free workout tracker for iPhone and Android. It turns a workout plan from a photo, PDF, text or ChatGPT into a program you can log set by set.',
         'image': SITE + '/social-card.png',
         'featureList': ['Workout plan import from photo, PDF, text, CSV or ChatGPT', 'Weight and repetition logging, offline', 'Rest timer',
@@ -277,7 +297,8 @@ def app_node():
 def json_ld(lang):
     url = SITE + HOME[lang]
     graph = [
-        {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Vazne', 'alternateName': ['وزنه', 'Vazne App'], 'inLanguage': LANGS},
+        {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Vazne', 'alternateName': ['وزنه', 'Vazne App'], 'inLanguage': LANGS, **MADE_BY},
+        PERSON,
         ORG,
         app_node(),
         {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': re.sub('&amp;', '&', get(lang, 'meta.title')),
@@ -368,10 +389,12 @@ def render_page(path, spec):
     lang = spec['lang']
     regions = {
         'nav': nav(lang, spec['alt'], tester_page=spec.get('tester_page', False)),
-        'footer': footer(lang),
+        'footer': footer(lang, old_line=path in OLD_FOOTER_LINE),
     }
     if '<!-- guides-list -->' in html:
         regions['guides-list'] = guides_index()
+    if '<!-- byline -->' in html:
+        regions['byline'] = byline(lang)
     if '<!-- related -->' in html:
         regions['related'] = related(path.split('/')[2])
     if '<!-- barbell -->' in html:  # optional: the small turning barbell (tester page)
@@ -393,9 +416,11 @@ ROOT_PAGES = {'what-is-vazne', 'faq', 'features'}  # at /<slug>/; every other so
 FIRST_PUBLISHED = '2026-12-31'
 CHROME = {  # the few words the page template itself needs
     'en': {'trail': 'Breadcrumb', 'home': 'Home', 'guides': 'Guides', 'updated': 'Last updated', 'faq': 'Common questions', 'related': 'Keep reading',
-           'skip': 'Skip to content', 'get': 'Get Vazne, free', 'more': 'What is Vazne?', 'by': 'By the Vazne team'},
+           'skip': 'Skip to content', 'get': 'Get Vazne, free', 'more': 'What is Vazne?', 'by': 'By the Vazne team',
+           'byline': 'Written by {mehrdad}, AI architect and founder of Trafactor'},
     'fa': {'trail': 'مسیر صفحه', 'home': 'صفحهٔ اصلی', 'guides': 'راهنماها', 'updated': 'آخرین به‌روزرسانی', 'faq': 'سؤال‌های رایج', 'related': 'راهنماهای مرتبط',
-           'skip': 'رفتن به محتوا', 'get': 'دانلود رایگان وزنه', 'more': 'وزنه چیست؟', 'by': 'تیم وزنه'},
+           'skip': 'رفتن به محتوا', 'get': 'دانلود رایگان وزنه', 'more': 'وزنه چیست؟', 'by': 'تیم وزنه',
+           'byline': 'نوشته‌ی {mehrdad}، معمار هوش مصنوعی و بنیان‌گذار ترافکتور'},
     'ar': {'trail': 'مسار الصفحة', 'home': 'الصفحة الرئيسية', 'guides': 'الأدلة', 'updated': 'آخر تحديث', 'faq': 'أسئلة شائعة', 'related': 'اقرأ أيضًا',
            'skip': 'انتقل إلى المحتوى', 'get': 'حمّل Vazne مجانًا', 'more': 'ما هو Vazne؟', 'by': 'فريق Vazne'},
 }
@@ -495,18 +520,18 @@ def render_source(slug, lang):
     if guide:
         crumbs.append((words['guides'], HOME[lang] + 'guides/'))
     crumbs.append((meta['crumb'], page_url(slug, lang)))
-    # ORG is written in full in Article, as on the Persian guides: the page has no other node with its name
+    # PERSON and ORG are written out in Article, as on the hand-written guides: the page has no other node with their names
     main = {'@type': 'Article' if guide else {'faq': 'FAQPage'}.get(slug, 'WebPage'), '@id': url + ('#article' if guide else '#page'),
             'url': url, 'inLanguage': lang, 'description': desc, 'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': SITE + '/#app'},
             'datePublished': meta.get('published', FIRST_PUBLISHED), 'dateModified': meta['updated']}
     questions = [{'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}} for q, a in meta['faq']]
     if guide:
-        main.update({'headline': plain(meta['h1']), 'mainEntityOfPage': url, 'image': SITE + '/social-card.png', 'author': ORG, 'publisher': ORG})
+        main.update({'headline': plain(meta['h1']), 'mainEntityOfPage': url, 'image': SITE + '/social-card.png', 'author': PERSON, 'publisher': ORG})
     else:
         main['name'] = plain(meta['h1'])
     graph = [main]
     if not guide:
-        graph += [app_node(), ORG]
+        graph += [app_node(), PERSON, ORG]
     if slug == 'faq':
         main['mainEntity'] = questions
     elif questions:
@@ -562,11 +587,11 @@ def render_source(slug, lang):
 <main id="main" class="page guide">
 <nav class="breadcrumb" aria-label="{words['trail']}">{trail}<span aria-current="page">{meta['crumb']}</span></nav>
 <h1>{meta['h1']}</h1>
-<p class="updated">{words['by']} | {words['updated']}: <time datetime="{meta['updated']}">{show_date(lang, meta['updated'])}</time></p>
+<p class="updated">{'' if guide else words['by'] + ' | '}{words['updated']}: <time datetime="{meta['updated']}">{show_date(lang, meta['updated'])}</time></p>
 <p class="lead">{meta['lead']}</p>
 <article class="guide-body">
 {meta['body']}
-{faq}
+{faq}{new_line + byline(lang) if guide else ''}
 </article>
 <aside class="guide-cta">
 <p>{meta['cta']}</p>

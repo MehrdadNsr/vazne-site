@@ -22,7 +22,9 @@
     "delete": "حذف الحساب",
     "guides": "الأدلة (بالإنجليزية)",
     "testers": "التحميل",
-    "made_by": "من تطوير مهرداد خاني",
+    "credit": "من تطوير {trafactor} · المؤسس: {mehrdad}",
+    "trafactor": "Trafactor",
+    "mehrdad": "مهرداد خاني",
     "motion_on": "الحركة: مفعّلة",
     "motion_off": "الحركة: متوقّفة",
     "about": "عن Vazne"

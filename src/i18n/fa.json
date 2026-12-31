@@ -22,7 +22,9 @@
     "delete": "حذف حساب",
     "guides": "راهنماها",
     "testers": "دانلود",
-    "made_by": "ساختهٔ مهرداد خانی",
+    "credit": "ساخته‌ی {trafactor} · بنیان‌گذار: {mehrdad}",
+    "trafactor": "ترافکتور",
+    "mehrdad": "مهرداد خانی",
     "motion_on": "انیمیشن: روشن",
     "motion_off": "انیمیشن: خاموش",
     "about": "دربارهٔ وزنه"

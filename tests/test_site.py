@@ -82,7 +82,7 @@ for url in urls:
         check(other.exists() and any(a.get('href') == url for a in pages[other].find('link', rel='alternate')), f'{url}: hreflang {lang} not reciprocal')
     for graph in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
         for node in json.loads(graph)['@graph']:
-            check(node['@type'] in ['WebSite', 'SoftwareApplication', 'WebPage', 'BreadcrumbList', 'Article', 'FAQPage', 'Organization', 'CollectionPage', 'ItemList'], f'{url}: unexpected JSON-LD {node["@type"]}')
+            check(node['@type'] in ['WebSite', 'SoftwareApplication', 'WebPage', 'BreadcrumbList', 'Article', 'FAQPage', 'Organization', 'CollectionPage', 'ItemList', 'Person'], f'{url}: unexpected JSON-LD {node["@type"]}')
             check(not any(k in node for k in ['aggregateRating', 'review']), f'{url}: no invented ratings')
             # the only price allowed is "free" (owner, 2026-12-03)
             check('offers' not in node or (node['offers'].get('price') == '0' and node['@type'] == 'SoftwareApplication'), f'{url}: offers must be price 0')
@@ -128,7 +128,7 @@ for g in FA_ONLY:
     check(f'href="/fa/guides/{g}/"' in texts[ROOT / 'fa/index.html'], f'{g}: not linked from /fa/')
     check(not re.search(r'[0-9]', re.sub(r'<[^>]+>|https?://\S+|&[#\w]+;', '', text.split('<main', 1)[1].split('</main>')[0])), f'{g}: Latin digit in the body')
 # The Persian guide cluster (SEO pass 2, 2026-12-03): every guide is on /fa/guides/ and /fa/, links to 2+ guides in its
-# text and 3 in «راهنماهای مرتبط», has a 3-step breadcrumb through /fa/guides/ and an Article by TRAFACTOR with dates
+# text and 3 in «راهنماهای مرتبط», has a 3-step breadcrumb through /fa/guides/ and an Article with a writer and dates
 ALL_FA = sorted(p.name for p in (ROOT / 'fa/guides').iterdir() if p.is_dir())
 check(f'{SITE}/fa/guides/' in urls, '/fa/guides/ missing from the sitemap')
 for g in ALL_FA:
@@ -140,7 +140,7 @@ for g in ALL_FA:
     check(bool(related_block) and len(re.findall(r'<a href="/fa/guides/', related_block.group(1))) >= 2 and related_block.group(1).count('<li>') == 3, f'{g}: «راهنماهای مرتبط» needs 3 links, 2 of them guides')
     graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S).group(1))['@graph']
     article = next((n for n in graph if n['@type'] == 'Article'), {})
-    check(article.get('author', {}).get('name') == 'TRAFACTOR' and article.get('datePublished') and article.get('dateModified'), f'{g}: Article needs author TRAFACTOR and both dates')
+    check(article.get('datePublished') and article.get('dateModified'), f'{g}: Article needs both dates')
     crumbs = next((n for n in graph if n['@type'] == 'BreadcrumbList'), {}).get('itemListElement', [])
     check([c['item'] for c in crumbs][:2] == [f'{SITE}/fa/', f'{SITE}/fa/guides/'], f'{g}: breadcrumb must go through /fa/guides/')
     check('class="updated"' in text, f'{g}: «آخرین به‌روزرسانی» line missing')
@@ -170,6 +170,32 @@ for slug, lang in SOURCES:
         check(not re.search(r'[يك]', main), f'{where}: Arabic ye / kaf')
     if slug not in ROOT_PAGES and lang == 'en':
         check(f'href="{where}"' in texts[ROOT / 'guides/index.html'], f'{where}: not on /guides/')
+
+# Who made it (owner, 2026-12-30): one footer line with both names on every page, his line at the end of every guide and nowhere
+# else, and the same Person / Organization @id in the structured data as on Mehrdad's other sites
+PERSON_ID, ORG_ID = 'https://mehrdadkhani.com/#person', 'https://trafactor.com/#organization'
+ME, STUDIO = '<a href="https://mehrdadkhani.com/" rel="author">', '<a href="https://trafactor.com/">'
+OLD_FOOTER_LINE = {'privacy/index.html', 'terms/index.html'}  # until PR #14 is merged (tools/build.py has the same set)
+for path, text in texts.items():
+    rel = str(path.relative_to(ROOT))
+    if '<footer' in text and rel not in OLD_FOOTER_LINE:
+        foot = text.split('<footer', 1)[1].split('</footer>')[0]
+        times = 2 if rel == 'delete-account/index.html' else 1  # that page carries both languages
+        check(foot.count(ME) == foot.count(STUDIO) == times, f'{rel}: footer needs one link to Trafactor and one to Mehrdad Khani')
+    guide = re.fullmatch(r'(fa/)?guides/[^/]+/index\.html', rel)
+    check(text.count('class="byline"') == (1 if guide else 0), f'{rel}: the writer\'s line belongs at the end of a guide, once')
+    if guide:
+        end = text.split('</article>')[0].rstrip().removesuffix('<!-- /byline -->')
+        check(end.endswith('</p>') and '<p class="byline">' in end[-400:] and ME in end[-400:], f'{rel}: the writer\'s line must close the article and link to his site')
+    check('vazne.app/#org' not in text, f'{rel}: old Organization @id')
+    for graph in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+        nodes = json.loads(graph)['@graph']
+        for node in nodes:
+            if node['@type'] == 'Article':
+                check(node['author'].get('@id') == PERSON_ID and node['publisher'].get('@id') == ORG_ID, f'{rel}: Article author / publisher')
+            if node['@type'] == 'SoftwareApplication':
+                check(node['creator'] == {'@id': PERSON_ID} and node['publisher'] == {'@id': ORG_ID} and {PERSON_ID, ORG_ID} <= {n.get('@id') for n in nodes},
+                      f'{rel}: app creator / publisher')
 
 # 4. Every local link and asset exists; fragments exist; external new tabs are safe
 for path, page in pages.items():

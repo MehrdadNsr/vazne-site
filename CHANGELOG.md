@@ -2,6 +2,19 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 — Who made it: footer line, a small writer's line under the guides, one identity for search
+
+- What: the footer says «Built by Trafactor · Founded by Mehrdad Khani» in four languages, each name linked to its own site (before: «Made by
+  Mehrdad Khani»). All 52 guides (22 English, 30 Persian) end with one small line: written by Mehrdad Khani, AI architect and founder of
+  Trafactor. «By the Vazne team» left the top of the guides, because it would contradict that line; the information pages keep it.
+  Structured data: guides have him as author and Trafactor as publisher, the app and the site have them as creator and publisher, with the
+  same `@id` as on mehrdadkhani.com and trafactor.com (before: a separate TRAFACTOR node with this site's address).
+  Links in the footer stand 14px apart on computers (before 24px), so the longer line does not add a row.
+- Not changed: `/privacy/` and `/terms/` keep the old footer line, so that PR #14 stays free of this change (`OLD_FOOTER_LINE`).
+- Why: the owner wants his name to lead to the same person on all his sites, without changing how they look (2026-12-30).
+- Checked: `bash tools/check.sh` (with new rules for the footer line, the writer's line and the `@id` values). No Arabic speaker has read the new Arabic
+  footer line.
+
 ## 2026-12-31 — New Year: what Vazne is, FAQ, features, 20 new guides, and the download page in search
 
 - What: `/what-is-vazne/` and `/faq/` (English, Persian, Arabic), `/features/` (English, Persian), the English list `/guides/`, 19 new guides in
