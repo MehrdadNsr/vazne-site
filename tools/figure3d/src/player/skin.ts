@@ -163,7 +163,7 @@ export class Skin {
   private readonly timings = new Map<string, Float32Array>()
   private readonly paths = new Map<string, Path>()
   private readonly ramps = new Map<string, Float32Array>()
-  private readonly joints: Joint[]
+  readonly joints: Joint[]
   private readonly now: Float64Array
   private readonly spans: Uint8Array
   private readonly bones: Uint8Array
@@ -357,7 +357,7 @@ export class Skin {
   }
 
   /** Puts the joints and the equipment in place. `depth` is a place on the path, instead of the one of the frame. */
-  private stand(frame: number, weights: Weights, depth?: number) {
+  stand(frame: number, weights: Weights, depth?: number) {
     const { joints, now, ends, places } = this
     const n = joints.length
     now.fill(0)

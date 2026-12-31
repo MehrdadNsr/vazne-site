@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 (night) — `/3d/`: cues in time with 34 heavy lifts
+
+- What: bench presses, squats, deadlifts, hip hinges, overhead presses and pulldowns show an arrow, a word (SLOW, FAST, PUSH, PULL, HOLD), the breath and the
+  feet's width, each on its own figure; the figure lowers in about 2 s and lifts in 1 s. On the whole screen there is a short tip too, and a «Cues» button.
+- Why: owner, 2026-12-31: a cue on each exercise's own figure, with breathing and the feet, first of all where a wrong rep is dangerous.
+- Checked: pictures of all 34 lifts, man and woman, small and whole screen; the built page; `bash tools/check.sh`. Not on a real phone.
+
 ## 2026-12-31 (night) — Privacy: shorter wording for services that receive no personal data
 
 - What: `/privacy/` (fa + en): the search service and the files the app downloads are described by what they do. Every company that receives
