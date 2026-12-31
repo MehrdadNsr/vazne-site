@@ -6,6 +6,8 @@
  * It never turns by itself. The app follows document.title: loading → ready, or failed / off.
  */
 import { ExercisePlayer } from './player'
+import { Cues } from './cues'
+import { LIFTS } from './lifts'
 import list from './list.json'
 
 const q = new URLSearchParams(location.search)
@@ -20,20 +22,40 @@ const PLAY = icon('M8 5.5v13l10-6.5z')
 document.documentElement.style.setProperty('--bg', hex('bg', '#ffffff'))
 document.documentElement.style.setProperty('--ink', hex('ink', '#171d25'))
 
+const remembered = () => { try { return localStorage.getItem('cues') } catch { return null } }
+
 async function start() {
   if (document.title === 'off') return
   if (!Object.hasOwn(clips, id)) throw new Error('unknown exercise')
+  const full = q.get('full') === '1'
+  document.body.classList.toggle('full', full)
+  let cues: Cues | null = null
   const canvas = $<HTMLCanvasElement>('figure')
   const player = new ExercisePlayer(canvas, {
     data: new URL('data', location.href).href,
     accent: hex('accent', '#f5304f'),
     background: hex('bg', '#ffffff'),
     front: (clip) => !clips[clip].own,
+    onFrame: () => cues?.frame(),
   })
   // In the app's page a finger going up or down scrolls that page; left and right turns the figure.
-  if (q.get('full') !== '1') canvas.style.touchAction = 'pan-y'
+  if (!full) canvas.style.touchAction = 'pan-y'
+  // Set before the figure is framed: the room for the words is taken off its height.
+  document.body.classList.toggle('cued', Object.hasOwn(LIFTS, id))
   await player.load(id, q.get('s') === 'f' ? 'female' : 'male', clips[id].m)
+  if (Object.hasOwn(LIFTS, id)) cues = new Cues(player, player.skin!, player.camera, LIFTS[id])
+  // Off on one page is off on every page of this phone, until it is tapped on again.
+  let words = remembered() !== 'off'
+  cues?.show(words)
+  $('cues').classList.toggle('on', words)
+  $('cues').onclick = () => {
+    words = !words
+    cues?.show(words)
+    $('cues').classList.toggle('on', words)
+    try { localStorage.setItem('cues', words ? 'on' : 'off') } catch { /* private page */ }
+  }
 
+  if (location.hostname === '127.0.0.1') Object.assign(window, { __p: player })
   const play = $('play')
   const slow = $('slow')
   const show = () => (play.innerHTML = player.playing ? PAUSE : PLAY)
@@ -43,8 +65,9 @@ async function start() {
     show()
   }
   slow.onclick = () => {
-    player.speed = player.speed === 1 ? 0.5 : 1
-    slow.classList.toggle('on', player.speed !== 1)
+    const half = slow.classList.toggle('on')
+    if (cues) cues.pace(half ? 0.5 : 1)
+    else player.speed = half ? 0.5 : 1
   }
   $('home').innerHTML = icon('M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5')
   $('home').onclick = () => player.reset()
@@ -57,4 +80,4 @@ async function start() {
   }))
 }
 
-start().catch(() => (document.title = 'failed'))
+start().catch((e) => { console.error(e); document.title = 'failed' })

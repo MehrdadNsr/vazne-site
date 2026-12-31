@@ -24,6 +24,7 @@ export interface PlayerOptions {
   background?: THREE.ColorRepresentation | null
   /** Where the first view stands: from the front, or the clip's own angle. */
   front?: (id: string) => boolean
+  /** After the body is put in place, and when only the view turned. */
   onFrame?: (frame: number) => void
   /** A click on the body: 1 is the first muscle, 0 is none. */
   onMuscle?: (muscle: number) => void
@@ -57,7 +58,7 @@ export class ExercisePlayer {
   readonly library: Library
   private readonly renderer: THREE.WebGLRenderer
   private readonly scene = new THREE.Scene()
-  private readonly camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200)
+  readonly camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200)
   private readonly controls: OrbitControls
   private readonly size: ResizeObserver
   private readonly paint = {
@@ -116,6 +117,10 @@ export class ExercisePlayer {
     canvas.addEventListener('pointerup', (e) => {
       if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) this.pick(e)
     })
+  }
+
+  get skin() {
+    return this.loaded?.skin ?? null
   }
 
   get playing() {
@@ -419,6 +424,7 @@ export class ExercisePlayer {
       if (stale) this.draw()
       if (this.running) this.loaded.skin.ahead()
       if (!this.move) this.controls.update(dt)
+      if (!stale) this.options.onFrame?.(this.frame)
     }
     this.renderer.render(this.scene, this.camera)
     if (this.loaded && (this.running || this.change || this.move)) this.wake()

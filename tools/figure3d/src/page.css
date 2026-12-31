@@ -7,4 +7,35 @@ canvas { display: block; width: 100%; height: calc(100% - 52px); opacity: 0; tra
 button { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 20px; display: grid; place-items: center;
   font: 600 13px system-ui, sans-serif; color: var(--ink, #171d25); background: color-mix(in srgb, var(--ink, #171d25) 9%, transparent); }
 button.on { color: var(--bg, #fff); background: var(--ink, #171d25); }
-svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The cues (cues.ts). Small page: the words stand between the buttons and the app's own button, off the figure. Whole screen: on top. */
+#arrow, #stance { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 52px); overflow: visible; pointer-events: none; opacity: 0; transition: opacity .18s; color: var(--ink, #171d25); }
+#stance path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+#halo { fill: var(--bg, #fff); stroke: var(--bg, #fff); stroke-width: 12; stroke-linejoin: round; }
+#line { fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; }
+#head { fill: currentColor; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; }
+#arrow.hard { color: var(--go); }
+#feet { position: absolute; left: 0; top: 0; transform: translateX(-50%); font: 700 11px/14px system-ui, sans-serif; white-space: nowrap; color: var(--ink, #171d25); pointer-events: none; opacity: 0; transition: opacity .18s; }
+#cue { --go: #0f7a55; position: fixed; bottom: 6px; left: 152px; right: 56px; direction: ltr; text-align: center; font: 700 11px/14px system-ui, sans-serif; white-space: nowrap; color: var(--ink, #171d25); pointer-events: none; opacity: 0; transition: opacity .18s; }
+#arrow { --go: #0f7a55; }
+#cue.hard { color: var(--go); }
+#word { display: block; font-size: 19px; line-height: 24px; font-weight: 800; }
+#more, #cues { display: none; }
+#breath { display: inline-flex; align-items: center; gap: 5px; transition: opacity .18s; }
+#breath.off { opacity: 0; }
+#breath i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; transform: scale(var(--lungs, 1)); }
+.ready.cued .show { opacity: 1 !important; }
+.quiet #cue, .quiet #arrow, .quiet #stance, .quiet #feet { opacity: 0 !important; }
+.full #cue { top: 10px; bottom: auto; left: 0; right: 0; margin: auto; width: max-content; max-width: calc(100% - 120px); padding: 8px 18px 9px; border-radius: 18px; color: #fff; background: #171d25; font-size: 13px; line-height: 17px; }
+.full #cue.hard { background: var(--go); }
+.full #word { font-size: 26px; line-height: 30px; }
+.full #more { display: block; font-size: 15px; line-height: 20px; font-weight: 500; }
+.full #breath { margin-top: 3px; gap: 7px; }
+.full #breath i { width: 10px; height: 10px; }
+.full #feet { font-size: 13px; line-height: 16px; }
+.full.cued #cues { display: grid; width: auto; padding: 0 14px; }
+/* The whole screen: the figure starts below the words, so they never cover its head. */
+.full.cued { --top: 88px; }
+.full.cued canvas, .full.cued #arrow, .full.cued #stance { margin-top: var(--top); height: calc(100% - 52px - var(--top)); }
+.full.cued #feet { margin-top: var(--top); }
