@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 (night) — Privacy: one exception for the shared program in Partner Mode
+
+- What: `/privacy/` (fa + en), Partner Mode: a partner does not see history or health information, except the short summary that a shared AI
+  program needs. New date.
+- Why: owner, 2026-12-31. The rest of the version 4 legal text still waits for version 4.
+- Checked: `bash tools/check.sh`; the sentence against the app's code.
+
 ## 2026-12-31 (night) — The 3D figure's muscles sit right
 
 - What: skin around shoulder, armpit, elbow, wrist, thumb and hip no longer sticks out in tongues, tears or thins, in all 860 exercises, man and
