@@ -36,6 +36,11 @@ zone; also `Asia/Tehran`, `Europe/Madrid`, `America/Toronto`), or a private wind
 
 The app itself is in English, Persian and Arabic (since 3.7.0); the Spanish page says so.
 
+## Version 4 texts
+
+Parts of the app that arrive with version 4 are on the site already, marked `[[v4]]` («coming in version 4») or `[[v4|text today|text then]]` in
+`src/`. When version 4 is in both stores (and `COACH_MODE_ENABLED` is on in the app’s Worker, or drop «Your own coach» first): `V4_LIVE = True` in `tools/build.py`, a new `VERSION`, `python3 tools/build.py`.
+
 ## Files
 
 ```

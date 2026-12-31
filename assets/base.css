@@ -97,3 +97,6 @@ html[data-lang=en] [data-only=fa], html[data-lang=fa] [data-only=en] { display: 
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* «coming in version 4» after a feature (tools/build.py, V4_LIVE) */
+.v4 { font-size: .86em; font-weight: 500; color: var(--red); }
