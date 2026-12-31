@@ -89,18 +89,36 @@ export function readClip(bytes: ArrayBuffer): Asset<ClipHeader> {
   return new Asset(header, bytes, start)
 }
 
-/** Files here never change under a name; new data gets a new number. */
+/** Files here never change under an address. A changed file gets a new number below, all of them a new store. */
 const STORE = 'figure3d-1'
+/** 2 (2026-12-31): whole wrists and thumbs. */
+const RIGS = 2
+/** Clips written again since they first went out. */
+const CLIPS: Record<string, number> = {
+  'plank-shoulder-tap': 2,
+  'plate-neck-extension': 2,
+  'standing-wall-shoulder-opening-stretch': 2,
+  'suspension-pull-up': 2,
+}
+const version = (n?: number) => (n ? `?${n}` : '')
 
 /** A gzipped file, kept on the phone after the first time. */
 async function get(url: string, signal?: AbortSignal): Promise<Response> {
   const store = await globalThis.caches?.open(STORE).catch(() => undefined)
   let response = await store?.match(url).catch(() => undefined)
   if (!response) {
-    response = await fetch(url, { signal })
-    if (!response.ok || !response.body) throw new Error(`${response.status} for ${url}`)
-    // A full store is no reason to show nothing.
-    void store?.put(url, response.clone()).catch(() => {})
+    try {
+      response = await fetch(url, { signal })
+      if (!response.ok || !response.body) throw new Error(`${response.status} for ${url}`)
+    } catch (error) {
+      // Without a network an older copy is better than nothing.
+      const older = signal?.aborted ? undefined : await store?.match(url, { ignoreSearch: true }).catch(() => undefined)
+      if (!older) throw error
+      return new Response(older.body!.pipeThrough(new DecompressionStream('gzip')))
+    }
+    // The copies this one replaces only take room. A full store is no reason to show nothing.
+    const copy = response.clone()
+    void store?.delete(url, { ignoreSearch: true }).then(() => store.put(url, copy)).catch(() => {})
   }
   return new Response(response.body!.pipeThrough(new DecompressionStream('gzip')))
 }
@@ -112,7 +130,7 @@ export class Library {
   constructor(readonly base: string) {}
 
   async clip(id: string, sex: Sex, signal?: AbortSignal) {
-    return readClip(await (await get(`${this.base}/clips/${id}-${sex}.bin.gz`, signal)).arrayBuffer())
+    return readClip(await (await get(`${this.base}/clips/${id}-${sex}.bin.gz${version(CLIPS[id])}`, signal)).arrayBuffer())
   }
 
   rig(name: string) {
@@ -129,11 +147,12 @@ export class Library {
 
   private pair(folder: string, name: string) {
     const path = `${this.base}/${folder}/${name}`
+    const v = version(folder === 'rigs' ? RIGS : 0)
     let asset = this.shared.get(path)
     if (!asset) {
       asset = Promise.all([
-        get(`${path}.json.gz`).then((r) => r.json() as Promise<Header>),
-        get(`${path}.bin.gz`).then((r) => r.arrayBuffer()),
+        get(`${path}.json.gz${v}`).then((r) => r.json() as Promise<Header>),
+        get(`${path}.bin.gz${v}`).then((r) => r.arrayBuffer()),
       ]).then(([header, bytes]) => new Asset(header, bytes))
       // A failed download may be tried again.
       asset.catch(() => this.shared.delete(path))
