@@ -69,7 +69,7 @@
 <p>سرور ما عکس‌ها و فایل‌های PDF درخواست‌های هوش مصنوعی را ذخیره نمی‌کند. شمار روزانهٔ درخواست‌ها و توکن‌های مصرف‌شده برای هر کاربر یا دستگاه را نگه می‌دارد تا سقف استفادهٔ منصفانه اعمال شود، و اگر خاموشش نکرده باشید، متن بعضی درخواست‌ها و پاسخ‌هایشان را برای بهتر کردن وزنه (بند ۵). اگر پاسخی از هوش مصنوعی را گزارش کنید، گزارش شما (آن پاسخ، سؤال شما، دلیل و توضیحتان) را برای بررسی نگه می‌داریم. Anthropic این محتوا را به‌عنوان ارائه‌دهندهٔ خدمات ما و طبق شرایط تجاری API خود پردازش می‌کند؛ این شرایط به آن اجازه نمی‌دهد از این محتوا برای آموزش مدل‌هایش استفاده کند. ما هم از داده‌های شما برای آموزش مدل‌های هوش مصنوعی استفاده نمی‌کنیم.</p>
 <p>برای استفاده از امکانات هوش مصنوعی بدون حساب، اپ یک شناسهٔ ناشناس دستگاه می‌سازد. ما این شناسه، نشانی IP‌ای که آن را ساخته و شمار روزانهٔ استفادهٔ آن از هوش مصنوعی را ذخیره می‌کنیم.</p>
 <p>پاسخ‌های هوش مصنوعی ممکن است اشتباه باشند. این پاسخ‌ها راهنمایی کلی تمرینی‌اند، نه توصیهٔ پزشکی.</p>
-<p>جست‌وجوی دستور غذا (بدون هوش مصنوعی): نام غذایی که می‌نویسید به سرور ما می‌رود و سرور با Brave Search در وب می‌گردد و صفحه‌های عمومی دستور غذا را می‌خواند. هویت شما برای آن‌ها فرستاده نمی‌شود. ما شمار روزانهٔ جست‌وجو را برای محدود کردن استفاده و نسخهٔ کوتاه‌مدتی از نتیجه‌های عمومی را نگه می‌داریم. کانال‌های آشپزی و جست‌وجوهای اخیرتان روی گوشی خودتان می‌ماند. ویدیو یا صفحه‌ای که باز می‌کنید مال همان سایت است و از سیاست حریم خصوصی خودش پیروی می‌کند.</p>
+<p>جست‌وجوی دستور غذا (بدون هوش مصنوعی): نام غذایی که می‌نویسید به سرور ما می‌رود و سرور از راه یک سرویس جست‌وجو در وب می‌گردد و صفحه‌های عمومی دستور غذا را می‌خواند. هویت شما برای آن‌ها فرستاده نمی‌شود. ما شمار روزانهٔ جست‌وجو را برای محدود کردن استفاده و نسخهٔ کوتاه‌مدتی از نتیجه‌های عمومی را نگه می‌داریم. کانال‌های آشپزی و جست‌وجوهای اخیرتان روی گوشی خودتان می‌ماند. ویدیو یا صفحه‌ای که باز می‌کنید مال همان سایت است و از سیاست حریم خصوصی خودش پیروی می‌کند.</p>
 <h2>۵. بهتر کردن وزنه</h2>
 <p>برای اینکه بفهمیم کجای اپ و هوش مصنوعی‌اش را باید بهتر کنیم، وزنه این اطلاعات را هم جمع می‌کند. هر وقت بخواهید می‌توانید آن را در تنظیمات &gt; حریم خصوصی و شرایط &gt; «کمک به بهتر شدن وزنه» خاموش کنید؛ از آن به بعد اپ آمار استفاده را نه برای سرور ما می‌فرستد و نه برای PostHog، و سرور ما درخواست‌های هوش مصنوعی شما را نگه نمی‌دارد. اگر در اتحادیهٔ اروپا، منطقهٔ اقتصادی اروپا، بریتانیا یا سوئیس هستید، اپ یک بار می‌پرسد و تا وقتی بله نگفته‌اید هیچ آماری نمی‌فرستد.</p>
 <ul>
@@ -108,14 +108,14 @@
 <ul>
 <li>سرور ما که روی Cloudflare اجرا می‌شود (پایگاه داده در اروپای غربی)، برای حساب کاربری، همگام‌سازی و واسط هوش مصنوعی.</li>
 <li>Anthropic، برای امکانات هوش مصنوعی (بند ۴).</li>
-<li>Brave Search، از سرور ما، برای جست‌وجوی دستور غذا (بند ۴).</li>
+<li>یک سرویس جست‌وجوی وب، از سرور ما، برای دستور غذا (بند ۴). نمی‌فهمد چه کسی پرسیده است.</li>
 <li>PostHog (ایالات متحده)، برای آمار استفاده (بند ۵).</li>
 <li>country.is و ipapi.co، برای بررسی منطقه (بند ۶).</li>
 <li>گوگل و اپل، فقط اگر ورود با آن‌ها را انتخاب کنید. آن‌ها هویت شما را برای ما تأیید می‌کنند؛ ما داده‌های تمرینی شما را برایشان نمی‌فرستیم.</li>
 <li>یک سرویس فرستادن ایمیل در ایالات متحده، برای فرستادن کد ورود با ایمیل (از زمانی که این روش فعال شود).</li>
 <li>Expo (u.expo.dev)، برای بررسی و دریافت به‌روزرسانی‌های اپ.</li>
-<li>jsDelivr و raw.githubusercontent.com، برای دریافت تصاویر حرکت‌ها.</li>
-<li>media.vazne.app (روی Cloudflare)، برای دریافت انیمیشن طرز انجام حرکت‌ها (© Gym visual) و فهرست تبلیغ‌ها و ردیاب‌های مرورگر داخلی.</li>
+<li>jsDelivr و raw.githubusercontent.com، برای دریافت فایل‌های اپ.</li>
+<li>media.vazne.app (روی Cloudflare)، برای دریافت فایل‌های تصویری اپ و فهرست تبلیغ‌ها و ردیاب‌های مرورگر داخلی.</li>
 </ul>
 <p>مانند هر سرویس اینترنتی، این سرویس‌ها هنگام اتصال اپ، نشانی IP و اطلاعات پایهٔ درخواست شما را دریافت می‌کنند. سرور ما گزارش‌های کوتاه‌مدت نگه می‌دارد (حداکثر ۳ روز؛ بدون نشانی درخواست‌شده و بدون محتوای داده‌های شما).</p>
 <p>ما از هیچ ابزار تبلیغاتی یا گزارش خطای شرکت‌های دیگر استفاده نمی‌کنیم. تنها سرویس آمارگیری شخص ثالث PostHog است، آن هم فقط به شکلی که در بند ۵ آمده و با امکان خاموش کردن.</p>
@@ -206,7 +206,7 @@
 <p>Our server does not store the photos or PDFs you send to the AI features. It keeps a daily count of AI requests and tokens used per user or device, to enforce fair-use limits, and, unless you turn it off, the text of some requests and their answers to improve Vazne (section 5). If you report an AI answer, we keep your report (the answer, your question, your reason and note) to review it. Anthropic processes the content as our service provider under its commercial API terms, which do not allow it to use this content to train its models. We do not use your data to train AI models either.</p>
 <p>To use the AI features without an account, the app creates an anonymous device token. We store this token, the IP address that created it, and its daily AI usage count.</p>
 <p>AI answers can be wrong. They are general fitness guidance, not medical advice.</p>
-<p>Recipe search (not an AI feature): the name of the dish you type goes to our server, which searches the web with Brave Search and reads public recipe pages. Your identity is not sent to them. We keep daily counts to limit use, and short-term copies of the public results. Your own cooking channels and recent searches stay on your phone. A video or a recipe page you open is that website's own and follows its privacy policy.</p>
+<p>Recipe search (not an AI feature): the name of the dish you type goes to our server, which searches the web through a search service and reads public recipe pages. Your identity is not sent to them. We keep daily counts to limit use, and short-term copies of the public results. Your own cooking channels and recent searches stay on your phone. A video or a recipe page you open is that website's own and follows its privacy policy.</p>
 <h2>5. Improving Vazne</h2>
 <p>To find what to improve in the app and its AI, Vazne also collects the following. You can turn it off at any time in Settings &gt; Privacy and terms &gt; "Help improve Vazne"; the app then stops sending usage statistics, both to our server and to PostHog, and our server stops keeping your AI requests. If you are in the EU, the EEA, the UK or Switzerland, the app asks once and sends no statistics until you say yes.</p>
 <ul>
@@ -245,14 +245,14 @@
 <ul>
 <li>Our server, which runs on Cloudflare (database in Western Europe), for accounts, sync and the AI relay.</li>
 <li>Anthropic, for the AI features (section 4).</li>
-<li>Brave Search, from our server, for recipe search (section 4).</li>
+<li>A web search service, from our server, for recipe search (section 4). It does not learn who asked.</li>
 <li>PostHog (United States), for usage analytics (section 5).</li>
 <li>country.is and ipapi.co, for the region check (section 6).</li>
 <li>Google and Apple, only if you choose to sign in with them. They confirm who you are to us; we do not send them your training data.</li>
 <li>An email delivery service in the United States, to send login codes by email (once that sign-in method is available).</li>
 <li>Expo (u.expo.dev), to check for and download app updates.</li>
-<li>jsDelivr and raw.githubusercontent.com, to download exercise images.</li>
-<li>media.vazne.app (on Cloudflare), to download the exercise animations (© Gym visual) and the ad and tracker list of the built-in browser.</li>
+<li>jsDelivr and raw.githubusercontent.com, to download the app's files.</li>
+<li>media.vazne.app (on Cloudflare), to download the app's media and the ad and tracker list of the built-in browser.</li>
 </ul>
 <p>Like any web service, these receive your IP address and basic request information when the app connects to them. Our server keeps short-term logs (up to 3 days; without the requested address and without the content of your data).</p>
 <p>We do not use any advertising or crash-reporting SDKs. The only third-party analytics service is PostHog, used only as described in section 5 and switchable off.</p>
