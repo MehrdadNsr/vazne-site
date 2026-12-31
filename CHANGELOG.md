@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 (night) — The 3D figure's muscles sit right
+
+- What: skin around shoulder, armpit, elbow, wrist, thumb and hip no longer sticks out in tongues, tears or thins, in all 860 exercises, man and
+  woman: a new skin step in the player (`tools/figure3d/src/player/soft.ts`, `skin.ts`), repaired wrists and thumbs in the rigs, and four moves made
+  again (plank shoulder tap, plate neck extension, wall shoulder opening stretch, suspension pull-up). No clip was removed or renamed.
+- Why: the owner (2026-12-31): the muscles looked like tongues sticking out and the arms small against the body.
+- Checked: every exercise looked at from four sides, the ones with a deep hip fold twice; new test for torn skin (`test/skin.test.ts`) and the
+  smoothness test over all 1,716 clips; drawing a frame takes as long as before (3 ms here), the slow part is worked out once per clip; `bash tools/check.sh`. Not seen on a real phone. Left: a few close-up folds in floor hip stretches.
+
 ## 2026-12-31 (later) — One short version 4 mark, less hedging
 
 - What: the only mark is «coming in version 4» / «به‌زودی در نسخهٔ ۴», once per feature. Out: «today» and «until then» sentences around it, the

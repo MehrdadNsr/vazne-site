@@ -417,6 +417,7 @@ export class ExercisePlayer {
         stale = true
       }
       if (stale) this.draw()
+      if (this.running) this.loaded.skin.ahead()
       if (!this.move) this.controls.update(dt)
     }
     this.renderer.render(this.scene, this.camera)
