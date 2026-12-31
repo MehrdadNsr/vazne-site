@@ -2,8 +2,8 @@
   "name": "Español",
   "short": "ES",
   "meta": {
-    "title": "Vazne: registro de entrenamiento | Tu compañero de gym",
-    "description": "Vazne, tu compañero de gym para iOS y Android. Importa tu plan, registra pesos y repeticiones, controla tus descansos y sigue tu progreso. En inglés, persa y árabe.",
+    "title": "Vazne: app gratis para registrar tus entrenos de gym",
+    "description": "App gratis para registrar entrenamientos en iPhone y Android. Trae tu plan desde foto, PDF o ChatGPT y registra sin conexión. Sin anuncios ni suscripción.",
     "og_locale": "es_ES",
     "og_image_alt": "Vazne, tu compañero de gym: planes de entrenamiento, registro de series y seguimiento del progreso."
   },
@@ -40,7 +40,7 @@
     "note_start": "TU PRÓXIMA MARCA PERSONAL<br>EMPIEZA CON UNA REPETICIÓN MÁS",
     "note_end": "ARRASTRA PARA EXPLORAR<br>AJUSTA TU CARGA",
     "cta": "Descubre la experiencia",
-    "status": "En la App Store y Google Play",
+    "status": "Gratis en la App Store y Google Play. Sin anuncios ni suscripción.",
     "load_label": "AÑADE PESO",
     "range_label": "Peso de la barra en kilogramos",
     "plates": "{n} × 5 KG POR LADO",
@@ -69,7 +69,7 @@
     "float": "Revisa. Ajusta. Hazlo tuyo.",
     "number": "EL PLAN",
     "title": "De una captura de pantalla<br>a tu próxima sesión.",
-    "text": "Sube una foto, pega tu programa o créalo tú mismo. Revisa los ejercicios y las series antes de empezar. Tu rutina, con menos papeleo.",
+    "text": "Trae una foto, un PDF, un plan de ChatGPT o el texto, o créalo tú mismo. Revisa los ejercicios y las series antes de empezar. Tu rutina, con menos papeleo.",
     "link": "Cómo funciona la importación (en inglés)",
     "link_href": "/guides/import-workout-plan/",
     "link_attrs": " hreflang=\"en\""
@@ -107,15 +107,27 @@
     "items": [
       [
         "¿Qué es Vazne?",
-        "Vazne (وزنه, que a veces se busca como Vaznib) es un compañero de entrenamiento de fuerza para iOS y Android. Reúne tus planes, el registro de pesos y repeticiones, el temporizador de descanso y tu progreso, en inglés, persa y árabe."
+        "Vazne (وزنه, que a veces se busca como Vaznib) es una app gratuita para registrar entrenamientos de fuerza en iPhone, Apple Watch y Android. Convierte tu plan en un programa que registras serie a serie, mide tus descansos y muestra tu progreso, en inglés, persa y árabe. <a href=\"/what-is-vazne/\" hreflang=\"en\">La descripción completa (en inglés)</a>."
+      ],
+      [
+        "¿Vazne es gratis?",
+        "Sí. Vazne es gratis en la App Store y Google Play, sin anuncios ni suscripción. Las funciones de IA tienen un límite diario."
       ],
       [
         "¿Puedo importar el plan de mi entrenador?",
-        "Sí. Puedes hacerlo con una foto, con texto o a mano. Revisa ejercicios, series y repeticiones y corrige cualquier error antes de empezar."
+        "Sí. Haz una foto, elige un PDF, pega el texto o trae un plan de ChatGPT; también puedes escribirlo a mano. Revisa ejercicios, series y repeticiones y corrige cualquier error antes de empezar."
       ],
       [
         "¿Puedo descargar la app ya?",
         "Sí: Vazne está en la <a href=\"https://apps.apple.com/app/id6815885757\">App Store</a> y en <a href=\"https://play.google.com/store/apps/details?id=com.vazne.app\">Google Play</a>. Si Google Play no se abre para ti, la descarga directa para Android está en <a href=\"/test/\">vazne.app/test</a>."
+      ],
+      [
+        "¿Necesito una cuenta o internet para registrar un entrenamiento?",
+        "No. Puedes usar Vazne como invitado y registrar tus series sin conexión. Leer un plan desde una foto, un PDF o un texto y el entrenador de IA necesitan internet."
+      ],
+      [
+        "¿Puedo pasarme desde Hevy o Strong?",
+        "Sí. Exporta tu historial de Hevy o Strong en un archivo CSV e impórtalo en Vazne."
       ],
       [
         "¿Esta web guarda mi entrenamiento?",

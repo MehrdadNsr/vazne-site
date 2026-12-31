@@ -9,8 +9,10 @@ Pages from the `main` branch, repository root**: a push to `main` is live within
 | URL | What | Language |
 |---|---|---|
 | `/`, `/fa/`, `/ar/`, `/es/` | Home page (3D barbell, demo, FAQ, download buttons) | English, Persian, Arabic, Spanish |
-| `/test/`, `/fa/test/` | Download page (the tester page until 2026-12-16; the address stays for old links and QR codes): small 3D barbell, Android = Google Play button + direct APK, iPhone = App Store, QR code on computers. The Persian page alone adds the Iran note (Google Play needs a VPN, or take the APK). `/test/` sends Iran's time zone (or a saved Persian choice) to `/fa/test/` (`assets/lang.js`, `data-persian-page`; AGENTS.md rule 12) | English, Persian — `noindex` |
-| `/guides/…`, `/fa/guides/…` | Three guides in both languages: workout log, plan import, reading progress | English + Persian |
+| `/test/`, `/fa/test/` | Download page (the tester page until 2026-12-16; the address stays for old links and QR codes): small 3D barbell, Android = Google Play button + direct APK, iPhone = App Store, QR code on computers. The Persian page alone adds the Iran note (Google Play needs a VPN, or take the APK). `/test/` sends Iran's time zone (or a saved Persian choice) to `/fa/test/` (`assets/lang.js`, `data-persian-page`; AGENTS.md rule 12) | English, Persian |
+| `/what-is-vazne/`, `/faq/`, `/features/` | What Vazne is (facts table), 40 questions, every public feature with its limits; sources in `src/pages/` | English + Persian; the first two also Arabic |
+| `/guides/` | List of the English guides, grouped (`EN_GROUPS` in `tools/build.py`) | English |
+| `/guides/…`, `/fa/guides/…` | 22 guides in both languages: starting the gym, bringing a plan, logging, choosing an app; sources in `src/pages/` (three Persian ones are hand-written) | English + Persian |
 | `/fa/guides/…` (7 more) | Persian-only guides written for Persian search (owner, 2026-11-12): 3-day beginner program, 4-day upper/lower, push-pull-legs, home bodyweight, workout log sheet, progressive overload, warm-up. Each has a program table, an FAQ (FAQPage + Article schema) and a CTA to `/fa/#get`; listed in «راهنماهای تمرین» on `/fa/` (`FA_GUIDES` in `tools/build.py`) | Persian |
 | `/fa/guides/` | List of all ten Persian guides with a line each (owner, 2026-12-03); the list and every guide's «راهنماهای مرتبط» are generated from `FA_GUIDES` / `RELATED` in `tools/build.py` (`<!-- guides-list -->`, `<!-- related -->` markers). Every Persian guide: breadcrumb through `/fa/guides/`, «آخرین به‌روزرسانی» line, Article by TRAFACTOR, 2+ links to other guides in the text (checked by `tests/test_site.py`) | Persian |
 | `/privacy/`, `/terms/`, `/delete-account/` | Legal pages; both languages in one file, English is binding. Linked from the app and the stores: never move them | English + Persian (`?lang=fa`) |
@@ -55,7 +57,7 @@ assets/lang.js                      language menu, saved choice, first-visit lan
 assets/legal.js                     picks English or Persian on the legal pages
 assets/three-0.160.1.min.js         three.js (MIT, assets/THREE-LICENSE.txt)
 assets/Estedad.woff2                Persian/Arabic font (OFL, assets/Estedad-OFL.txt); English uses Arial
-sitemap.xml                         GENERATED (with hreflang alternates); /test/, /fa/test/ and 404 are left out on purpose
+sitemap.xml                         GENERATED (with hreflang alternates); 404 and /3d/ are left out on purpose
 tools/build.py                      builds the generated parts;  tools/check.sh  runs every check
 tools/make_qr.py, render_social_card.py   QR code on /test/, social-card.png (link previews)
 tests/                              test_site.py (links, SEO, translations), scripts.test.cjs (lang.js, testers.js)
@@ -95,6 +97,13 @@ bash tools/check.sh --browser   # + every page in Chromium as Android / iPhone /
 Work on a branch or a separate folder, never directly on `main`. When everything passes, push to `main`, wait about a
 minute and open the changed pages on https://vazne.app. Website changes never touch the app repository, the app server
 or DNS records other than the website's own (the `api` record belongs to the app server).
+
+### A guide or information page
+
+`src/pages/<slug>.<lang>.html`: an HTML comment with one JSON object (`title` up to 60 characters, `description` up to 155, `h1`, `crumb`, `lead`,
+`list_title`, `list_desc`, `updated`, optional `published`, `faq` as [question, answer] pairs, `related` = 3 slugs, `cta`), then the body HTML.
+`python3 tools/build.py` makes the whole page, its structured data, the lists and the sitemap. A new English guide also goes in `EN_GROUPS`.
+Edit the source, never the generated file; raise `updated` when the text changes.
 
 Search: the sitemap is at https://vazne.app/sitemap.xml (submit it in Google Search Console after big changes). `robots.txt` has `Disallow: /download/` (the APKs are replaced with every build; old ones would show as 404s) and must never Disallow the `noindex` pages (AGENTS.md rule 8). Internal links to a page folder always end in `/`: without it GitHub Pages answers with a 301 ("Page with redirect"); `tests/test_site.py` checks both. Do not invent prices, ratings,
 reviews, store links or download counts in the structured data; the app is in testing.
