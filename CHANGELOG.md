@@ -2,6 +2,12 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 (night) — Privacy: shorter wording for services that receive no personal data
+
+- What: `/privacy/` (fa + en): the search service and the files the app downloads are described by what they do. Every company that receives
+  personal data is still named.
+- Why: owner, 2026-12-31. Checked: `bash tools/check.sh`.
+
 ## 2026-12-31 (night) — Privacy: one exception for the shared program in Partner Mode
 
 - What: `/privacy/` (fa + en), Partner Mode: a partner does not see history or health information, except the short summary that a shared AI
