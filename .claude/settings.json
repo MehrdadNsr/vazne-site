@@ -1,0 +1,13 @@
+{
+  "env": {
+    "GIT_AUTHOR_NAME": "Mehrdad Khani",
+    "GIT_AUTHOR_EMAIL": "94795449+MehrdadNsr@users.noreply.github.com",
+    "GIT_COMMITTER_NAME": "Mehrdad Khani",
+    "GIT_COMMITTER_EMAIL": "94795449+MehrdadNsr@users.noreply.github.com"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
+}
