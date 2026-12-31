@@ -22,8 +22,9 @@ language in step.
 7. **Light and private.** No third-party scripts, trackers, analytics or web fonts (mobile data is expensive in Iran and
    the privacy policy promises no tracking). New images: compressed, with width/height. Big things load only when
    needed (three.js is skipped when the visitor saves data).
-8. **Indexing:** `/test/`, `/fa/test/` and `404.html` are `noindex` and stay out of the sitemap; never `Disallow` them in
-   robots.txt. No redirects by language except in `assets/lang.js`: the first visit on `/`, and rule 12.
+8. **Indexing:** the download pages `/test/` and `/fa/test/` are for search since 2026-12-31 (indexed, in the sitemap). `404.html` and
+   `/3d/` are `noindex` and stay out of the sitemap; never `Disallow` them in robots.txt. No redirects by language except in
+   `assets/lang.js`: the first visit on `/`, and rule 12.
 9. **Legal pages** (`/privacy/`, `/terms/`, `/delete-account/`) are linked from the app and the store listings: never move
    or rename them. Their wording comes from the owner / the app repository's legal docs; do not change what they mean.
 10. **Never publish secrets** (keys, tokens, .env, store or console links). Everything in this repo is public at
@@ -39,10 +40,14 @@ language in step.
     Help that only applies to Iran (VPN, error 403) goes on the Persian page only; the direct APK is on both (owner, 2026-11-13).
     **Exception (owner, 2026-11-12): the Persian-only guides** under `/fa/guides/` listed in `PAGES` without an English
     twin (`beginner-3-day-program`, `4-day-hypertrophy-program`, `push-pull-legs`, `home-workout-no-equipment`,
-    `workout-log-sheet`, `progressive-overload`, `warm-up-before-workout`) and their list `/fa/guides/` (owner, 2026-12-03)
+    `workout-log-sheet`, `progressive-overload`, `warm-up-before-workout`, `nowruz-12-week-plan`) and their list `/fa/guides/` (owner, 2026-12-03)
     are written for Persian search, not translated:
     self-canonical, `hreflang="fa"` to themselves only, never pointing at English pages that do not exist.
 13. **A big job: say so in the first seconds (owner, 2026-10-31).** He sends a task and leaves the chat. When a message
     looks like a heavy job (minutes or more, several steps, a push of many pages, anything that will need his OK), the
     very first output, before reading files, is one Persian line, e.g. «کار بزرگیه و احتمالاً تأییدت لازمه؛ چند ثانیه
     صبر کن تا بخونم و بپرسم.» Then read what's needed and ask everything that needs his OK in one message, early.
+14. **Pages with a source (2026-12-31).** What is Vazne, FAQ, Features and the guides added since then are written in
+    `src/pages/<slug>.<lang>.html` and generated (README «A guide or information page»). Prices and facts about other apps and gyms
+    come from their own pages, with a link and the date checked; look at them again at least every three months. Say only what the
+    public version of the app does. No ratings, «best», awards or user numbers unless there is a source.

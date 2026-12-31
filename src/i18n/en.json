@@ -3,8 +3,8 @@
   "name": "English",
   "short": "EN",
   "meta": {
-    "title": "Vazne: Workout Tracker &amp; Gym Log | Your gym buddy",
-    "description": "Meet Vazne, your gym buddy for iOS and Android. Import a workout plan, log weights and reps, time your rest and track progress. In English, Persian and Arabic.",
+    "title": "Vazne: Free Workout Tracker &amp; Gym Log App",
+    "description": "Free workout tracker for iPhone and Android. Turn a photo, PDF or ChatGPT plan into a program, log sets offline, see progress. No ads, no subscription.",
     "og_locale": "en_US",
     "og_image_alt": "Vazne — your gym buddy. Workout plans, set logging and progress tracking."
   },
@@ -41,7 +41,7 @@
     "note_start": "YOUR NEXT PERSONAL BEST<br>STARTS WITH ONE MORE REP",
     "note_end": "DRAG TO EXPLORE<br>ADJUST YOUR LOAD",
     "cta": "Explore the experience",
-    "status": "On the App Store and Google Play",
+    "status": "Free on the App Store and Google Play. No ads, no subscription.",
     "load_label": "MAKE IT HEAVIER",
     "range_label": "Barbell weight in kilograms",
     "plates": "{n} × 5 KG / SIDE",
@@ -70,7 +70,7 @@
     "float": "Review. Adjust. Make it yours.",
     "number": "THE PLAN",
     "title": "From a screenshot.<br>To your next session.",
-    "text": "Bring a photo, paste your program or build it yourself. Review the exercises and sets before you start. Your routine, with a little less admin.",
+    "text": "Bring a photo, a PDF, a plan from ChatGPT or plain text, or build it yourself. Review the exercises and sets before you start. Your routine, with a little less admin.",
     "link": "How plan import works",
     "link_href": "/guides/import-workout-plan/",
     "link_attrs": ""
@@ -108,15 +108,27 @@
     "items": [
       [
         "What is Vazne?",
-        "Vazne (وزنه, sometimes searched as Vaznib) is a strength-training companion for iOS and Android. It brings workout plans, weight and rep logging, rest timing and progress records together, in English, Persian and Arabic."
+        "Vazne (وزنه, sometimes searched as Vaznib) is a free workout tracker for iPhone, Apple Watch and Android. It turns your plan into a program you can log set by set, times your rest and shows your progress, in English, Persian and Arabic. <a href=\"/what-is-vazne/\">The full description</a>."
+      ],
+      [
+        "Is Vazne free?",
+        "Yes. Vazne is free on the App Store and Google Play, with no ads and no subscription. The AI features have a daily limit."
       ],
       [
         "Can I import my coach’s plan?",
-        "Yes. Vazne supports photo, text and manual entry. Review the exercises, sets and reps and correct any import mistakes before you start."
+        "Yes. Take a photo, choose a PDF, paste the text or bring a plan from ChatGPT; you can also enter it by hand. Review the exercises, sets and reps and correct any import mistakes before you start. <a href=\"/guides/import-workout-plan/\">How it works</a>."
       ],
       [
         "Can I download it now?",
         "Yes: Vazne is on the <a href=\"https://apps.apple.com/app/id6815885757\">App Store</a> and on <a href=\"https://play.google.com/store/apps/details?id=com.vazne.app\">Google Play</a>. If Google Play does not open for you, the direct Android download is on <a href=\"/test/\">vazne.app/test</a>."
+      ],
+      [
+        "Do I need an account or internet to log a workout?",
+        "No. You can use Vazne as a guest and log your sets offline. Reading a plan from a photo, PDF or text and the AI coach need internet."
+      ],
+      [
+        "Can I move from Hevy or Strong?",
+        "Yes. Export your history from Hevy or Strong as a CSV file and import it into Vazne. <a href=\"/guides/switch-from-hevy-or-strong/\">Step by step</a>."
       ],
       [
         "Does this website save my workout?",

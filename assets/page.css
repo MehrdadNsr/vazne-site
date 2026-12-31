@@ -114,3 +114,7 @@ html[data-lang=fa] .doc[lang=en], html[data-lang=en] .doc[lang=fa] { display: no
   .print-sheet .table-wrap td, .print-sheet .table-wrap th { border: 1px solid #999; }
 }
 .table-wrap .wrap-first td:first-child { white-space: normal; }
+/* information pages and the English guides list (2026-12-31) */
+.group { margin: 36px 0 14px; font-size: 24px; line-height: 1.4; font-weight: 600; }
+.guide-list h3 { margin: 0; font-size: 18px; line-height: 1.5; font-weight: 600; }
+.guide-list a:hover h3 { color: var(--red); }

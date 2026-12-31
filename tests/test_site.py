@@ -57,7 +57,8 @@ urls = [u.find('s:loc', ns).text for u in sitemap.findall('s:url', ns)]
 check(len(urls) == len(set(urls)), 'sitemap has duplicates')
 for home in HOMES.values():
     check(SITE + home in urls, f'sitemap misses {home}')
-check(not any('/test' in u for u in urls), 'the tester page must stay out of the sitemap')
+for download in ('/test/', '/fa/test/'):  # the download pages are for search since 2026-12-31
+    check(SITE + download in urls, f'sitemap misses {download}')
 titles, descriptions = {}, {}
 for url in urls:
     path = local(urlsplit(url).path)
@@ -95,7 +96,7 @@ for home_lang, home in HOMES.items():
 # 3. Robots rules
 robots = (ROOT / 'robots.txt').read_text()
 check('Sitemap: ' + SITE + '/sitemap.xml' in robots, 'robots.txt must point to the sitemap')
-check('Disallow: /test' not in robots and 'Disallow: /fa/test' not in robots, 'do not Disallow the tester pages (crawlers must see their noindex)')
+check('Disallow: /test' not in robots and 'Disallow: /fa/test' not in robots, 'do not Disallow the download pages')
 # APKs (69 MB, replaced with every build) are not for search: old ones would show as 404 in Search Console (2026-12-11)
 check(re.search(r'^Disallow: /download/$', robots, re.M) is not None, 'robots.txt must Disallow /download/')
 check(not any('/download/' in u for u in urls), 'the APK folder must stay out of the sitemap')
@@ -107,8 +108,11 @@ for p in ('test/index.html', 'fa/test/index.html'):
     check('data-link="androidStore"' in texts[ROOT / p], f'{p}: Google Play button missing')
     check(not re.search(r'testflight|apps/testing|groups\.google|data-step', texts[ROOT / p], re.I), f'{p}: beta / closed-testing leftovers')
 # Every English page with a Persian twin sends Iran there (AGENTS.md rule 12)
-for spec_path, twin in [('test/index.html', '/fa/test/')] + [(f'guides/{g}/index.html', f'/fa/guides/{g}/') for g in ('workout-tracker', 'import-workout-plan', 'track-workout-progress')]:
-    check(f'data-persian-page="{twin}"' in texts[ROOT / spec_path], f'{spec_path}: lang.js must carry data-persian-page="{twin}"')
+for path, page in pages.items():
+    twin = [a['href'][len(SITE):] for a in page.find('link', rel='alternate') if a.get('hreflang') == 'fa']
+    rel = str(path.relative_to(ROOT))
+    if twin and rel not in ('index.html', 'privacy/index.html', 'terms/index.html', 'delete-account/index.html') and page.find('html')[0].get('lang') == 'en':
+        check(f'data-persian-page="{twin[0]}"' in texts[path], f'{rel}: lang.js must carry data-persian-page="{twin[0]}"')
 # Persian-only guides (owner, 2026-11-12): self-canonical, fa hreflang only, FAQ + Article schema, linked from /fa/
 FA_ONLY = ['beginner-3-day-program', '4-day-hypertrophy-program', 'push-pull-legs', 'home-workout-no-equipment',
            'workout-log-sheet', 'progressive-overload', 'warm-up-before-workout']
@@ -133,7 +137,7 @@ for g in ALL_FA:
     body = text.split('<article', 1)[1].split('</article>')[0]
     check(len(set(re.findall(r'href="/fa/guides/([^"/]+)/"', body)) - {g}) >= 2, f'{g}: fewer than 2 links to other guides in the text')
     related_block = re.search(r'<!-- related -->(.*?)<!-- /related -->', text, re.S)
-    check(bool(related_block) and len(re.findall(r'<a href="/fa/guides/', related_block.group(1))) == 3, f'{g}: «راهنماهای مرتبط» needs 3 guides')
+    check(bool(related_block) and len(re.findall(r'<a href="/fa/guides/', related_block.group(1))) >= 2 and related_block.group(1).count('<li>') == 3, f'{g}: «راهنماهای مرتبط» needs 3 links, 2 of them guides')
     graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S).group(1))['@graph']
     article = next((n for n in graph if n['@type'] == 'Article'), {})
     check(article.get('author', {}).get('name') == 'TRAFACTOR' and article.get('datePublished') and article.get('dateModified'), f'{g}: Article needs author TRAFACTOR and both dates')
@@ -144,8 +148,28 @@ for g in ALL_FA:
         check(all(k in img for k in ('width=', 'height=', 'alt="', 'loading="lazy"')), f'{g}: image without size, alt or lazy loading')
 titles = [re.search(r'<title>(.*?)</title>', t, re.S).group(1) for path, t in texts.items() if '<title>' in t]
 check(len(titles) == len(set(titles)), 'two pages share a title')
-for path in ['test/index.html', 'fa/test/index.html', '404.html']:
+for path in ['404.html']:
     check(any('noindex' in a.get('content', '') for a in pages[ROOT / path].find('meta', name='robots')), f'{path} needs noindex')
+
+# Pages with a source in src/pages/ (2026-12-31): sizes for search, one h1, structured data, honest wording, Persian digits
+SOURCES = sorted(p.name[:-5].rsplit('.', 1) for p in (ROOT / 'src/pages').glob('*.html'))
+ROOT_PAGES = {'what-is-vazne', 'faq', 'features'}
+for slug, lang in SOURCES:
+    where = HOMES[lang] + (f'{slug}/' if slug in ROOT_PAGES else f'guides/{slug}/')
+    text, page = texts[local(where)], pages[local(where)]
+    main = re.sub(r'<[^>]+>', ' ', text.split('<main', 1)[1].split('</main>')[0])
+    check(SITE + where in urls, f'{where}: missing from the sitemap')
+    check(len(re.search(r'<title>(.*?)</title>', text).group(1).replace('&amp;', '&')) <= 60, f'{where}: title over 60 characters')
+    check(len(page.find('meta', name='description')[0]['content']) <= 155, f'{where}: description over 155 characters')
+    check(text.count('<h1') == 1, f'{where}: exactly one h1')
+    check('"FAQPage"' in text and '"BreadcrumbList"' in text, f'{where}: FAQPage + BreadcrumbList')
+    check(not re.search(r'cutting-edge|certified|award-winning|#1\b|ad ?block', main, re.I), f'{where}: a claim we cannot prove')
+    check(not re.search(r'\b(Tra|wallet)\b', main), f'{where}: names something the app does not show')
+    if lang == 'fa':
+        check(not re.search(r'[0-9]', main.replace('Fit4Less', '')), f'{where}: Latin digit in the body')
+        check(not re.search(r'[يك]', main), f'{where}: Arabic ye / kaf')
+    if slug not in ROOT_PAGES and lang == 'en':
+        check(f'href="{where}"' in texts[ROOT / 'guides/index.html'], f'{where}: not on /guides/')
 
 # 4. Every local link and asset exists; fragments exist; external new tabs are safe
 for path, page in pages.items():

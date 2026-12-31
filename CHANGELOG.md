@@ -2,6 +2,18 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 — New Year: what Vazne is, FAQ, features, 20 new guides, and the download page in search
+
+- What: `/what-is-vazne/` and `/faq/` (English, Persian, Arabic), `/features/` (English, Persian), the English list `/guides/`, 19 new guides in
+  English and Persian (starting the gym, ChatGPT plans, gym prices in Canada, app comparisons, Ramadan, kg / lb, Apple Watch…), one Persian
+  only (12 weeks to Nowruz), and the three old English guides rewritten. The home pages say in four languages that the app is free, has no
+  ads and no subscription, logs offline and brings a plan from a photo, PDF or ChatGPT. `/test/` and `/fa/test/` are indexed now. Structured
+  data has Google Play and the Apple Watch. Top bar and footer link to the new pages.
+- How: pages come from `src/pages/` through one template in `tools/build.py`; `tests/test_site.py` checks them; the browser check reads the sitemap.
+- Why: the owner wants Vazne found in New Year searches and by AI assistants (2026-12-31).
+- Checked: `bash tools/check.sh --browser` (phone and computer), prices and app facts at their sources on 2026-12-31, app claims against the
+  3.7.1 code, a second reader over every page. No Arabic speaker has read the Arabic pages.
+
 ## 2026-12-31 — /3d/: 858 movements instead of 297
 
 - What: 561 more clips for the app's exercises, 224 of them written by us in the same motion code, with their equipment; `3d/data` is 172 MB now
