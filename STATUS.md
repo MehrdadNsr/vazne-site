@@ -9,3 +9,7 @@
 
 _Snapshot: 2026-12-29 (UTC), from this repo's commits, branches and open PRs._
 <!-- STATUS:END -->
+
+## Notes outside the snapshot
+- 2026-12-31: footer line, writer's line under the guides and shared Person / Organization `@id` (CHANGELOG has the details). After PR #14 is
+  merged: empty `OLD_FOOTER_LINE` in `tools/build.py` and `tests/test_site.py`, run the build, and `/privacy/` and `/terms/` get the new line too.

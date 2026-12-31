@@ -23,7 +23,9 @@
     "delete": "Delete account",
     "guides": "Guides",
     "testers": "Download",
-    "made_by": "Made by Mehrdad Khani",
+    "credit": "Built by {trafactor} · Founded by {mehrdad}",
+    "trafactor": "Trafactor",
+    "mehrdad": "Mehrdad Khani",
     "motion_on": "Motion: on",
     "motion_off": "Motion: off",
     "about": "About Vazne"

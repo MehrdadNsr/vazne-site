@@ -22,7 +22,9 @@
     "delete": "Eliminar cuenta",
     "guides": "Guías (en inglés)",
     "testers": "Descargar",
-    "made_by": "Hecho por Mehrdad Khani",
+    "credit": "Hecho por {trafactor} · Fundador: {mehrdad}",
+    "trafactor": "Trafactor",
+    "mehrdad": "Mehrdad Khani",
     "motion_on": "Animaciones: activadas",
     "motion_off": "Animaciones: desactivadas",
     "about": "Sobre Vazne"

@@ -14,7 +14,7 @@ Pages from the `main` branch, repository root**: a push to `main` is live within
 | `/guides/` | List of the English guides, grouped (`EN_GROUPS` in `tools/build.py`) | English |
 | `/guides/…`, `/fa/guides/…` | 22 guides in both languages: starting the gym, bringing a plan, logging, choosing an app; sources in `src/pages/` (three Persian ones are hand-written) | English + Persian |
 | `/fa/guides/…` (7 more) | Persian-only guides written for Persian search (owner, 2026-11-12): 3-day beginner program, 4-day upper/lower, push-pull-legs, home bodyweight, workout log sheet, progressive overload, warm-up. Each has a program table, an FAQ (FAQPage + Article schema) and a CTA to `/fa/#get`; listed in «راهنماهای تمرین» on `/fa/` (`FA_GUIDES` in `tools/build.py`) | Persian |
-| `/fa/guides/` | List of all ten Persian guides with a line each (owner, 2026-12-03); the list and every guide's «راهنماهای مرتبط» are generated from `FA_GUIDES` / `RELATED` in `tools/build.py` (`<!-- guides-list -->`, `<!-- related -->` markers). Every Persian guide: breadcrumb through `/fa/guides/`, «آخرین به‌روزرسانی» line, Article by TRAFACTOR, 2+ links to other guides in the text (checked by `tests/test_site.py`) | Persian |
+| `/fa/guides/` | List of all ten Persian guides with a line each (owner, 2026-12-03); the list and every guide's «راهنماهای مرتبط» are generated from `FA_GUIDES` / `RELATED` in `tools/build.py` (`<!-- guides-list -->`, `<!-- related -->` markers). Every Persian guide: breadcrumb through `/fa/guides/`, «آخرین به‌روزرسانی» line, Article by Mehrdad Khani, 2+ links to other guides in the text (checked by `tests/test_site.py`) | Persian |
 | `/privacy/`, `/terms/`, `/delete-account/` | Legal pages; both languages in one file, English is binding. Linked from the app and the stores: never move them | English + Persian (`?lang=fa`) |
 | `/3d/?x=…` | The 3D exercise figure inside the app's exercise page: no text, no language, no top bar; built from `tools/figure3d/` (never edit `3d/` by hand, except its title: `off` switches the figure off) | none — `noindex` |
 | `404.html` | Page not found | English + links to every language |
@@ -75,6 +75,11 @@ tests/                              test_site.py (links, SEO, translations), scr
   own; only a new build needs a new file.
 - **Home page text:** edit `src/i18n/<lang>.json` (keep the same keys in all four), then `python3 tools/build.py`.
 - **Home page layout:** `src/home.html` (+ `assets/experience.css`), then build.
+- **Who made it:** the footer line («Built by Trafactor · Founded by Mehrdad Khani») is `chrome.credit` in `src/i18n/*.json`; the small line at
+  the end of every guide is `byline()` in `tools/build.py` (hand-written guides: between `<!-- byline -->` markers). `PERSON` and `ORG` there
+  are the short structured-data form with the same `@id` on all of Mehrdad's sites: don't change them on this site alone. Information
+  pages (What is Vazne, FAQ, Features), lists and legal pages carry no writer's line. `/privacy/` and `/terms/` keep the old footer line until
+  PR #14 is merged: then empty `OLD_FOOTER_LINE` in `tools/build.py` and `tests/test_site.py` and build.
 - **Top bar / footer / language menu:** `tools/build.py` (`nav()`, `footer()`) + `assets/base.css`, then build.
 - **A Persian-only guide:** copy one of the seven, keep the structure (one h1, `.table-wrap` tables with exercise names exactly
   as in the app's bank, `.faq-block` + the FAQPage JSON-LD with the same questions), add it to `PAGES`, `SITEMAP`, `LASTMOD`
