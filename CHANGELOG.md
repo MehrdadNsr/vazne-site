@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 (night) — Sample: tempo cues on the 3D figure (nothing on the site changes)
+
+- What: `tools/figure3d/sample/`: an arrow and a short English word (SLOW, FAST, PUSH, PULL, HOLD) in time with five main lifts, with the playing speed
+  following them. `/3d/` is untouched.
+- Why: owner, 2026-12-31: a cue on the big figure at the moment it matters; a sample first. Checked: screenshots of all five lifts, a turned squat,
+  `bash tools/check.sh`. Not on a real phone.
+
 ## 2026-12-31 (night) — Privacy: shorter wording for services that receive no personal data
 
 - What: `/privacy/` (fa + en): the search service and the files the app downloads are described by what they do. Every company that receives
