@@ -301,3 +301,9 @@ h2 em { font-style: normal; color: #727b89; }
 .guides .all-guides { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: var(--red); }
 .guides .all-guides svg { width: 18px; height: 18px; }
 @media (max-width: 620px) { .guides { padding-top: 48px; } .guides h2 { font-size: 28px; } }
+
+/* «Everything in one app», every home page (2026-12-31): the guide cards without a link */
+.everything li { padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px; background: #ffffffb8; }
+.everything li b { display: block; font-size: 15px; font-weight: 600; line-height: 1.6; }
+.everything li small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.everything li b .v4 { display: inline; margin: 0; font-size: 12px; color: var(--red); }

@@ -20,7 +20,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://vazne.app'
-VERSION = '2026123101'  # bump to make browsers fetch changed CSS/JS
+VERSION = '2026123102'  # bump to make browsers fetch changed CSS/JS
+
+# App version 4 (owner, 2026-12-31: write all of it now). On the day version 4 is in both stores: V4_LIVE = True, a new VERSION, build. Texts use
+#   [[v4]]                       a small «coming in version 4» after a feature; gone when V4_LIVE
+#   [[v4|text today|text then]]  two wordings of the same spot
+V4_LIVE = False
+V4_MARK = {'en': '(coming in version 4)', 'fa': '(با نسخهٔ ۴ می‌آید)', 'ar': '(قادم مع الإصدار 4)', 'es': '(llega con la versión 4)'}
 
 LANGS = ['en', 'fa', 'ar', 'es']  # order of the language menu
 RTL = {'fa', 'ar'}
@@ -88,8 +94,6 @@ LASTMOD['/delete-account/'] = '2026-12-01'
 # The Persian guides, in the order shown on /fa/ («راهنماها») and on /fa/guides/: (url, title, one-line description).
 # The guides are written for Persian search; the other home pages have no such list.
 FA_GUIDES = [
-    ('/fa/guides/import-workout-plan/', 'وارد کردن برنامه تمرینی از عکس، PDF یا متن',
-     'برنامهٔ کاغذی یا پیامی مربی را بدون تایپ دوباره به گوشی بیاور و قبل از ذخیره چکش کن.'),
     ('/fa/guides/workout-log-sheet/', 'جدول ثبت تمرین باشگاه با نمونهٔ آماده',
      'ستون‌های لازم، یک روز پرشده، فایل خالی برای چاپ و راه خواندن دفتر قبل از جلسهٔ بعد.'),
     ('/fa/guides/workout-tracker/', 'ثبت دقیق تمرین بدنسازی، ست به ست',
@@ -108,6 +112,8 @@ FA_GUIDES = [
      'سه روز تمرین با وزن بدن، از نسخهٔ آسان تا سخت هر حرکت، بدون هیچ وسیله‌ای.'),
     ('/fa/guides/warm-up-before-workout/', 'گرم کردن قبل از تمرین بدنسازی',
      'روتین ۸ تا ۱۲ دقیقه‌ای: حرکت‌های عمومی، تحرک مفصل‌ها و ست‌های سبک قبل از وزنهٔ اصلی.'),
+    ('/fa/guides/import-workout-plan/', 'وارد کردن برنامه تمرینی از عکس، PDF یا متن',
+     'برنامهٔ کاغذی یا پیامی مربی را بدون تایپ دوباره به گوشی بیاور و قبل از ذخیره چکش کن.'),
 ]
 FA_GUIDE_TITLE = {url: title for url, title, _ in FA_GUIDES}
 # «راهنماهای مرتبط» at the end of each Persian guide (generated between <!-- related --> markers): three guides each.
@@ -133,7 +139,19 @@ ICON = {
     'phone': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg>',
 }
 
-STRINGS = {lang: json.loads((SRC / 'i18n' / f'{lang}.json').read_text(encoding='utf-8')) for lang in LANGS}
+def v4(lang, value):
+    """Resolve the version 4 marks in a text, or in every text of a list / dict."""
+    if isinstance(value, dict):
+        return {k: v4(lang, v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [v4(lang, v) for v in value]
+    if not isinstance(value, str):
+        return value
+    value = re.sub(r'\[\[v4\|(.*?)\|(.*?)\]\]', lambda m: m.group(2 if V4_LIVE else 1), value, flags=re.S)
+    return re.sub(r' ?\[\[v4\]\]', '' if V4_LIVE else f' <small class="v4">{V4_MARK[lang]}</small>', value)
+
+
+STRINGS = {lang: v4(lang, json.loads((SRC / 'i18n' / f'{lang}.json').read_text(encoding='utf-8'))) for lang in LANGS}
 
 
 def get(lang, key):
@@ -236,8 +254,9 @@ def credit(lang):
 
 
 def byline(lang):
-    """The small line at the end of a guide. Who he is, never a trainer or medical title (owner, 2026-12-30)."""
-    return f'<p class="byline">{CHROME[lang]["byline"].replace("{mehrdad}", f"""<a href="{PERSON["url"]}" rel="author">{get(lang, "chrome.mehrdad")}</a>""")}</p>'
+    """The end of a guide: one line on the whole app (owner, 2026-12-31), then the writer's line. Who he is, never a trainer or medical title (owner, 2026-12-30)."""
+    about = f'<p class="about-app">{v4(lang, CHROME[lang]["about"])}</p>'
+    return about + f'<p class="byline">{CHROME[lang]["byline"].replace("{mehrdad}", f"""<a href="{PERSON["url"]}" rel="author">{get(lang, "chrome.mehrdad")}</a>""")}</p>'
 
 
 def footer(lang, home_page=False, old_line=False):
@@ -276,20 +295,23 @@ def head_links(lang):
     return '\n'.join(out)
 
 
+V4_FEATURES = ['Food diary and calorie counter with barcode scan', 'Period tracker', 'Mood log', 'Recovery, breathing and stretching', 'Health numbers from your watch']
+
+
 def app_node():
     """The app as structured data. Free on both stores (owner, 2026-12-03); no ratings (tests: nothing invented)."""
     return {
         '@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'Vazne', 'alternateName': 'وزنه', 'url': SITE + '/',
         # HealthApplication is schema.org's value; "Health & Fitness" is the App Store's own category name
         'applicationCategory': 'HealthApplication', 'applicationSubCategory': 'Health & Fitness',
-        'operatingSystem': 'iOS, watchOS, Android', 'inLanguage': ['en', 'fa', 'ar'],
+        'operatingSystem': 'iOS, watchOS, Android', 'inLanguage': ['en', 'fa', 'ar'] + ['es'] * V4_LIVE,
         'downloadUrl': SITE + '/test/', 'installUrl': [APP_STORE, PLAY_STORE], 'sameAs': [APP_STORE, PLAY_STORE],
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'category': 'free'},
         **MADE_BY,
-        'description': 'Free gym coach and training log for iPhone, Android and Apple Watch. An AI coach plans your training, the app suggests the next weight and logs every set, and it also covers sleep and meals.',
+        'description': plain(v4('en', 'Complete health, wellbeing and gym app, free on iPhone, Android and Apple Watch: an AI coach that plans your training, a workout log, meal plans with calories, sleep tracking, habits and progress[[v4|. Coming in version 4: calorie counter, period tracker, mood log and recovery.|, calorie counter, period tracker, mood log and recovery.]]')),
         'image': SITE + '/social-card.png',
-        'featureList': ['AI coach that builds programs and a long-term path', 'Weight and repetition logging, offline', 'Next weight suggested from your last workouts',
-                        'Rest timer', 'Weekly report with sets per muscle', 'Records, charts and workout history', 'Sleep tracking', 'Weekly meal plan',
+        'featureList': V4_FEATURES * V4_LIVE + ['AI coach that builds programs and a long-term path', 'Weight and repetition logging, offline', 'Next weight suggested from your last workouts',
+                        'Rest timer', 'Weekly report with sets per muscle', 'Records, charts and workout history', 'Sleep tracking', 'Weekly meal plan with calories and protein', 'Recipes and shopping list', 'Habit counters', 'Body measurements and progress photos',
                         'Apple Watch app', 'Camera Coach (beta)', 'Exercise library and articles', 'Kilograms and pounds',
                         'Workout plan and history import'],
     }
@@ -314,7 +336,7 @@ AUTO_LANGUAGE = '<script src="/assets/lang.js?v={v}" data-auto-language></script
 
 
 HOME_GUIDES = {  # the guides shown on the home page (all of them are on /guides/ and /fa/guides/)
-    'en': ['first-week-at-the-gym', 'import-workout-plan', 'chatgpt-workout-plan', 'how-many-days-a-week', 'beginner-machine-workout',
+    'en': ['first-week-at-the-gym', 'how-many-days-a-week', 'beginner-machine-workout', 'beginner-workout-for-women', 'track-workout-progress',
            'gym-membership-cost-canada', 'free-workout-app', 'workout-app-comparison'],
     'fa': ['first-week-at-the-gym', 'ramadan-workout', 'how-many-days-a-week', 'workout-app-comparison'],
 }
@@ -328,10 +350,18 @@ def guides_section(lang):
     if lang == 'fa':
         rows += [g for g in FA_GUIDES if g[0].split('/')[3] in HAND_FA]
     links = ''.join(f'<li><a href="{url}"><b>{title}</b><small>{desc}</small></a></li>' for url, title, desc in rows)
-    title, text, every = {'en': ('Training guides', 'Start the gym, bring your plan, log your sets. In plain words.', 'All guides'),
+    title, text, every = {'en': ('Training guides', 'Start the gym, train well and see your progress. In plain words.', 'All guides'),
                           'fa': ('راهنماهای تمرین', 'برنامهٔ آماده، ثبت تمرین و پیشرفت؛ به زبان ساده و با مثال.', 'همهٔ راهنماهای وزنه')}[lang]
     return (f'<section class="guides" id="guides" aria-labelledby="guides-title">\n<h2 id="guides-title">{title}</h2>\n'
             f'<p>{text}</p>\n<ul>{links}</ul>\n<a class="all-guides" href="{HOME[lang]}guides/">{every} {ICON["arrow"]}</a>\n</section>\n')
+
+
+def everything_section(lang):
+    """«Everything in one app» on the home page, right after the hero: the whole breadth, one card per part."""
+    words = get(lang, 'everything')
+    cards = ''.join(f'<li><b>{title}</b><small>{text}</small></li>' for title, text in words['items'])
+    return (f'<section class="guides everything" id="everything" aria-labelledby="everything-title">\n<h2 id="everything-title">{words["title"]}</h2>\n'
+            f'<p>{words["text"]}</p>\n<ul>{cards}</ul>\n<a class="all-guides" href="{words["href"]}"{words["attrs"]}>{words["more"]} {ICON["arrow"]}</a>\n</section>\n')
 
 
 def guides_index():
@@ -357,7 +387,7 @@ def render_home(lang):
         'nav': nav(lang, HOME, home_page=True), 'footer': footer(lang, home_page=True),
         'arrow': ICON['arrow'], 'arrow_icon': ICON['arrow'], 'check_icon': ICON['check'],
         'android_icon': ICON['android'], 'phone_icon': ICON['phone'], 'tester_url': tester_url(lang), 'android_url': android_url(lang),
-        'guides_section': guides_section(lang),
+        'everything_section': everything_section(lang), 'guides_section': guides_section(lang),
         # Persian / Arabic text is drawn in Estedad: fetch it with the CSS, not after it (no late font swap)
         'font_preload': '<link rel="preload" href="/assets/Estedad.woff2" as="font" type="font/woff2" crossorigin>\n' if lang in RTL else '',
         'hero.plates_4': get(lang, 'hero.plates').replace('{n}', digits(lang, 4)),
@@ -418,10 +448,16 @@ FIRST_PUBLISHED = '2026-12-31'
 CHROME = {  # the few words the page template itself needs
     'en': {'trail': 'Breadcrumb', 'home': 'Home', 'guides': 'Guides', 'updated': 'Last updated', 'faq': 'Common questions', 'related': 'Keep reading',
            'skip': 'Skip to content', 'get': 'Get Vazne, free', 'more': 'What is Vazne?', 'by': 'By the Vazne team',
-           'byline': 'Written by {mehrdad}, AI architect and founder of Trafactor'},
+           'byline': 'Written by {mehrdad}, AI architect and founder of Trafactor',
+           'about': '<strong>Vazne is a complete health, wellbeing and gym app, and it is free.</strong> It has an AI coach, a workout log, meal plans with calories, sleep, '
+                    'habits and progress in one place[[v4|. A calorie counter, period tracker, mood log and recovery come with version 4.|, plus a calorie counter, period tracker, mood log and recovery.]] '
+                    '<a href="/features/">See everything it does</a>.'},
     'fa': {'trail': 'مسیر صفحه', 'home': 'صفحهٔ اصلی', 'guides': 'راهنماها', 'updated': 'آخرین به‌روزرسانی', 'faq': 'سؤال‌های رایج', 'related': 'راهنماهای مرتبط',
            'skip': 'رفتن به محتوا', 'get': 'دانلود رایگان وزنه', 'more': 'وزنه چیست؟', 'by': 'تیم وزنه',
-           'byline': 'نوشته‌ی {mehrdad}، معمار هوش مصنوعی و بنیان‌گذار ترافکتور'},
+           'byline': 'نوشته‌ی {mehrdad}، معمار هوش مصنوعی و بنیان‌گذار ترافکتور',
+           'about': '<strong>وزنه اپ کامل و رایگان سلامت، تندرستی و باشگاه است.</strong> مربی هوش مصنوعی، ثبت تمرین، برنامهٔ غذایی با کالری، خواب، عادت‌ها و پیشرفتت را یک‌جا دارد'
+                    '[[v4|. کالری‌شمار، ثبت پریود، حال‌وهوا و ریکاوری هم با نسخهٔ ۴ می‌آیند.|؛ کالری‌شمار، ثبت پریود، حال‌وهوا و ریکاوری هم در آن هست.]] '
+                    '<a href="/fa/features/">همهٔ امکانات وزنه</a>.'},
     'ar': {'trail': 'مسار الصفحة', 'home': 'الصفحة الرئيسية', 'guides': 'الأدلة', 'updated': 'آخر تحديث', 'faq': 'أسئلة شائعة', 'related': 'اقرأ أيضًا',
            'skip': 'انتقل إلى المحتوى', 'get': 'حمّل Vazne مجانًا', 'more': 'ما هو Vazne؟', 'by': 'فريق Vazne'},
 }
@@ -448,7 +484,7 @@ def load_sources():
         if missing:
             raise SystemExit(f'{path.name}: missing {sorted(missing)}')
         meta['body'] = match.group(2).strip()
-        out.setdefault(slug, {})[lang] = meta
+        out.setdefault(slug, {})[lang] = v4(lang, meta)
     return out
 
 
@@ -663,7 +699,7 @@ def render_guides_en():
 <main id="main" class="page guide">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Guides</span></nav>
 <h1>Gym guides</h1>
-<p class="lead">Short, plain guides for starting the gym, bringing your plan, logging your sets and choosing an app. Prices and app facts carry the date we checked them.</p>
+<p class="lead">Short, plain guides from Vazne, the complete health, wellbeing and gym app: starting the gym, logging your sets, reading your progress and choosing an app. Prices and app facts carry the date we checked them.</p>
 {groups}
 </main>
 {footer('en')}

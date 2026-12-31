@@ -2,6 +2,18 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 — The complete health, wellbeing and gym app, on every page; version 4 written ahead
+
+- What: every page now introduces Vazne as the complete health, wellbeing and gym app: the four home pages (first line, title, a new section
+  «Everything in one app» with 12 parts), What is Vazne, Features (new sections on health, food and recovery), FAQ (calorie counter, period
+  tracker, recovery and mood), the download pages, the guide lists, one line at the end of all 52 guides, the structured data and the link preview.
+- Version 4 is written already, with a small «coming in version 4» beside each part that is not public yet. On the day version 4 is in both stores:
+  `V4_LIVE = True` in `tools/build.py`, a new `VERSION`, build. The marks go and the sentences change by themselves (`[[v4|today|then]]`).
+- Why: the owner (2026-12-31): Vazne is a complete health and gym app with food plans, a calorie counter, sleep, gym, health and a period tracker; write all of
+  it now so the work is not done twice.
+- Checked: `bash tools/check.sh --browser`, once as it is and `check.sh` once with `V4_LIVE = True`; each part looked up in the app's code
+  (public 3.7.1, and `main` for version 4). No Arabic or Spanish speaker has read the new texts.
+
 ## 2026-12-31 — Vazne described as what it is: a coach and a log, with sleep and food
 
 - What: the home page (four languages), What is Vazne, Features, FAQ, the structured data and the comparison guides now lead with the AI coach

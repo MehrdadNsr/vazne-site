@@ -15,9 +15,9 @@ def font(size,bold=False):
     return ImageFont.truetype(str(fontroot/('DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf')),size)
 draw.text((95,87),'VAZNE',font=font(26,True),fill=red)
 draw.text((90,170),'Your gym buddy.',font=font(65,True),fill=ink)
-draw.text((95,280),'Your plan. Every set. Your progress.',font=font(29),fill=muted)
-draw.rounded_rectangle((95,372,602,434),radius=31,fill='#faedf0')
-draw.text((120,387),'Workout tracker  /  iOS + Android',font=font(23),fill='#a91e31')
+draw.text((95,280),'The complete health, wellbeing and gym app.',font=font(29),fill=muted)
+draw.rounded_rectangle((95,372,504,434),radius=31,fill='#faedf0')
+draw.text((120,387),'Gym  /  Food  /  Sleep  /  Health',font=font(23),fill='#a91e31')
 draw.text((95,503),'vazne.app',font=font(24,True),fill=ink)
 # The same geometric dumbbell mark used in the website, redrawn at card size.
 for x,top,bottom in [(858,211,329),(900,176,364),(1050,176,364),(1092,211,329)]:

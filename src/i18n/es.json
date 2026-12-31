@@ -2,10 +2,10 @@
   "name": "Español",
   "short": "ES",
   "meta": {
-    "title": "Vazne: entrenador de gym y registro de entrenos gratis",
-    "description": "Entrenador de gym y registro de entrenos gratis para iPhone y Android. Un entrenador de IA planifica, tú registras cada serie; también sueño y comidas.",
+    "title": "Vazne: app completa de salud, bienestar y gimnasio",
+    "description": "App completa de salud, bienestar y gimnasio: entrenador de IA, registro de entrenos, menús con calorías, sueño y progreso. Gratis en iPhone y Android.",
     "og_locale": "es_ES",
-    "og_image_alt": "Vazne, tu compañero de gym: planes de entrenamiento, registro de series y seguimiento del progreso."
+    "og_image_alt": "Vazne, la app completa de salud, bienestar y gimnasio."
   },
   "chrome": {
     "home_label": "Inicio de Vazne",
@@ -34,9 +34,9 @@
     "reps": "REPS"
   },
   "hero": {
-    "eyebrow": "Pensado para tu próxima repetición",
+    "eyebrow": "La app completa de salud, bienestar y gimnasio",
     "title": "Cada repetición<br><span>cuenta.</span>",
-    "text": "Tu plan. Tu ritmo. Tu progreso.<br>Un compañero de gym que recuerda cada repetición.",
+    "text": "Gimnasio, comida, sueño y salud en una sola app.<br>Con un entrenador que recuerda cada repetición.",
     "scene_label": "Barra 3D interactiva. Arrastra en horizontal para girarla; ajusta la carga con el control de abajo.",
     "poster_label": "Barra negra y cromada con detalles rojos en los discos",
     "note_start": "TU PRÓXIMA MARCA PERSONAL<br>EMPIEZA CON UNA REPETICIÓN MÁS",
@@ -56,7 +56,7 @@
   "intro": {
     "label": "LA EXPERIENCIA VAZNE",
     "title": "Tú levantas.<br><em>Nosotros guardamos los detalles.</em>",
-    "text": "Desde el primer calentamiento hasta la última serie, ten tu programa, tu historial y tu siguiente paso en un solo lugar."
+    "text": "Desde el primer calentamiento hasta la última serie, y con las comidas y el sueño entre medias, tu programa, tus números y tu siguiente paso están en un solo lugar."
   },
   "plan": {
     "label": "TU PROGRAMA / DÍA 01",
@@ -109,7 +109,11 @@
     "items": [
       [
         "¿Qué es Vazne?",
-        "Vazne (وزنه, que a veces se busca como Vaznib) es un entrenador de gym y registro de entrenamientos gratuito para iPhone, Apple Watch y Android. Su entrenador de IA planifica tu entrenamiento, la app sugiere el próximo peso y guarda cada serie, y también cuida tu sueño y tus comidas, en inglés, persa y árabe. <a href=\"/what-is-vazne/\" hreflang=\"en\">La descripción completa (en inglés)</a>."
+        "Vazne (وزنه, que a veces se busca como Vaznib) es una app completa de salud, bienestar y gimnasio, gratis en iPhone, Apple Watch y Android. Reúne un entrenador de IA, registro de entrenamientos, menús semanales con calorías, sueño, hábitos y progreso[[v4|; el contador de calorías, el calendario menstrual, el registro de ánimo y la recuperación llegan con la versión 4|, con contador de calorías, calendario menstrual, registro de ánimo y recuperación]]. <a href=\"/what-is-vazne/\" hreflang=\"en\">La descripción completa (en inglés)</a>."
+      ],
+      [
+        "¿Vazne también sirve para la comida, el sueño y la salud?",
+        "Sí. [[v4|Hoy crea|Crea]] un menú semanal con calorías y proteínas, registra tu sueño y cuenta hábitos como el agua y el café. [[v4|La versión 4 añade|También tiene]] un diario de comidas con contador de calorías y código de barras, un calendario menstrual, un registro de ánimo y recuperación. Los números son estimaciones y Vazne no es un dispositivo médico."
       ],
       [
         "¿Qué hace el entrenador de IA?",
@@ -141,7 +145,7 @@
       ],
       [
         "¿En qué idiomas está Vazne?",
-        "La app está en inglés, persa y árabe. Esta web también está en español: elige el idioma en el menú de arriba."
+        "La app está en inglés, persa[[v4| y árabe|, árabe y español]]. Esta web [[v4|también está en español|está en los mismos cuatro idiomas]]: elige el idioma en el menú de arriba."
       ],
       [
         "¿Cómo pido ayuda o elimino mi cuenta?",
@@ -156,8 +160,65 @@
     "android_sub": "Disponible en Google Play",
     "iphone": "iPhone",
     "tester": "Archivo de Android (APK) y todos los enlaces",
-    "text": "Hecho para tu entrenamiento. La app está en inglés, persa y árabe.<br>En la App Store y Google Play.",
+    "text": "Hecha para toda tu semana, dentro y fuera del gimnasio. La app está en inglés, persa[[v4| y árabe; en español, con la versión 4|, árabe y español]].<br>En la App Store y Google Play.",
     "qr": "Ver el código QR",
     "qr_sub": "Escanéalo con la cámara del iPhone para abrir Vazne en la App Store."
+  },
+  "everything": {
+    "title": "Todo en una sola app",
+    "text": "Vazne cuida tu entrenamiento, tu comida, tu sueño y tu salud. Úsala entera o solo las partes que quieras. Todo es gratis.",
+    "more": "Todas las funciones (en inglés)",
+    "href": "/features/",
+    "attrs": " hreflang=\"en\"",
+    "items": [
+      [
+        "Gimnasio",
+        "Registra cada serie con un toque. La app sugiere el próximo peso, el descanso empieza solo y funciona sin internet."
+      ],
+      [
+        "Entrenador de IA",
+        "Crea tu programa, planifica de 3 a 12 meses y responde a tus preguntas."
+      ],
+      [
+        "Menús semanales",
+        "Una semana de comidas con calorías y proteínas, recetas y lista de la compra."
+      ],
+      [
+        "Contador de calorías [[v4]]",
+        "Diario de comidas con búsqueda y código de barras, proteínas, carbohidratos, grasas y agua."
+      ],
+      [
+        "Sueño",
+        "Tiempo de sueño, despertares, ronquidos y fases estimadas con el teléfono junto a la cama, y una alarma suave."
+      ],
+      [
+        "Recuperación [[v4]]",
+        "Un chequeo diario de cómo estás para entrenar, ejercicios de respiración, estiramientos y fuerza para las articulaciones."
+      ],
+      [
+        "Calendario menstrual [[v4]]",
+        "Registra tu ciclo y tus síntomas y consulta un rango estimado para el próximo. Se queda en tu teléfono."
+      ],
+      [
+        "Ánimo y salud [[v4]]",
+        "Un registro de ánimo y los datos de corazón, pasos y forma física de tu reloj, en palabras sencillas."
+      ],
+      [
+        "Hábitos",
+        "Contadores de agua, café, creatina y cigarrillos, y un plan para dejar de fumar."
+      ],
+      [
+        "Tu cuerpo y tu progreso",
+        "Mapa muscular de la semana, récords, medidas, fotos de progreso y medallas."
+      ],
+      [
+        "Aprende",
+        "[[v4|50|56]] lecciones cortas sobre entrenamiento, comida, sueño y recuperación, y cómo hacer los ejercicios principales."
+      ],
+      [
+        "En tu muñeca y tu pantalla",
+        "App para Apple Watch, 15 widgets, un entrenador con cámara en beta y música mientras entrenas."
+      ]
+    ]
   }
 }
