@@ -20,13 +20,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://vazne.app'
-VERSION = '2026123102'  # bump to make browsers fetch changed CSS/JS
+VERSION = '2026123103'  # bump to make browsers fetch changed CSS/JS
 
 # App version 4 (owner, 2026-12-31: write all of it now). On the day version 4 is in both stores: V4_LIVE = True, a new VERSION, build. Texts use
 #   [[v4]]                       a small «coming in version 4» after a feature; gone when V4_LIVE
 #   [[v4|text today|text then]]  two wordings of the same spot
 V4_LIVE = False
-V4_MARK = {'en': '(coming in version 4)', 'fa': '(با نسخهٔ ۴ می‌آید)', 'ar': '(قادم مع الإصدار 4)', 'es': '(llega con la versión 4)'}
+V4_MARK = {'en': '(coming in version 4)', 'fa': '(به‌زودی در نسخهٔ ۴)', 'ar': '(قريبًا في الإصدار 4)', 'es': '(próximamente en la versión 4)'}
 
 LANGS = ['en', 'fa', 'ar', 'es']  # order of the language menu
 RTL = {'fa', 'ar'}
