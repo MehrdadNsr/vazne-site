@@ -12,7 +12,8 @@ Newest first. Each entry: what changed, why, how it was checked.
   huggingface.co named; the voice coach (beta); news by push, groups, the league, shared programs and the connector as "where it is offered";
   what deletion does not erase; no more "train" in section 5. Terms: not a medical device, estimates, food and allergies, alarms; the voice coach
   beta; a licence section; liability with the carve-outs and no flat "not liable for injuries";
-  ending; changes; local consumer rights. Sections 1 to 9 keep their numbers, section 8 is untouched, the age stays 18. Delete page: the full
+  ending; changes: using the app means accepting the current text, going on after an update means accepting the new one (owner, 2026-12-31),
+  except where the law wants a separate permission; local consumer rights. Sections 1 to 9 keep their numbers, section 8 is untouched, the age stays 18. Delete page: the full
   list of what goes and what stays. All three dated 31 December 2026 (change the date on the day of publishing).
   Also features, FAQ, What is Vazne (+ ar) and the beginner guide for women: what goes to the AI with a question, what Partner Mode sends, what the
   account copy holds, where voice logging may send sound, how long deletion takes. No legal page in Arabic or Spanish exists yet; they come after the
@@ -26,7 +27,7 @@ Newest first. Each entry: what changed, why, how it was checked.
 
 - What: `/privacy/` (fa + en): period and mood logs stay on the phone; what is never in a backup; food diary and typed
   cardio in the cloud copy; working with a coach (what they see, ending it, 180 days); food totals to the AI coach; barcode and food search
-  through our server to Open Food Facts; voice logging, speech recognition, Bluetooth strap, Face ID; the new Apple Health / Health Connect
+  through our server; voice logging, speech recognition, Bluetooth strap, Face ID; the new Apple Health / Health Connect
   data. `/terms/` §9: coaches are independent. New dates.
 - Why: owner, 2026-12-29 — version 4 goes straight to both stores with everything added.
 - Checked: against the app's code (backup classes, coach routes, cleanup job, permission texts); `bash tools/check.sh`.
