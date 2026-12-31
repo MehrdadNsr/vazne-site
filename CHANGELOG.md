@@ -2,6 +2,12 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 (later) — One short version 4 mark, less hedging
+
+- What: the only mark is «coming in version 4» / «به‌زودی در نسخهٔ ۴», once per feature. Out: «today» and «until then» sentences around it, the
+  «who should pick something else» line about calorie counting, doubled «estimates / not a medical device» lines on the home FAQ (they stay on Features,
+  FAQ and What is Vazne). Why: owner, 2026-12-31. Checked: `tools/check.sh` with the switch off and on.
+
 ## 2026-12-31 — The complete health, wellbeing and gym app, on every page; version 4 written ahead
 
 - What: every page now introduces Vazne as the complete health, wellbeing and gym app: the four home pages (first line, title, a new section

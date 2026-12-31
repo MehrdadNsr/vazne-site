@@ -50,7 +50,7 @@ language in step.
 14. **Pages with a source (2026-12-31).** What is Vazne, FAQ, Features and the guides added since then are written in
     `src/pages/<slug>.<lang>.html` and generated (README «A guide or information page»). Prices and facts about other apps and gyms
     come from their own pages, with a link and the date checked; look at them again at least every three months. Version 4 features
-    are written now (owner, 2026-12-31), always with `[[v4]]` or `[[v4|today|then]]` (`tools/build.py`), so the page is true today; the day version 4 is in both
+    are written now (owner, 2026-12-31), always with `[[v4]]` or `[[v4|today|then]]` (`tools/build.py`), so the page is true today; the mark is short and stands alone, no «not in the app yet» or other extra hedge (owner, 2026-12-31); the day version 4 is in both
     stores: `V4_LIVE = True`, new `VERSION`, build. No ratings, «best», awards or user numbers unless there is a source.
     Introduce Vazne as **the complete health, wellbeing and gym app** (owner, 2026-12-31): training, coach, food and calories, sleep, health, period tracker. Never lead with plan import (photo, PDF,
     ChatGPT): it is one small feature.
