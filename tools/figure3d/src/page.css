@@ -1,0 +1,10 @@
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--bg, #fff); }
+* { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+canvas { display: block; width: 100%; height: calc(100% - 52px); opacity: 0; transition: opacity .2s; outline: none; }
+.ready canvas { opacity: 1; }
+#tools { position: fixed; left: 8px; bottom: 8px; display: none; gap: 8px; direction: ltr; }
+.ready #tools { display: flex; }
+button { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 20px; display: grid; place-items: center;
+  font: 600 13px system-ui, sans-serif; color: var(--ink, #171d25); background: color-mix(in srgb, var(--ink, #171d25) 9%, transparent); }
+button.on { color: var(--bg, #fff); background: var(--ink, #171d25); }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

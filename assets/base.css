@@ -75,6 +75,7 @@ html[data-lang=en] [data-only=fa], html[data-lang=fa] [data-only=en] { display: 
 }
 .site-footer > span { font-family: Arial, Helvetica, sans-serif; }
 .footer-links, .footer-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+.footer-links { gap: 10px 14px; } /* the line with both names is longer: the footer keeps the height it had */
 .footer-langs a:lang(fa), .footer-langs a:lang(ar) { font-family: Estedad, Tahoma, Arial, sans-serif; }
 .site-footer a:hover, .site-footer button:hover { color: var(--red); }
 
@@ -96,3 +97,6 @@ html[data-lang=en] [data-only=fa], html[data-lang=fa] [data-only=en] { display: 
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* «coming in version 4» after a feature (tools/build.py, V4_LIVE) */
+.v4 { font-size: .86em; font-weight: 500; color: var(--red); }

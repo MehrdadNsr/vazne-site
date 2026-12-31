@@ -10,6 +10,85 @@ Newest first. Each entry: what changed, why, how it was checked.
   data. `/terms/` §9: coaches are independent. New dates.
 - Why: owner, 2026-12-29 — version 4 goes straight to both stores with everything added.
 - Checked: against the app's code (backup classes, coach routes, cleanup job, permission texts); `bash tools/check.sh`.
+## 2026-12-31 (later) — One short version 4 mark, less hedging
+
+- What: the only mark is «coming in version 4» / «به‌زودی در نسخهٔ ۴», once per feature. Out: «today» and «until then» sentences around it, the
+  «who should pick something else» line about calorie counting, doubled «estimates / not a medical device» lines on the home FAQ (they stay on Features,
+  FAQ and What is Vazne). Why: owner, 2026-12-31. Checked: `tools/check.sh` with the switch off and on.
+
+## 2026-12-31 — The complete health, wellbeing and gym app, on every page; version 4 written ahead
+
+- What: every page now introduces Vazne as the complete health, wellbeing and gym app: the four home pages (first line, title, a new section
+  «Everything in one app» with 12 parts), What is Vazne, Features (new sections on health, food and recovery), FAQ (calorie counter, period
+  tracker, recovery and mood), the download pages, the guide lists, one line at the end of all 52 guides, the structured data and the link preview.
+- Version 4 is written already, with a small «coming in version 4» beside each part that is not public yet. On the day version 4 is in both stores:
+  `V4_LIVE = True` in `tools/build.py`, a new `VERSION`, build. The marks go and the sentences change by themselves (`[[v4|today|then]]`).
+- Why: the owner (2026-12-31): Vazne is a complete health and gym app with food plans, a calorie counter, sleep, gym, health and a period tracker; write all of
+  it now so the work is not done twice.
+- Checked: `bash tools/check.sh --browser`, once as it is and `check.sh` once with `V4_LIVE = True`; each part looked up in the app's code
+  (public 3.7.1, and `main` for version 4). No Arabic or Spanish speaker has read the new texts.
+
+## 2026-12-31 — Vazne described as what it is: a coach and a log, with sleep and food
+
+- What: the home page (four languages), What is Vazne, Features, FAQ, the structured data and the comparison guides now lead with the AI coach
+  (program, 3 to 12 month path, answers), then logging, progress, sleep, food and the watch. Reading a plan from a photo or PDF is one small line
+  near the end; its own guide stays. The home chapter «From a screenshot» became «A coach in your pocket», and the home FAQ has a question about
+  the coach. Features starts with the coach (`/features/#coach`). «Bring your plan» is the last group on `/guides/`.
+- Why: the owner (2026-12-31): the texts had reduced the whole app to turning a PDF into a program, one of its smallest parts. Rule from now on:
+  never introduce Vazne by plan import.
+- Checked: `bash tools/check.sh --browser`; claims against the 3.7.1 code and the store texts. No Arabic speaker has read the Arabic.
+
+## 2026-12-31 — Who made it: footer line, a small writer's line under the guides, one identity for search
+
+- What: the footer says «Built by Trafactor · Founded by Mehrdad Khani» in four languages, each name linked to its own site (before: «Made by
+  Mehrdad Khani»). All 52 guides (22 English, 30 Persian) end with one small line: written by Mehrdad Khani, AI architect and founder of
+  Trafactor. «By the Vazne team» left the top of the guides, because it would contradict that line; the information pages keep it.
+  Structured data: guides have him as author and Trafactor as publisher, the app and the site have them as creator and publisher, with the
+  same `@id` as on mehrdadkhani.com and trafactor.com (before: a separate TRAFACTOR node with this site's address).
+  Links in the footer stand 14px apart on computers (before 24px), so the longer line does not add a row.
+- Not changed: `/privacy/` and `/terms/` keep the old footer line, so that PR #14 stays free of this change (`OLD_FOOTER_LINE`).
+- Why: the owner wants his name to lead to the same person on all his sites, without changing how they look (2026-12-30).
+- Checked: `bash tools/check.sh` (with new rules for the footer line, the writer's line and the `@id` values). No Arabic speaker has read the new Arabic
+  footer line.
+
+## 2026-12-31 — New Year: what Vazne is, FAQ, features, 20 new guides, and the download page in search
+
+- What: `/what-is-vazne/` and `/faq/` (English, Persian, Arabic), `/features/` (English, Persian), the English list `/guides/`, 19 new guides in
+  English and Persian (starting the gym, ChatGPT plans, gym prices in Canada, app comparisons, Ramadan, kg / lb, Apple Watch…), one Persian
+  only (12 weeks to Nowruz), and the three old English guides rewritten. The home pages say in four languages that the app is free, has no
+  ads and no subscription, logs offline and brings a plan from a photo, PDF or ChatGPT. `/test/` and `/fa/test/` are indexed now. Structured
+  data has Google Play and the Apple Watch. Top bar and footer link to the new pages.
+- How: pages come from `src/pages/` through one template in `tools/build.py`; `tests/test_site.py` checks them; the browser check reads the sitemap.
+- Why: the owner wants Vazne found in New Year searches and by AI assistants (2026-12-31).
+- Checked: `bash tools/check.sh --browser` (phone and computer), prices and app facts at their sources on 2026-12-31, app claims against the
+  3.7.1 code, a second reader over every page. No Arabic speaker has read the Arabic pages.
+
+## 2026-12-31 — /3d/: 858 movements instead of 297
+
+- What: 561 more clips for the app's exercises, 224 of them written by us in the same motion code, with their equipment; `3d/data` is 172 MB now
+  (a visitor still loads only the exercise that is opened). More lying moves start from the side. No file that was there changed or went away.
+- Why: the owner wants a figure on every exercise of the app's bank (2026-12-30).
+- Checked: `tools/check.sh`; in-between frames of every clip on both bodies; every still by eye, the figures at two to four moments by a second reader.
+
+## 2026-12-30 — /3d/: the exercise figure the app shows on top of an exercise
+
+- What: `/3d/?x=<exercise>` plays one of 297 exercises as a 3D figure: from the front, never turning by itself, a finger turns it, two
+  zoom and move it, pause / half speed / back to the front. In-between frames are computed, so it moves at the screen's own rate (60 a
+  second) from 30-a-second clips. Data in `3d/data` (82 MB, gzipped; a visitor loads about 2 MB the first time, then 0.1–0.2 MB an exercise and
+  sometimes 1 MB more). Source, export and stills: `tools/figure3d/` (its README). Not linked from any page, `noindex`, not in the sitemap.
+- Why: the owner wants the figure as the main picture of each exercise in the app (2026-12-30); a web page needs no new build of the app.
+- Off for everyone: put `off` in the `<title>` of `3d/index.html`; the app then keeps its still picture.
+- Licence: movements and figure MIT, © 2026 Mustafa Cihat Aykaş (talktofit-3d-exercises, commit 8fc05f3); equipment MIT, © 2026 devteamdrew
+  (gym3d). Texts in `3d/LICENSES.txt`.
+- Checked: the in-between frames of all 297 (both bodies), every start picture by eye, the page at phone size in Chromium;
+  `bash tools/check.sh`. Not yet on a real phone.
+
+## 2026-12-29 — The app is in Arabic too
+
+- What: the language lines on the home pages (all four languages), the page descriptions and the app's structured data now say
+  English, Persian and Arabic. Spanish stays a website language only.
+- Why: 3.7.0 has Arabic and is live on Google Play, on this site and now on the App Store.
+- Checked: `python3 tools/build.py`, `bash tools/check.sh`.
 
 ## 2026-12-28 — download: APK 3.7.0 replaces 2.2.0
 

@@ -3,10 +3,10 @@
   "name": "English",
   "short": "EN",
   "meta": {
-    "title": "Vazne: Workout Tracker &amp; Gym Log | Your gym buddy",
-    "description": "Meet Vazne, your gym buddy for iOS and Android. Import a workout plan, log weights and reps, time your rest and track progress. In English and Persian.",
+    "title": "Vazne: Health, Wellbeing &amp; Gym App, All Free",
+    "description": "The complete health, wellbeing and gym app: AI coach, workout log, meal plans with calories, sleep and progress. Free on iPhone and Android.",
     "og_locale": "en_US",
-    "og_image_alt": "Vazne — your gym buddy. Workout plans, set logging and progress tracking."
+    "og_image_alt": "Vazne, the complete health, wellbeing and gym app."
   },
   "chrome": {
     "home_label": "Vazne home",
@@ -23,7 +23,9 @@
     "delete": "Delete account",
     "guides": "Guides",
     "testers": "Download",
-    "made_by": "Made by Mehrdad Khani",
+    "credit": "Built by {trafactor} · Founded by {mehrdad}",
+    "trafactor": "Trafactor",
+    "mehrdad": "Mehrdad Khani",
     "motion_on": "Motion: on",
     "motion_off": "Motion: off",
     "about": "About Vazne"
@@ -33,29 +35,29 @@
     "reps": "REPS"
   },
   "hero": {
-    "eyebrow": "Built around your next rep",
+    "eyebrow": "The complete health, wellbeing and gym app",
     "title": "Make every<br><span>rep count.</span>",
-    "text": "Your plan. Your pace. Your progress.<br>A gym buddy that remembers every rep.",
+    "text": "Gym, food, sleep and health in one app.<br>With a coach that remembers every rep.",
     "scene_label": "Interactive 3D barbell. Drag horizontally to rotate; adjust the load with the slider below.",
     "poster_label": "Black and chrome barbell with red plate details",
     "note_start": "YOUR NEXT PERSONAL BEST<br>STARTS WITH ONE MORE REP",
     "note_end": "DRAG TO EXPLORE<br>ADJUST YOUR LOAD",
     "cta": "Explore the experience",
-    "status": "On the App Store and Google Play",
+    "status": "Free on the App Store and Google Play. No ads, no subscription.",
     "load_label": "MAKE IT HEAVIER",
     "range_label": "Barbell weight in kilograms",
     "plates": "{n} × 5 KG / SIDE",
     "scroll": "SCROLL TO GO FURTHER"
   },
   "ribbon": {
-    "one": "BRING YOUR PLAN",
+    "one": "GET YOUR PLAN",
     "two": "FIND YOUR RHYTHM",
     "three": "SEE YOUR PROGRESS"
   },
   "intro": {
     "label": "THE VAZNE EXPERIENCE",
     "title": "You do the lifting.<br><em>We keep the details.</em>",
-    "text": "From the first warm-up to the last working set, keep your program, workout history and next step in one place."
+    "text": "From the first warm-up to the last working set, and through the meals and the sleep in between, your program, your numbers and your next step stay in one place."
   },
   "plan": {
     "label": "YOUR PROGRAM / DAY 01",
@@ -66,13 +68,13 @@
     "ex2_sets": "3 × 12",
     "ex3": "Shoulder press",
     "ex3_sets": "3 × 10",
-    "pill": "PHOTO / STRUCTURED PLAN",
+    "pill": "AI COACH / YOUR PLAN",
     "float": "Review. Adjust. Make it yours.",
     "number": "THE PLAN",
-    "title": "From a screenshot.<br>To your next session.",
-    "text": "Bring a photo, paste your program or build it yourself. Review the exercises and sets before you start. Your routine, with a little less admin.",
-    "link": "How plan import works",
-    "link_href": "/guides/import-workout-plan/",
+    "title": "A coach in your pocket.<br>A plan built around you.",
+    "text": "The AI coach plans your training around your goal, your days, your equipment and what you have already lifted, from your next session to the next 12 months. Ask it about an exercise, or bring a plan you already have.",
+    "link": "What the coach does",
+    "link_href": "/features/#coach",
     "link_attrs": ""
   },
   "rhythm": {
@@ -108,15 +110,35 @@
     "items": [
       [
         "What is Vazne?",
-        "Vazne (وزنه, sometimes searched as Vaznib) is a strength-training companion for iOS and Android. It brings workout plans, weight and rep logging, rest timing and progress records together, in English and Persian."
+        "Vazne (وزنه, sometimes searched as Vaznib) is a complete health, wellbeing and gym app, free on iPhone, Apple Watch and Android. It has an AI coach, a workout log, weekly meal plans with calories, sleep tracking, habits and progress in one place[[v4|; a calorie counter, period tracker, mood log and recovery come with version 4|, with a calorie counter, period tracker, mood log and recovery]]. <a href=\"/what-is-vazne/\">The full description</a>."
+      ],
+      [
+        "Does Vazne cover food, sleep and health too?",
+        "Yes. It makes a weekly meal plan with calories and protein, tracks your sleep, and counts habits such as water and coffee. [[v4|Version 4 adds a food diary with a calorie counter and barcode scan, a period tracker, a mood log and recovery|It also has a food diary with a calorie counter and barcode scan, a period tracker, a mood log and recovery]]. <a href=\"/features/\">All features</a>."
+      ],
+      [
+        "What does the AI coach do?",
+        "It builds your program from your goal, experience, training days, equipment and injuries, plans the longer path in phases of up to 12 months, and answers questions about your training. It is an AI model, so it can be wrong; read its advice as a suggestion. <a href=\"/features/#coach\">More about the coach</a>."
+      ],
+      [
+        "Is Vazne free?",
+        "Yes. Vazne is free on the App Store and Google Play, with no ads and no subscription. The AI features have a daily limit."
       ],
       [
         "Can I import my coach’s plan?",
-        "Yes. Vazne supports photo, text and manual entry. Review the exercises, sets and reps and correct any import mistakes before you start."
+        "Yes. Take a photo, choose a PDF, paste the text or bring a plan from ChatGPT; you can also enter it by hand. Review the exercises, sets and reps and correct any import mistakes before you start. <a href=\"/guides/import-workout-plan/\">How it works</a>."
       ],
       [
         "Can I download it now?",
         "Yes: Vazne is on the <a href=\"https://apps.apple.com/app/id6815885757\">App Store</a> and on <a href=\"https://play.google.com/store/apps/details?id=com.vazne.app\">Google Play</a>. If Google Play does not open for you, the direct Android download is on <a href=\"/test/\">vazne.app/test</a>."
+      ],
+      [
+        "Do I need an account or internet to log a workout?",
+        "No. You can use Vazne as a guest and log your sets offline. Reading a plan from a photo, PDF or text and the AI coach need internet."
+      ],
+      [
+        "Can I move from Hevy or Strong?",
+        "Yes. Export your history from Hevy or Strong as a CSV file and import it into Vazne. <a href=\"/guides/switch-from-hevy-or-strong/\">Step by step</a>."
       ],
       [
         "Does this website save my workout?",
@@ -124,7 +146,7 @@
       ],
       [
         "Which languages does Vazne speak?",
-        "The app is in English and Persian. This website is also in Arabic and Spanish: pick a language from the menu at the top."
+        "The app is in English, Persian[[v4| and Arabic|, Arabic and Spanish]]. This website is [[v4|also in Spanish|in the same four languages]]: pick a language from the menu at the top."
       ],
       [
         "How do I get help or delete my account?",
@@ -139,8 +161,65 @@
     "android_sub": "Get it on Google Play",
     "iphone": "iPhone",
     "tester": "Android file (APK) and all download links",
-    "text": "Built for your training. In English and Persian.<br>On the App Store and Google Play.",
+    "text": "Built for your whole week, in the gym and out of it. In English, Persian[[v4| and Arabic; Spanish comes with version 4|, Arabic and Spanish]].<br>On the App Store and Google Play.",
     "qr": "Show the QR code",
     "qr_sub": "Scan it with your iPhone camera to open Vazne on the App Store."
+  },
+  "everything": {
+    "title": "Everything in one app",
+    "text": "Vazne looks after your training, your food, your sleep and your health. Use all of it, or only the parts you want. All of it is free.",
+    "more": "Every feature, with its limits",
+    "href": "/features/",
+    "attrs": "",
+    "items": [
+      [
+        "Gym training",
+        "Log every set with one tap. The next weight is suggested, the rest timer starts by itself, and it works offline."
+      ],
+      [
+        "AI coach",
+        "Builds your program, plans the next 3 to 12 months and answers your questions."
+      ],
+      [
+        "Meal plans",
+        "A week of menus with calories and protein, recipes and a shopping list."
+      ],
+      [
+        "Calorie counter [[v4]]",
+        "A food diary with search, barcode scan, protein, carbs and fat, and water."
+      ],
+      [
+        "Sleep",
+        "Sleep time, wake-ups, snoring and estimated stages with the phone by your bed, and a soft alarm."
+      ],
+      [
+        "Recovery [[v4]]",
+        "A daily readiness check, breathing exercises, stretching and joint strength."
+      ],
+      [
+        "Period tracker [[v4]]",
+        "Log your cycle and symptoms and see an estimated range for the next one. It stays on your phone."
+      ],
+      [
+        "Mood and health [[v4]]",
+        "A mood log, and your watch’s heart, steps and fitness numbers in plain words."
+      ],
+      [
+        "Habits",
+        "Water, coffee, creatine and cigarette counters, with a plan to quit smoking."
+      ],
+      [
+        "Your body and progress",
+        "Weekly muscle map, records, measurements, progress photos and medals."
+      ],
+      [
+        "Learn",
+        "[[v4|50|56]] short lessons on training, food, sleep and recovery, and how to do the main lifts."
+      ],
+      [
+        "On your wrist and screen",
+        "Apple Watch app, 15 widgets, a camera coach in beta, and music while you train."
+      ]
+    ]
   }
 }

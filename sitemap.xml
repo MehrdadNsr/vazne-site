@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://vazne.app/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://vazne.app/fa/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/"/>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://vazne.app/ar/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/"/>
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://vazne.app/es/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/"/>
@@ -37,47 +37,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/"/>
   </url>
   <url>
-    <loc>https://vazne.app/guides/workout-tracker/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/workout-tracker/"/>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/workout-tracker/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/workout-tracker/"/>
-  </url>
-  <url>
-    <loc>https://vazne.app/fa/guides/workout-tracker/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/workout-tracker/"/>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/workout-tracker/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/workout-tracker/"/>
-  </url>
-  <url>
-    <loc>https://vazne.app/guides/import-workout-plan/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/import-workout-plan/"/>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/import-workout-plan/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/import-workout-plan/"/>
-  </url>
-  <url>
-    <loc>https://vazne.app/fa/guides/import-workout-plan/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/import-workout-plan/"/>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/import-workout-plan/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/import-workout-plan/"/>
-  </url>
-  <url>
-    <loc>https://vazne.app/guides/track-workout-progress/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/track-workout-progress/"/>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/track-workout-progress/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/track-workout-progress/"/>
-  </url>
-  <url>
-    <loc>https://vazne.app/fa/guides/track-workout-progress/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/track-workout-progress/"/>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/track-workout-progress/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/track-workout-progress/"/>
-  </url>
-  <url>
     <loc>https://vazne.app/fa/guides/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://vazne.app/fa/guides/beginner-3-day-program/</loc>
@@ -117,5 +78,397 @@
   <url>
     <loc>https://vazne.app/delete-account/</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/apple-watch-gym-log/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/apple-watch-gym-log/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/apple-watch-gym-log/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/apple-watch-gym-log/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/apple-watch-gym-log/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/apple-watch-gym-log/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/apple-watch-gym-log/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/apple-watch-gym-log/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/beginner-machine-workout/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/beginner-machine-workout/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/beginner-machine-workout/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/beginner-machine-workout/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/beginner-machine-workout/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/beginner-machine-workout/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/beginner-machine-workout/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/beginner-machine-workout/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/beginner-workout-for-women/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/beginner-workout-for-women/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/beginner-workout-for-women/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/beginner-workout-for-women/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/beginner-workout-for-women/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/beginner-workout-for-women/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/beginner-workout-for-women/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/beginner-workout-for-women/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/chatgpt-workout-plan/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/chatgpt-workout-plan/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/chatgpt-workout-plan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/chatgpt-workout-plan/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/chatgpt-workout-plan/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/chatgpt-workout-plan/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/chatgpt-workout-plan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/chatgpt-workout-plan/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/faq/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/faq/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/faq/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/faq/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/ar/faq/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/faq/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/features/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/features/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/features/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/features/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/features/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/features/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/first-month-at-the-gym/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/first-month-at-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/first-month-at-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/first-month-at-the-gym/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/first-month-at-the-gym/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/first-month-at-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/first-month-at-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/first-month-at-the-gym/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/first-week-at-the-gym/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/first-week-at-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/first-week-at-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/first-week-at-the-gym/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/first-week-at-the-gym/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/first-week-at-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/first-week-at-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/first-week-at-the-gym/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/free-workout-app/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/free-workout-app/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/free-workout-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/free-workout-app/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/free-workout-app/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/free-workout-app/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/free-workout-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/free-workout-app/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/gym-bag-and-etiquette/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/gym-bag-and-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/gym-bag-and-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/gym-bag-and-etiquette/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/gym-bag-and-etiquette/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/gym-bag-and-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/gym-bag-and-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/gym-bag-and-etiquette/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/gym-log-kg-and-lb/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/gym-log-kg-and-lb/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/gym-log-kg-and-lb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/gym-log-kg-and-lb/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/gym-log-kg-and-lb/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/gym-log-kg-and-lb/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/gym-log-kg-and-lb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/gym-log-kg-and-lb/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/gym-membership-cost-canada/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/gym-membership-cost-canada/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/gym-membership-cost-canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/gym-membership-cost-canada/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/gym-membership-cost-canada/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/gym-membership-cost-canada/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/gym-membership-cost-canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/gym-membership-cost-canada/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/hevy-alternative/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/hevy-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/hevy-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/hevy-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/hevy-alternative/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/hevy-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/hevy-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/hevy-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/how-many-days-a-week/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/how-many-days-a-week/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/how-many-days-a-week/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/how-many-days-a-week/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/how-many-days-a-week/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/how-many-days-a-week/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/how-many-days-a-week/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/how-many-days-a-week/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/import-workout-plan/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/import-workout-plan/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/import-workout-plan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/import-workout-plan/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/import-workout-plan/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/import-workout-plan/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/import-workout-plan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/import-workout-plan/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/is-fitbod-free/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/is-fitbod-free/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/is-fitbod-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/is-fitbod-free/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/is-fitbod-free/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/is-fitbod-free/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/is-fitbod-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/is-fitbod-free/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/nowruz-12-week-plan/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/ramadan-workout/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/ramadan-workout/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/ramadan-workout/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/ramadan-workout/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/ramadan-workout/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/ramadan-workout/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/ramadan-workout/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/ramadan-workout/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/strong-app-alternative/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/strong-app-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/strong-app-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/strong-app-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/strong-app-alternative/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/strong-app-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/strong-app-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/strong-app-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/supersets-and-warm-up-sets/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/supersets-and-warm-up-sets/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/supersets-and-warm-up-sets/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/supersets-and-warm-up-sets/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/supersets-and-warm-up-sets/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/supersets-and-warm-up-sets/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/supersets-and-warm-up-sets/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/supersets-and-warm-up-sets/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/switch-from-hevy-or-strong/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/switch-from-hevy-or-strong/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/switch-from-hevy-or-strong/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/switch-from-hevy-or-strong/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/switch-from-hevy-or-strong/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/switch-from-hevy-or-strong/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/switch-from-hevy-or-strong/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/switch-from-hevy-or-strong/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/track-workout-progress/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/track-workout-progress/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/track-workout-progress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/track-workout-progress/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/track-workout-progress/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/track-workout-progress/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/track-workout-progress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/track-workout-progress/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/what-is-vazne/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/what-is-vazne/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/what-is-vazne/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/what-is-vazne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/what-is-vazne/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/what-is-vazne/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/what-is-vazne/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/what-is-vazne/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/what-is-vazne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/what-is-vazne/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/ar/what-is-vazne/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/what-is-vazne/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/what-is-vazne/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://vazne.app/ar/what-is-vazne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/what-is-vazne/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/why-people-quit-the-gym/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/why-people-quit-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/why-people-quit-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/why-people-quit-the-gym/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/why-people-quit-the-gym/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/why-people-quit-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/why-people-quit-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/why-people-quit-the-gym/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/workout-app-comparison/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/workout-app-comparison/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/workout-app-comparison/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/workout-app-comparison/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/workout-app-comparison/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/workout-app-comparison/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/workout-app-comparison/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/workout-app-comparison/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/workout-tracker/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/workout-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/workout-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/workout-tracker/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/guides/workout-tracker/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/guides/workout-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/guides/workout-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/guides/workout-tracker/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/guides/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://vazne.app/test/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/test/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/test/"/>
+  </url>
+  <url>
+    <loc>https://vazne.app/fa/test/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vazne.app/test/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://vazne.app/fa/test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vazne.app/test/"/>
   </url>
 </urlset>
