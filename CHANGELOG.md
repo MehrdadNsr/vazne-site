@@ -7,8 +7,8 @@ Newest first. Each entry: what changed, why, how it was checked.
 - What: `/privacy/`, `/terms/` and `/delete-account/` (fa + en) brought in line with version 4.
   Privacy: Vazne is a health, wellbeing and gym app; "Help improve Vazne" is on to begin with and the European question stops PostHog only;
   ill / injured / travel days, the health questions and logged cardio go to the AI; two cloud backup copies; a record per AI call with no fixed
-  end date; names spelled by Google's free Gemini tier (Google may use and read what is sent); Partner Mode's shared program sends a profile
-  summary with injuries to the partner's phone and to Anthropic; Resend, Kavenegar, GitHub, App Attest / Play Integrity, dish-photo sources and
+  end date; names spelled by Google Gemini; Partner Mode's shared program sends a profile
+  summary with injuries to the partner's phone and to Anthropic; Resend, Kavenegar, GitHub, App Attest / Play Integrity and
   huggingface.co named; the voice coach (beta); news by push, groups, the league, shared programs and the connector as "where it is offered";
   what deletion does not erase; no more "train" in section 5. Terms: not a medical device, estimates, food and allergies, alarms; the voice coach
   beta; a licence section; liability with the carve-outs and no flat "not liable for injuries";
