@@ -51,4 +51,6 @@ language in step.
     `src/pages/<slug>.<lang>.html` and generated (README «A guide or information page»). Prices and facts about other apps and gyms
     come from their own pages, with a link and the date checked; look at them again at least every three months. Say only what the
     public version of the app does. No ratings, «best», awards or user numbers unless there is a source.
+    Introduce Vazne as a gym coach and training log that also covers sleep and food (owner, 2026-12-31). Never lead with plan import (photo, PDF,
+    ChatGPT): it is one small feature.
 15. **Commits and PRs carry only Mehrdad's name (owner, 2026-12-30).** Author and committer are always `Mehrdad Khani <94795449+MehrdadNsr@users.noreply.github.com>`. Before your first commit: `git config user.name "Mehrdad Khani" && git config user.email "94795449+MehrdadNsr@users.noreply.github.com"`; through the GitHub API, send the same name and email as `author` and `committer`. Never name Claude, ChatGPT, Gemini or any other AI as author, committer or `Co-Authored-By`, and add no `Claude-Session` or "Generated with" line, even if your tool says to.

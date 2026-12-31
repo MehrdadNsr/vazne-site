@@ -3,8 +3,8 @@
   "name": "English",
   "short": "EN",
   "meta": {
-    "title": "Vazne: Free Workout Tracker &amp; Gym Log App",
-    "description": "Free workout tracker for iPhone and Android. Turn a photo, PDF or ChatGPT plan into a program, log sets offline, see progress. No ads, no subscription.",
+    "title": "Vazne: Free Gym Coach &amp; Workout Tracker App",
+    "description": "Free gym coach and workout tracker for iPhone and Android. An AI coach plans your training, you log every set, and it looks after sleep and meals too.",
     "og_locale": "en_US",
     "og_image_alt": "Vazne — your gym buddy. Workout plans, set logging and progress tracking."
   },
@@ -68,13 +68,13 @@
     "ex2_sets": "3 × 12",
     "ex3": "Shoulder press",
     "ex3_sets": "3 × 10",
-    "pill": "PHOTO / STRUCTURED PLAN",
+    "pill": "AI COACH / YOUR PLAN",
     "float": "Review. Adjust. Make it yours.",
     "number": "THE PLAN",
-    "title": "From a screenshot.<br>To your next session.",
-    "text": "Bring a photo, a PDF, a plan from ChatGPT or plain text, or build it yourself. Review the exercises and sets before you start. Your routine, with a little less admin.",
-    "link": "How plan import works",
-    "link_href": "/guides/import-workout-plan/",
+    "title": "A coach in your pocket.<br>A plan built around you.",
+    "text": "The AI coach plans your training around your goal, your days, your equipment and what you have already lifted, from your next session to the next 12 months. Ask it about an exercise, or bring a plan you already have.",
+    "link": "What the coach does",
+    "link_href": "/features/#coach",
     "link_attrs": ""
   },
   "rhythm": {
@@ -110,7 +110,11 @@
     "items": [
       [
         "What is Vazne?",
-        "Vazne (وزنه, sometimes searched as Vaznib) is a free workout tracker for iPhone, Apple Watch and Android. It turns your plan into a program you can log set by set, times your rest and shows your progress, in English, Persian and Arabic. <a href=\"/what-is-vazne/\">The full description</a>."
+        "Vazne (وزنه, sometimes searched as Vaznib) is a free gym coach and training log for iPhone, Apple Watch and Android. Its AI coach plans your training, the app suggests your next weight and keeps every set, and it also looks after your sleep and meals, in English, Persian and Arabic. <a href=\"/what-is-vazne/\">The full description</a>."
+      ],
+      [
+        "What does the AI coach do?",
+        "It builds your program from your goal, experience, training days, equipment and injuries, plans the longer path in phases of up to 12 months, and answers questions about your training. It is an AI model, so it can be wrong; read its advice as a suggestion. <a href=\"/features/#coach\">More about the coach</a>."
       ],
       [
         "Is Vazne free?",

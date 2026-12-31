@@ -1,13 +1,13 @@
 <!-- {
-"title": "Vazne features: every tool in the gym log app | Vazne",
-"description": "Every Vazne feature with its limits: plan import, set logging, rest timer, AI coach, Apple Watch, reports, sleep, meals, and what needs internet.",
+"title": "Vazne features: coach, log, sleep and meals | Vazne",
+"description": "Every Vazne feature with its limits: AI coach, set logging, rest timer, reports, sleep, meals, Apple Watch, and what needs internet.",
 "h1": "Vazne features, and the limits of each",
 "crumb": "Features",
-"lead": "<strong>Vazne has six groups of features: bringing a plan, logging, the AI coach, progress, sleep and food, and your data.</strong> All of them are free. The tables say what each one does and where it stops: what needs internet, what is in beta, and what works on iPhone only.",
+"lead": "<strong>Vazne has six groups of features: the AI coach, your workouts, your progress, sleep and food, the watch, and your data.</strong> All of them are free. The tables say what each one does and where it stops: what needs internet, what is in beta, and what works on iPhone only.",
 "list_title": "Vazne features",
 "list_desc": "Every feature with its limit: internet, beta, or iPhone only.",
-"cta": "Start with one thing: bring in your plan and log one workout. The rest can wait until you need it.",
-"related": ["what-is-vazne", "import-workout-plan", "track-workout-progress"],
+"cta": "Start with one thing: ask the coach for a program, or use your own, and log one workout. The rest can wait until you need it.",
+"related": ["what-is-vazne", "track-workout-progress", "how-many-days-a-week"],
 "faq": [
 ["Which features work without internet?", "Logging does: your programs, sets, rest timer, notes and history are on the phone. The AI coach, reading a plan, new meal plans, recipe search, Partner Mode and exercise pictures you have not downloaded yet need a connection."],
 ["Which features are only on iPhone?", "The Apple Watch app and Lock Screen widgets need an iPhone. On Android, the rest timer shows in a notification, where you can tick the set too."],
@@ -18,17 +18,15 @@
 "updated": "2026-12-31"
 } -->
 <section>
-<h2>How can you add a workout plan?</h2>
-<p><strong>There are six ways to get a plan into Vazne, and all of them end on a screen where you can change it before saving.</strong> Tap “New program” to see them.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Ways to add a workout plan"><table class="wrap-first"><thead><tr><th scope="col">Way</th><th scope="col">What it does</th><th scope="col">Limit</th></tr></thead><tbody>
-<tr><td>Scan</td><td>Reads a photo of a sheet, from the camera or your gallery</td><td>Internet, daily AI limit</td></tr>
-<tr><td>File</td><td>Reads a PDF, images or a CSV file</td><td>Internet, daily AI limit</td></tr>
-<tr><td>Paste text</td><td>Turns a plan from a message or note into days and exercises</td><td>Internet, daily AI limit</td></tr>
-<tr><td>ChatGPT</td><td>Gives you a message to copy; you bring back the text or CSV</td><td>You need your own ChatGPT; internet, daily AI limit</td></tr>
-<tr><td>Type it in</td><td>Builds a plan by hand from about 300 exercises, or your own names</td><td>Your own exercises have no pictures or tips</td></tr>
-<tr><td>AI coach</td><td>Asks some questions, then writes a program</td><td>Internet, daily AI limit</td></tr>
-</tbody></table></div>
-<p>Once a plan is saved you can edit any day, make the whole program lighter or harder, and go back to the version before. A program can be exported as a PDF to print or as a CSV file. See <a href="/guides/import-workout-plan/">how to import a workout plan</a> for a walk-through.</p>
+<h2 id="coach">What does the AI coach do?</h2>
+<p><strong>The coach builds your program, plans the months ahead and answers your questions while you train.</strong> It is an AI model, Claude by Anthropic, reached through Vazne’s server. It needs internet, has a daily limit and can make mistakes. You can turn AI off in Settings; the log works the same without it.</p>
+<ul>
+<li><strong>Chat:</strong> ask about an exercise, a swap or your program. It answers with today’s workout in mind.</li>
+<li><strong>Program builder:</strong> uses your goal, experience, training days, equipment, injuries and the workouts you have logged. Read the result as a suggestion, and change what doesn’t fit.</li>
+<li><strong>Long-term path:</strong> plans 3 to 12 months in phases, with a look back at the end of each one. Its forecasts are estimates.</li>
+<li><strong>Coach memory:</strong> lists what the coach remembers about you, and lets you delete any of it.</li>
+<li><strong>Camera Coach (beta):</strong> films a set of jump rope, bench press or curls, counts reps and names one thing to work on. The video is analysed on your phone and then deleted. It only judges what the camera sees from one angle, and it is not a spotter.</li>
+</ul>
 </section>
 <section>
 <h2>What can you do during a workout?</h2>
@@ -51,21 +49,6 @@
 <h2>How does the rest timer work?</h2>
 <p><strong>The rest timer starts by itself after each set.</strong> You can add time, take some off or skip it. On iPhone it shows on the Lock Screen; on Android it is in a notification. In both places you can tick the next set without opening the app. If your plan gives no rest time, Vazne picks one by the type of exercise, and you can set your own.</p>
 <div class="shots"><figure><img src="/assets/guides/rest-timer-en.webp" width="540" height="1173" alt="Vazne workout screen with the rest timer counting down after a set" loading="lazy" decoding="async"><figcaption>The rest timer after a set</figcaption></figure><figure><img src="/assets/guides/weekly-report-en.webp" width="540" height="1173" alt="Vazne weekly report showing the week’s workouts and sets" loading="lazy" decoding="async"><figcaption>The weekly report</figcaption></figure></div>
-</section>
-<section>
-<h2>What does the AI coach do?</h2>
-<p><strong>The coach is an AI model, Claude by Anthropic, reached through Vazne’s server.</strong> It needs internet, has a daily limit and can make mistakes. You can turn AI off in Settings; the log works the same without it.</p>
-<ul>
-<li><strong>Chat:</strong> ask about an exercise, a swap or your program. It answers with today’s workout in mind.</li>
-<li><strong>Program builder:</strong> uses your goal, training days, equipment and injuries. Read the result as a suggestion, and change what doesn’t fit.</li>
-<li><strong>Long-term path:</strong> plans 3 to 12 months in phases, with a look back at the end of each one. Its forecasts are estimates.</li>
-<li><strong>Coach memory:</strong> lists what the coach remembers about you, and lets you delete any of it.</li>
-<li><strong>Camera Coach (beta):</strong> films a set of jump rope, bench press or curls, counts reps and names one thing to work on. The video is analysed on your phone and then deleted. It only judges what the camera sees from one angle, and it is not a spotter.</li>
-</ul>
-</section>
-<section>
-<h2>What does the Apple Watch app do?</h2>
-<p><strong>The watch shows the current set and the rest, and logs sets from your wrist.</strong> Start the workout on your iPhone first. The watch talks to your own phone directly. With an Apple Watch you can also add heart rate and movement to a sleep night; this is off until you choose it. There is no Wear OS app. Details: <a href="/guides/apple-watch-gym-log/">using an Apple Watch as a gym log</a>.</p>
 </section>
 <section>
 <h2>How does Vazne show progress?</h2>
@@ -91,6 +74,23 @@
 <li><strong>Widgets:</strong> 15 of them, for the workout, rest, week, sleep, meals, habits and more. Lock Screen widgets are for iPhone.</li>
 <li><strong>Learn:</strong> short articles on training, recovery, sleep and food, and photo guides to the main lifts.</li>
 </ul>
+</section>
+<section>
+<h2>What does the Apple Watch app do?</h2>
+<p><strong>The watch shows the current set and the rest, and logs sets from your wrist.</strong> Start the workout on your iPhone first. The watch talks to your own phone directly. With an Apple Watch you can also add heart rate and movement to a sleep night; this is off until you choose it. There is no Wear OS app. Details: <a href="/guides/apple-watch-gym-log/">using an Apple Watch as a gym log</a>.</p>
+</section>
+<section>
+<h2>How can you add a workout plan?</h2>
+<p><strong>There are six ways to get a plan into Vazne, and all of them end on a screen where you can change it before saving.</strong> Tap “New program” to see them.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Ways to add a workout plan"><table class="wrap-first"><thead><tr><th scope="col">Way</th><th scope="col">What it does</th><th scope="col">Limit</th></tr></thead><tbody>
+<tr><td>Scan</td><td>Reads a photo of a sheet, from the camera or your gallery</td><td>Internet, daily AI limit</td></tr>
+<tr><td>File</td><td>Reads a PDF, images or a CSV file</td><td>Internet, daily AI limit</td></tr>
+<tr><td>Paste text</td><td>Turns a plan from a message or note into days and exercises</td><td>Internet, daily AI limit</td></tr>
+<tr><td>ChatGPT</td><td>Gives you a message to copy; you bring back the text or CSV</td><td>You need your own ChatGPT; internet, daily AI limit</td></tr>
+<tr><td>Type it in</td><td>Builds a plan by hand from about 300 exercises, or your own names</td><td>Your own exercises have no pictures or tips</td></tr>
+<tr><td>AI coach</td><td>Asks some questions, then writes a program</td><td>Internet, daily AI limit</td></tr>
+</tbody></table></div>
+<p>Once a plan is saved you can edit any day, make the whole program lighter or harder, and go back to the version before. A program can be exported as a PDF to print or as a CSV file. See <a href="/guides/import-workout-plan/">how to import a workout plan</a> for a walk-through.</p>
 </section>
 <section>
 <h2>What about your data, languages and units?</h2>

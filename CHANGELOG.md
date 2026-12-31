@@ -2,6 +2,16 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 — Vazne described as what it is: a coach and a log, with sleep and food
+
+- What: the home page (four languages), What is Vazne, Features, FAQ, the structured data and the comparison guides now lead with the AI coach
+  (program, 3 to 12 month path, answers), then logging, progress, sleep, food and the watch. Reading a plan from a photo or PDF is one small line
+  near the end; its own guide stays. The home chapter «From a screenshot» became «A coach in your pocket», and the home FAQ has a question about
+  the coach. Features starts with the coach (`/features/#coach`). «Bring your plan» is the last group on `/guides/`.
+- Why: the owner (2026-12-31): the texts had reduced the whole app to turning a PDF into a program, one of its smallest parts. Rule from now on:
+  never introduce Vazne by plan import.
+- Checked: `bash tools/check.sh --browser`; claims against the 3.7.1 code and the store texts. No Arabic speaker has read the Arabic.
+
 ## 2026-12-31 — Who made it: footer line, a small writer's line under the guides, one identity for search
 
 - What: the footer says «Built by Trafactor · Founded by Mehrdad Khani» in four languages, each name linked to its own site (before: «Made by
