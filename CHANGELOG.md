@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 — /3d/: 858 movements instead of 297
+
+- What: 561 more clips for the app's exercises, 224 of them written by us in the same motion code, with their equipment; `3d/data` is 172 MB now
+  (a visitor still loads only the exercise that is opened). More lying moves start from the side. No file that was there changed or went away.
+- Why: the owner wants a figure on every exercise of the app's bank (2026-12-30).
+- Checked: `tools/check.sh`; in-between frames of every clip on both bodies; every still by eye, the figures at two to four moments by a second reader.
+
 ## 2026-12-30 — /3d/: the exercise figure the app shows on top of an exercise
 
 - What: `/3d/?x=<exercise>` plays one of 297 exercises as a 3D figure: from the front, never turning by itself, a finger turns it, two
