@@ -9,6 +9,7 @@ Newest first. Each entry: what changed, why, how it was checked.
   Trafactor. «By the Vazne team» left the top of the guides, because it would contradict that line; the information pages keep it.
   Structured data: guides have him as author and Trafactor as publisher, the app and the site have them as creator and publisher, with the
   same `@id` as on mehrdadkhani.com and trafactor.com (before: a separate TRAFACTOR node with this site's address).
+  Links in the footer stand 14px apart on computers (before 24px), so the longer line does not add a row.
 - Not changed: `/privacy/` and `/terms/` keep the old footer line, so that PR #14 stays free of this change (`OLD_FOOTER_LINE`).
 - Why: the owner wants his name to lead to the same person on all his sites, without changing how they look (2026-12-30).
 - Checked: `bash tools/check.sh` (with new rules for the footer line, the writer's line and the `@id` values). No Arabic speaker has read the new Arabic
