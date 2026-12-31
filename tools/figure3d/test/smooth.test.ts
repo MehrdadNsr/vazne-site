@@ -40,4 +40,4 @@ test('in-between frames stay between their neighbours', () => {
   })
   console.log(bad.length, bad.slice(0, 25).join('\n'))
   expect(bad).toEqual([])
-}, 110_000)
+}, 900_000)

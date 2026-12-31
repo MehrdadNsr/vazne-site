@@ -8,10 +8,12 @@ let own: boolean | undefined
 const player = new ExercisePlayer(canvas, { data: '/3d/data', accent: '#f5304f', background: '#ffffff', front: (id) => !(own ?? clips[id].own) })
 
 Object.assign(window, {
+  // For looking closer by hand: turn the camera, or set SEX to see the woman.
+  player,
   async shoot(id: string, angle: boolean | undefined, moment: number) {
     own = angle
     player.pause()
-    await player.load(id, 'male', clips[id].m)
+    await player.load(id, (window as { SEX?: 'female' }).SEX ?? 'male', clips[id].m)
     player.seek(Math.round(moment * player.frames))
     await new Promise<void>((done) => requestAnimationFrame(() => done()))
     const inner = player as unknown as { renderer: { render(a: unknown, b: unknown): void }; scene: unknown; camera: unknown }
