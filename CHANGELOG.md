@@ -2,6 +2,35 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 — legal pages after the legal review (HELD: publish only when version 4 is sent and the owner says yes)
+
+- What: `/privacy/`, `/terms/` and `/delete-account/` (fa + en) brought in line with version 4.
+  Privacy: Vazne is a health, wellbeing and gym app; "Help improve Vazne" is on to begin with and the European question stops PostHog only;
+  ill / injured / travel days, the health questions and logged cardio go to the AI; two cloud backup copies; a record per AI call with no fixed
+  end date; names spelled by Google Gemini; Partner Mode's shared program sends a profile
+  summary with injuries to the partner's phone and to Anthropic; Resend, Kavenegar, GitHub, App Attest / Play Integrity and
+  huggingface.co named; the voice coach (beta); news by push, groups, the league, shared programs and the connector as "where it is offered";
+  what deletion does not erase; no more "train" in section 5. Terms: not a medical device, estimates, food and allergies, alarms; the voice coach
+  beta; a licence section; liability with the carve-outs and no flat "not liable for injuries";
+  ending; changes: using the app means accepting the current text, going on after an update means accepting the new one (owner, 2026-12-31),
+  except where the law wants a separate permission; local consumer rights. Sections 1 to 9 keep their numbers, section 8 is untouched, the age stays 18. Delete page: the full
+  list of what goes and what stays. All three dated 31 December 2026 (change the date on the day of publishing).
+  Also features, FAQ, What is Vazne (+ ar) and the beginner guide for women: what goes to the AI with a question, what Partner Mode sends, what the
+  account copy holds, where voice logging may send sound, how long deletion takes. No legal page in Arabic or Spanish exists yet; they come after the
+  owner approves this text.
+- Why: owner, 2026-12-31: a legal team rewrites every legal text for version 4. The pages describe what the app and server do today, not a
+  planned change.
+- Checked: `bash tools/check.sh`; the English read against the code check (app `main` e057963), the Persian against the English. Not checked:
+  the live server settings.
+
+## 2026-12-29 — privacy and terms for app version 4 (publish when version 4 is sent to the stores)
+
+- What: `/privacy/` (fa + en): period and mood logs stay on the phone; what is never in a backup; food diary and typed
+  cardio in the cloud copy; working with a coach (what they see, ending it, 180 days); food totals to the AI coach; barcode and food search
+  through our server; voice logging, speech recognition, Bluetooth strap, Face ID; the new Apple Health / Health Connect
+  data. `/terms/` §9: coaches are independent. New dates.
+- Why: owner, 2026-12-29 — version 4 goes straight to both stores with everything added.
+- Checked: against the app's code (backup classes, coach routes, cleanup job, permission texts); `bash tools/check.sh`.
 ## 2026-12-31 (night) — `/3d/`: natural fingers on the figure
 
 - What: the gripping hands of the man and the woman have fingers in their real sizes, taken from the open hand and bent round the bar, and a thumb that lies over them.
