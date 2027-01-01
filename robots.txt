@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+# APK files are for the tester page, not for search; old builds are removed with each new one
+Disallow: /download/
+# Cloudflare's email-protection links (/cdn-cgi/l/email-protection) are not pages; Search Console listed one as a 404
+Disallow: /cdn-cgi/
+
+Sitemap: https://vazne.app/sitemap.xml
