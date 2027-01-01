@@ -10,10 +10,15 @@
 </head>
 <body>
 <canvas id="figure" role="img" aria-label="3D figure"></canvas>
+<svg id="stance"><path/></svg>
+<div id="feet"></div>
+<svg id="arrow"><path id="halo"/><path id="line"/><path id="head"/></svg>
+<div id="cue" lang="en"><b id="word"></b><span id="more"></span><span id="breath"><i></i><span id="air"></span></span></div>
 <div id="tools">
 <button id="play" aria-label="Pause / play"></button>
 <button id="slow" aria-label="Half speed">½×</button>
 <button id="home" aria-label="Front view"></button>
+<button id="cues" aria-label="Cues on / off">Cues</button>
 </div>
 <script type="module" src="./src/main.ts"></script>
 </body>
