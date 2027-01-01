@@ -92,7 +92,7 @@ export function readClip(bytes: ArrayBuffer): Asset<ClipHeader> {
 /** Files here never change under an address. A changed file gets a new number below, all of them a new store. */
 const STORE = 'figure3d-1'
 /** 2 (2026-12-31): whole wrists and thumbs. */
-const RIGS = 2
+const RIGS = 3
 /** Clips written again since they first went out. */
 const CLIPS: Record<string, number> = {
   'plank-shoulder-tap': 2,

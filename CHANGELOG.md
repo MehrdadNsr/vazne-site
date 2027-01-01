@@ -2,6 +2,14 @@
 
 Newest first. Each entry: what changed, why, how it was checked.
 
+## 2026-12-31 (night) — `/3d/`: natural fingers on the figure
+
+- What: the gripping hands of the man and the woman have fingers in their real sizes, taken from the open hand and bent round the bar, and a thumb that lies over them.
+  In the old fist the first finger was 55 mm and the little one 59. Phones fetch the six new files by themselves (`RIGS` 3).
+- Why: owner, 2026-12-31: the little finger looked bigger than all the others.
+- Checked: close-ups on bar, dumbbell, kettlebell, cable rope, pulldown handle and EZ bar; the skin and smoothness tests in four parts; the built page;
+  `bash tools/check.sh`. Not on a real phone.
+
 ## 2026-12-31 (night) — `/3d/`: cues in time with 34 heavy lifts
 
 - What: bench presses, squats, deadlifts, hip hinges, overhead presses and pulldowns show an arrow, a word (SLOW, FAST, PUSH, PULL, HOLD), the breath and the
